@@ -1,0 +1,81 @@
+{
+  "observed_utc": "2026-10-19T09:49:17.660490+00:00",
+  "scope": "read-only saved build status; not a source-snapshot build attribution",
+  "stage_results": {
+    "hardware_actions": false,
+    "image_eligible": false,
+    "reason": "Exact-image pin, timing, coverage, bundle and hardware-step review required",
+    "project": "<dev>/build/catapult-combined-admission-auca1gd8/source/build/catapult-diag.AOjFsq/project/catapult_diag",
+    "stages": {
+      "map": {
+        "exit": 0,
+        "seconds": 795.8403804302216,
+        "argv": [
+          "$QUARTUS_ROOTDIR/bin/quartus_map",
+          "--read_settings_files=on",
+          "--write_settings_files=off",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/build/catapult-diag.AOjFsq/project/catapult_diag"
+        ]
+      },
+      "fifo-storage-gate": {
+        "exit": 0,
+        "seconds": 0.5482039451599121,
+        "argv": [
+          "python3",
+          "<dev>/build/catapult-combined-admission-auca1gd8/review-tools/check-fifo-storage.py",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/build/catapult-diag.AOjFsq/project/catapult_diag"
+        ]
+      },
+      "packet-preflight": {
+        "exit": 0,
+        "seconds": 60.40572237968445,
+        "argv": [
+          "$QUARTUS_ROOTDIR/bin/quartus_sta",
+          "-t",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/scripts/check-packet-qsfp-postmap.tcl",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/build/catapult-diag.AOjFsq/project/catapult_diag",
+          "<dev>/build/catapult-combined-admission-auca1gd8/packet-preflight"
+        ]
+      },
+      "temperature-preflight": {
+        "exit": 0,
+        "seconds": 62.18193173408508,
+        "argv": [
+          "$QUARTUS_ROOTDIR/bin/quartus_sta",
+          "-t",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/scripts/check-temperature-postmap.tcl",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/build/catapult-diag.AOjFsq/project/catapult_diag",
+          "<dev>/build/catapult-combined-admission-auca1gd8/temperature-preflight"
+        ]
+      },
+      "plan": {
+        "exit": 0,
+        "seconds": 195.03407454490662,
+        "argv": [
+          "$QUARTUS_ROOTDIR/bin/quartus_fit",
+          "--plan",
+          "--read_settings_files=on",
+          "--write_settings_files=off",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/build/catapult-diag.AOjFsq/project/catapult_diag"
+        ]
+      },
+      "clock-plan-review": {
+        "exit": 0,
+        "seconds": 0.03597426414489746,
+        "argv": [
+          "python3",
+          "<dev>/build/catapult-combined-admission-auca1gd8/source/scripts/check-native-clock-plan.py",
+          "<dev>/build/catapult-combined-admission-auca1gd8/plan.log",
+          "--packet"
+        ]
+      }
+    },
+    "changed_inputs": [],
+    "running_stage": "fit"
+  },
+  "automatic_review": {
+    "stage": "waiting_for_all_build_stages",
+    "hardware_actions": false,
+    "image_eligible": false
+  }
+}

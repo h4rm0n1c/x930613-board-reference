@@ -1,0 +1,22 @@
+{
+  "evidence": "CONFIRMED all12 stages exit0; rejected hot setup; all1107 inputs/SOF verified;203pins/clocks/raw bounds pass",
+  "archive": "<archive>",
+  "archive_manifest_sha256": "a0e701ad1dc994d2faaa63e8ef372fc43eb5efd8855e9b81a8fccc1f7b33b85d",
+  "files": 1224,
+  "candidate_build": "catapult-combined-admission-auca1gd8",
+  "hardware_access": false,
+  "image_eligible": false,
+  "status": "REJECTED",
+  "reason": "Hot setup -0.331ns;93 negative endpoints among512 distinct setup paths",
+  "sof_sha256": "03b2ac1c7d2ad1513d917bfe0f1d18689a792d8c05c2295f0008686479d72329",
+  "compiler_inputs": 1107,
+  "raw_maximum_ns": {
+    "packet_snapshot": 2.468,
+    "packet_test": 2.467,
+    "ddr_request": 6.745,
+    "ddr_response": 7.263,
+    "temperature": 1.618
+  },
+  "pins": 203,
+  "clock_review_exit": 0
+}

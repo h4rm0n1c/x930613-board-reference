@@ -1,0 +1,44 @@
+{
+  "sources": [
+    "docs/GOBLINDMA_V2_BRIEF.md",
+    "docs/GOBLINDMA_V2_DESIGN.md",
+    "docs/GOBLINDMA_V2_DESIGN_REV2.md",
+    "docs/GOBLINDMA_V2_5_PROPOSAL.md",
+    "docs/SYSTEM_DESIGN_2026-11-17.md"
+  ],
+  "result": {
+    "v2": "parked model and design",
+    "round_afi_cycles": 1024,
+    "modeled_worst_gap_us": 5.77,
+    "same_bank_duplex_model_error_pct_range": [
+      18,
+      23
+    ],
+    "card_duplex_4k_MB_s": [
+      742,
+      823
+    ],
+    "limitation": "Physical service and v2 throughput remain unverified.",
+    "v15_single_direction_MB_s": {
+      "descriptor_4KiB": [
+        1221.6,
+        1956.0
+      ],
+      "descriptor_16MiB": [
+        2850.2,
+        3495.6
+      ]
+    },
+    "contract_history": "Revision 2 proposed overlapped issue plus suffix fault ledger; later system design defaults to fetch ahead, issue/retire in order. Neither is new RTL."
+  },
+  "source_repository": "private development tree",
+  "source_sha256": {
+    "docs/GOBLINDMA_V2_BRIEF.md": "63200bf3223ae5f55b60eb1f656caea4c4c5532389238726bccb7072243222f0",
+    "docs/GOBLINDMA_V2_DESIGN.md": "4af9d929ff851e951d6df1d72e4c7405f3ba6378631d68a8ece4f85a13429b11",
+    "docs/GOBLINDMA_V2_DESIGN_REV2.md": "4ed0ab0e100328da2c7bd4313c14198ab995a2d3ab4d4311a87e5dd237c89b58",
+    "docs/GOBLINDMA_V2_5_PROPOSAL.md": "4354d80ba567c7ee79d666d0385c04eb36979a6dde21c651e8d38f87c35fb3fe",
+    "docs/SYSTEM_DESIGN_2026-11-17.md": "18c6018376132cbf8c774d41a61bf30c8cd41a06372e77b3f84f3d784ada0935"
+  },
+  "review_date": "2026-11-18",
+  "publication_scope": "Derived summaries, our experiment tables and hashes only; original vendor/factory data and generated artifacts stay local."
+}

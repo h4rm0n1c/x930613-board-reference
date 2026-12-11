@@ -1,0 +1,11 @@
+{
+  "hardware_access": false,
+  "image_eligible": false,
+  "status": "PASS",
+  "applied_options": {
+    "Perform Physical Synthesis for Combinational Logic for Performance": "On",
+    "Perform Register Duplication for Performance": "On",
+    "Perform Register Retiming for Performance": "Off"
+  },
+  "report_sha256": "4ae54bff795fe88b7ca1298f1160a12e4c961e9f796eba5f7d2e5d191c71fe4e"
+}

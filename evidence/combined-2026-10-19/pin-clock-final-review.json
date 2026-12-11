@@ -1,0 +1,61 @@
+{
+  "scope": "Final routed pins/resources, NOT timing signoff",
+  "pin_count": 203,
+  "missing_pins": [],
+  "mismatched_pins": {},
+  "fabric_pll": {
+    "PLL Type": "Integer PLL",
+    "PLL Location": "FRACTIONALPLL_X202_Y68_N0",
+    "PLL Feedback clock type": "none",
+    "PLL Bandwidth": "Auto",
+    "PLL Bandwidth Range": "1200000 to 600000 Hz",
+    "Reference Clock Frequency": "644.53125 MHz",
+    "Reference Clock Sourced by": "Dedicated Pin",
+    "PLL VCO Frequency": "312.5 MHz",
+    "PLL Operation Mode": "Direct",
+    "PLL Freq Min Lock": "618.750000 MHz",
+    "PLL Freq Max Lock": "1650.000000 MHz",
+    "PLL Enable": "On",
+    "PLL Fractional Division": "N/A",
+    "M Counter": "32",
+    "N Counter": "66",
+    "IOPLL Self RST": "Off",
+    "PLL Refclk Select": "",
+    "PLL Refclk Select Location": "PLLREFCLKSELECT_X202_Y74_N0",
+    "PLL Reference Clock Input 0 source": "ref_clk0",
+    "PLL Reference Clock Input 1 source": "ref_clk1",
+    "ADJPLLIN source": "N/A",
+    "CORECLKIN source": "N/A",
+    "IQTXRXCLKIN source": "N/A",
+    "PLLIQCLKIN source": "N/A",
+    "RXIQCLKIN source": "N/A",
+    "CLKIN(0) source": "N/A",
+    "CLKIN(1) source": "N/A",
+    "CLKIN(2) source": "N/A",
+    "CLKIN(3) source": "N/A",
+    "PLL Output Counter": "",
+    "pcie1_inventory_top:pcie_status|pcie_x1:ep_pcie1|qsfp_packet_service:qsfp_packet|qsfp_baser_frontend:frontend|qsfp_baser_probe:core|qsfp_baser_probe_fabric_clock:fabric_clock|altera_pll:altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER": "",
+    "Output Clock Frequency": "156.25 MHz",
+    "Output Clock Location": "PLLOUTPUTCOUNTER_X202_Y79_N1",
+    "C Counter Odd Divider Even Duty Enable": "Off",
+    "Duty Cycle": "50.0000",
+    "Phase Shift": "0.000000 degrees",
+    "C Counter": "2",
+    "C Counter PH Mux PRST": "0",
+    "C Counter PRST": "1",
+    "exact_output_to_reference_ratio": "8/33"
+  },
+  "packet_global_clock": {
+    "resource": "CLKCTRL_G15",
+    "fanout": 14536
+  },
+  "adc_clock": {
+    "resource": "CLKCTRL_G1",
+    "fanout": 278
+  },
+  "evidence_sha256": {
+    "catapult_diag.pin": "583476edd3668053046843e1042a23e3197f8b6ad079689b78d8117f80bf6fda",
+    "catapult_diag.fit.rpt": "4ae54bff795fe88b7ca1298f1160a12e4c961e9f796eba5f7d2e5d191c71fe4e",
+    "catapult_diag.fit.summary": "763d561cea8f3cd28a1f75e65f41091472beeb260481bf32c62e88766fe2840a"
+  }
+}

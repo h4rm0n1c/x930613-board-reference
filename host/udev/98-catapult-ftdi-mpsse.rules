@@ -1,0 +1,5 @@
+# The Catapult v2 FT232H is used as an MPSSE JTAG adapter by Quartus.
+# Let ftdi_sio bind normally, then release only interface 00 of the card's
+# FT232H when the kernel emits its post-bind udev event. Other FTDI devices
+# and interfaces are unaffected.
+ACTION=="bind", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", DRIVER=="ftdi_sio", ATTR{bInterfaceNumber}=="00", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", RUN+="/bin/sh -c 'echo -n %k > /sys/bus/usb/drivers/ftdi_sio/unbind'"

@@ -1,0 +1,186 @@
+{
+  "scope": "Static source and vendor-document evidence; no new card measurements.",
+  "lead_status": {
+    "MLE_ERD105": "NEW",
+    "racerxdl_pcieledblink": "NEW",
+    "pp_sp_linux_driver": "NEW",
+    "OCS_v2_specification": "PARTIALLY COVERED",
+    "wirebond_hidden_HIP_gist": "ALREADY KNOWN",
+    "HPE_OEM_family": "PARTIALLY COVERED",
+    "academic_SDK": "PARTIALLY COVERED"
+  },
+  "pcieledblink": {
+    "revision": "b7cd022968aeaa7b0a0102ba47fe6ba2d3aaab17",
+    "qsys_parameters": {
+      "lane_mask_hwtcl": "x1",
+      "gen123_lane_rate_mode_hwtcl": "Gen1 (2.5 Gbps)",
+      "pll_refclk_freq_hwtcl": "100 MHz",
+      "device_id_hwtcl": "167",
+      "vendor_id_hwtcl": "4466",
+      "subsystem_vendor_id_hwtcl": "418",
+      "subsystem_device_id_hwtcl": "1"
+    },
+    "sopcinfo_agrees": true,
+    "pin_assignments": {
+      "pcie_refclk_p": "AF6",
+      "pcie_refclk_p(n)": "AF5",
+      "pcie_perst": "AB28",
+      "pcie_rx_p": "AV2",
+      "pcie_rx_p(n)": "AV1",
+      "pcie_tx_p": "AU4",
+      "pcie_tx_p(n)": "AU3",
+      "clkin": "M23"
+    },
+    "generated_bar0_size_mask": 21,
+    "generated_bar2_size_mask": 0,
+    "generated_bar0_data_bits": 64,
+    "npor": "constant1; pin_perst from AB28",
+    "reconfiguration_reset": "125MHz clock-source reset output",
+    "ram_host_reset": "HIP nreset_status",
+    "ram_local_reset": "constant0",
+    "top_reset_input": "constant1",
+    "hand_authored_SDC_listed_in_QSF": false,
+    "qualification": "Independent source corroboration; README TODO contains no demonstrated live acceptance record. Not current CATP ABI."
+  },
+  "community_driver": {
+    "revision": "aaf043ed50befd2f23a8faf77294604050e597c6",
+    "firmware_match": "1172:00a7 with subsystem01a2:0001/0002/0a00",
+    "coherent_buffer_bytes": 4194304,
+    "source_sha256": "674e4a66a5bb9d727d46b50272d722a13107ce558b231ddd359b14dd81f9ad0a",
+    "issues": [
+      {
+        "id": "completion-arm-order",
+        "line": 137,
+        "fact": "GO precedes clearing irq_flag; sufficiently early completion can be lost."
+      },
+      {
+        "id": "unchecked-wait",
+        "line": 140,
+        "fact": "Timeout/interruption result ignored; elapsed time and success returned without proving completion."
+      },
+      {
+        "id": "unchecked-length",
+        "line": 126,
+        "fact": "Checks nonzero/four-byte alignment, but no upper bound against4MiB allocation."
+      },
+      {
+        "id": "user-copy-results",
+        "line": 118,
+        "fact": "copy_to_user/copy_from_user return values are ignored."
+      },
+      {
+        "id": "mmap-offset",
+        "line": 175,
+        "fact": "Offset not bounded before unsigned BAR-length subtraction; oversized offset can underflow."
+      },
+      {
+        "id": "probe-order",
+        "line": 241,
+        "fact": "BME and IRQ registration occur before BAR setup and idle/ABI validation; ISR writes BAR2."
+      },
+      {
+        "id": "allocation-checks",
+        "line": 223,
+        "fact": "kzalloc NULL is not IS_ERR; ioremap, DMA-mask and coherent allocation results lack required checks."
+      },
+      {
+        "id": "remove-order",
+        "line": 329,
+        "fact": "Coherent memory freed before pci_clear_master; no demonstrated engine drain, user-session or VMA lifetime protocol."
+      },
+      {
+        "id": "concurrent-ownership",
+        "line": 95,
+        "fact": "Opens share device buffer and completion flag; no transfer mutex, per-request generation or file release protocol."
+      }
+    ],
+    "mmap_arithmetic_example": {
+      "bar_length": 4096,
+      "offset": 8192,
+      "underflowed_size_64bit": 18446744073709547520,
+      "mapping_length": 4096,
+      "would_pass_size_comparison": true
+    },
+    "qualification": "Static defects/risks; no driver compilation, binding, exploit, DMA or runtime reproduction. Future queue checklist, not a compatible driver."
+  },
+  "OCS": {
+    "version": "2.0",
+    "date": "2014-10-30",
+    "author": "Microsoft, Mark Shaw",
+    "pdf_sha256": "624c12d5111b6630dd30181e1928f3138808fc49347d1827d56a959ee84bc69d",
+    "PCIE_CFG_ID": {
+      "00": "1x16",
+      "01": "2x8",
+      "10": "4x4",
+      "11": "unassigned"
+    },
+    "mode_clock_reset_groups": {
+      "1x16": {
+        "15:0": 0
+      },
+      "2x8": {
+        "15:8": 0,
+        "7:0": 1
+      },
+      "4x4": {
+        "15:12": 0,
+        "11:8": 1,
+        "7:4": 2,
+        "3:0": 3
+      }
+    },
+    "connector_controls": {
+      "MEZZ_PRESENT_B1_N": 160,
+      "PCIE_WAKE_B1_N": 159,
+      "MEZZ_B1_SDA": 158,
+      "MEZZ_B1_EN": 157,
+      "MEZZ_B1_SCL": 156,
+      "PCIE_RESET_B1_N3": 152,
+      "PCIE_RESET_B1_N1": 151,
+      "PCIE_RESET_B1_N0": 150,
+      "PCIE_CFG_B1_ID0": 149,
+      "PCIE_CFG_B1_ID1": 148,
+      "PCIE_RESET_B1_N2": 143
+    },
+    "power": "12V mezzanine interface budget36W; not a measured Storey Peak power limit",
+    "qualification": "Connector specification; Catapult FPGA ball routes, actual straps and factory endpoint topology require separate evidence."
+  },
+  "x16_assessment": {
+    "interface": "Vendor-documented x16 host option is distinct from2x8.",
+    "HIP": "Installed StratixV metadata allows onlyx1/x2/x4/x8; Intel guides agree.",
+    "implemented_reference": "Two independentx8 cores in the preserved dual-HIP design; racerxdl is singlex1.",
+    "demonstrated_card": "Existing Gen2x1 and Gen1x8/custom, and factory full-slotx8 records. No single negotiatedx16 recorded.",
+    "alternative_architectures": "No acquired softx16 PCIe or upstreamx16 switch implementation identified. A switch would introduce its own upstream port/topology, not merge two hard IP endpoints.",
+    "conclusion": "No evidence for truex16 Catapult endpoint support in examined material; do not infer it from connector capability or claim every conceivable alternative impossible."
+  },
+  "MLE": {
+    "design": "altera_storey_peak_source_full_10g_async_npap2",
+    "engineering_issue": 7625,
+    "changelog_date": "20260131",
+    "ERD_release": "3.4.10",
+    "NPAP_kernel": "2.8.1",
+    "MAC": "10GBE1.2.1",
+    "network": "2x10G",
+    "direct_overview_status": "Road Map; no subsection",
+    "indexed_overview_status": "Early Access / Work in Progress in saved search response",
+    "source_access": "Vendor evaluation page describes developer-license source access; no public ERD105 QSF/SDC/BSP acquired.",
+    "physical_bringup": "UNVERIFIED: no Storey-specific bench report, pin list, routed project or measured throughput found.",
+    "legacy_product_pdf": "Public product link returned NPAP1.8.0 April2022, not the unavailable indexed March2026 PDF."
+  },
+  "institutional": {
+    "public_space_pages": 2,
+    "home_attachments": 4,
+    "home_versions": 48,
+    "sdk_zip_found": false,
+    "release_hash_found": false,
+    "tutorial": "FPL_Tutorial_2016.pdf acquired intact, but Poppler reports Incorrect password; body not inspected.",
+    "historical_home_version1": "Accessible; generic initial wiki content, no SDK manifest.",
+    "archive_CDX": "Timed out; not absence evidence."
+  },
+  "HPE": {
+    "838874-001": "Official PartSurfer: 2Port QSFP40GB PCIe Mezzanine Pass-Thru Module",
+    "838875-001": "Official PartSurfer: Cable (Maintenance USB/FPG)",
+    "835975-B21": "PartSurfer query did not find a product in the captured response. Prior kit references remain.",
+    "support_package": "No newly acquired driver, schematic or service package."
+  }
+}

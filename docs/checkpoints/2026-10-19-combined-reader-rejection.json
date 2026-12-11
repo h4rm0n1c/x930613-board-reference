@@ -1,0 +1,12 @@
+{
+  "archive": "<archive>",
+  "archive_manifest_sha256": "2dafc2992046040fab6eef1690d0f3baee428bbd0c3f1e04897b2ec4c8e6d45d",
+  "files": 145,
+  "candidate_build": "catapult-combined-ready-m43bxxkc",
+  "sof_sha256": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5",
+  "evidence": "CONFIRMED Gen2x1, memory READY, valid31C and two packet batches; generic reader rejected16KiB before DMA. Exact ABI07 baseline restored with host ownership/policy/mount.",
+  "hardware_access": true,
+  "dma_attempted": false,
+  "restored": true,
+  "error": "ddr-roundtrip-before-control.json: exit 1"
+}

@@ -1,0 +1,123 @@
+{
+ "date": "2026-11-17",
+ "scope": "Publication of detailed hardware reverse-engineering records: pins, QSFP, I2C and management, clocks, power, reset, FRU, telemetry, flash boots",
+ "records": [
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/PIN_MAP.md",
+   "source_sha256": "a8080a5397e9394f07967404377e1bfe689fb51c127de3d76881b243bb3ea0bf"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/PIN_DISCOVERY.md",
+   "source_sha256": "8612da61bd3814aabb57885558847472d6eb0fd609afa45a6a007202ff0f779f"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/QSFP_CAGE_MAPPING.md",
+   "source_sha256": "20e98234d412384cc126b31b580423c7b26ef92867c4c2418a4ee476eb351402"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/QSFP_CONTROLS_AND_BOOT_OWNERSHIP_RE.md",
+   "source_sha256": "e9af7e03e00a89246291b033869d7dac450d9a0c68baad81d8975453b600d02c"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/QSFP_MANAGEMENT_READ.md",
+   "source_sha256": "32444a21333a13008956fc9a18e0ccb99921d82b2531046b38589a4b9f514194"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/KNOWN_I2C_ADDRESS_DISCOVERY.md",
+   "source_sha256": "84dd7e829b4869fa8873837ba03bc54420220cf797cb8c82d69ba1dc77946386"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/DIRECT_SLOT_FPGA_MANAGEMENT.md",
+   "source_sha256": "2fe248ddb5ce093cadd938024e3e0277754e7d956762a01ed5096a00cb012bb6"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/CLOCK_MANAGEMENT_READ.md",
+   "source_sha256": "9ab10fac16dbc3210cd8f77a5e05db71a369fdbf4e6be363a04ac7674eafb940"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/CLOCK_REGISTER_SNAPSHOT.md",
+   "source_sha256": "dac30865833bf5110dd04727d17e400708ada53d6099cd13c3defc2a84f19789"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/CARD_FRU_IDENTITY.md",
+   "source_sha256": "33e04e2ff1cc6f78eb3d13b1f2e431e10ccc4241366a905bd38b942454767b4a",
+   "modification": "card serial number redacted"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/POWER_COMPONENTS.md",
+   "source_sha256": "3378baef55dfe80d74bd31a3e3d12e1d708bcf202e87e41cf12360008c62a679"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/BOARD_TELEMETRY_SERVICE.md",
+   "source_sha256": "8237415897a80fec43e65f9e4307a3de1eb1dad8cc4b653cc2fea5f979f9a700"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/RESET_AND_POWER_OWNERSHIP.md",
+   "source_sha256": "6c3f195fe593ec741bcf694e5f127a3532fd39f6434adfaed44a470a0fea5fff"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/PCIE_CLOCK_BUFFER_INTERFACE.md",
+   "source_sha256": "504745ba38ff35b3f9a379e1b49200f1a0ca99ff4d88e7eb82c06c0bd0ee1a39"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/U74_MANAGEMENT_INVESTIGATION.md",
+   "source_sha256": "c780114721e2a71a5cfea58baad01e4dfcfd4aae693e0159a5c55dbb84924398"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/MANAGEMENT_SDA_LOGIC_RE.md",
+   "source_sha256": "8d5093f7afb5b36421fd5eaba57708db3d8ba792b0dd26af0d81e7827ff48407"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/MANAGEMENT_CONTROL_ARTIFACT_RE.md",
+   "source_sha256": "d563abf2cdddfac5a1040638eed5b0c25c3eb7c3d18d6078a98b9ed6a95a8e48"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/MANAGEMENT_ENABLE_COMPARISON.md",
+   "source_sha256": "6571e28d89c3901310b3c8c261c510d702493772fb566ca61d50cb0c7605de9e"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/TEST_MANAGEMENT_LOGIC_RE.md",
+   "source_sha256": "e58bb71890ceec7b92dd1ff98effe3b6d720602bdb89261ebe8f42d5367523c4"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/TEST_MANAGEMENT_ROUTING_RE.md",
+   "source_sha256": "d85f951432cb34739728549abfc8fdadf618eb4a45c7d5b9e3eef1fa5b727159"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/EXTERNAL_MANAGEMENT_SOURCE_RE.md",
+   "source_sha256": "e4439587e9233bcb47178aba8870993aece06f04ddf1888bc0739ecf39a00d2e"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/FLASH_BOOT_AND_FALLBACK_RE.md",
+   "source_sha256": "ca8ff0b56d4cf2b2d2ee69bd7682920c5d2e22b4268d0d812ae20ad9890f6e6b"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/CARD_DOSSIER.md",
+   "source_sha256": "d08355fca0a25912b9aee8b3ee393e5d81999dc9d0a9695c6ddacd5fd84ce1ce",
+   "modification": "card serial number redacted"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/HARDWARE.md",
+   "source_sha256": "36ae5c481b37b47ba32a1a53ae126ef1b0c2e974cbaae72ecb8e0efc281d99e2"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/DDR_RELIABILITY.md",
+   "source_sha256": "404eb58608258b11c8cf5ba58aa634744e202ed15aaac3eb095a8e709128c182"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/CONFIGURATION_AND_DDR.md",
+   "source_sha256": "fe8ed9b57a1c82dfe402ece0e748880a2a471acd3ce65e78520641ae4c486508"
+  },
+  {
+   "path": "snapshots/2026-11-17-hardware/docs/DUAL_HIP_AND_BIFURCATION_RE.md",
+   "source_sha256": "805404e08b85127dc2857c5514f77d71bf1d90a5238defdf821837b1bfb12d18"
+  }
+ ],
+ "new_claims_in_manual": [
+  "qsfp-data-lane-pins",
+  "power-regulator-ids",
+  "ddr-operating-point"
+ ],
+ "redactions": "card serial number in CARD_FRU_IDENTITY.md",
+ "hardware_action": "none for this publication"
+}

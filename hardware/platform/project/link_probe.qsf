@@ -1,0 +1,31 @@
+# Temporary static PCIe link-state display for volatile bring-up images.
+# LED order follows the documented Storey Peak board LEDS[7:0] pads.
+set_global_assignment -name VERILOG_MACRO "CATAPULT_PCIE_LINK_PROBE=1"
+set_location_assignment PIN_A10 -to led1
+set_location_assignment PIN_B10 -to led2
+set_location_assignment PIN_C10 -to led3
+set_location_assignment PIN_C9 -to led4
+set_location_assignment PIN_C8 -to led5
+set_location_assignment PIN_B8 -to led6
+set_location_assignment PIN_A8 -to led7
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led1
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led2
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led3
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led4
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led5
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led6
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led7
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led1
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led2
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led3
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led4
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led5
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led6
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led7
+set_instance_assignment -name SLEW_RATE 0 -to led1
+set_instance_assignment -name SLEW_RATE 0 -to led2
+set_instance_assignment -name SLEW_RATE 0 -to led3
+set_instance_assignment -name SLEW_RATE 0 -to led4
+set_instance_assignment -name SLEW_RATE 0 -to led5
+set_instance_assignment -name SLEW_RATE 0 -to led6
+set_instance_assignment -name SLEW_RATE 0 -to led7

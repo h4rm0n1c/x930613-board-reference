@@ -1,0 +1,10 @@
+# Applied after the established PCIe1 inventory constraints.
+set_global_assignment -name VERILOG_MACRO "CATAPULT_PLATFORM_CONTROL=1"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 8
+set_global_assignment -name SEED 2
+set_global_assignment -name SDC_FILE "../../../hardware/platform/constraints/platform.sdc"
+# Same LED0 pad and electrical settings as the verified PCIe1 LED image.
+set_location_assignment PIN_A11 -to led0
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led0
+set_instance_assignment -name SLEW_RATE 0 -to led0

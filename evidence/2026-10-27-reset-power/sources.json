@@ -1,0 +1,161 @@
+{
+  "date": "2026-10-27",
+  "reviewed_records": [
+    {
+      "path": "<dev>/hardware/board_inventory/rtl/pcie1_inventory_top.sv",
+      "bytes": 27287,
+      "sha256": "007a1db4fdf2b5d8b185774b0ce5c5559b1cdd46466195285d4443b388afa6f3",
+      "modified": false
+    },
+    {
+      "path": "<dev>/hardware/board_inventory/rtl/catapult_diag_top.sv",
+      "bytes": 32723,
+      "sha256": "7b3a53bb68b890b33ab2b4026ccde458d622b7f51c8aa2e328e8a358adcf3c9c",
+      "modified": false
+    },
+    {
+      "path": "<dev>/scripts/generate-platform-qsys.py",
+      "bytes": 26181,
+      "sha256": "14200e67344c47397eb01dd866d03598c7d2a5f9d76974994ec9bc9a3278cb01",
+      "modified": false
+    },
+    {
+      "path": "<dev>/hardware/platform/rtl/platform_control.sv",
+      "bytes": 28691,
+      "sha256": "43b4ccb0b3e433a8409c05330aac28da106b04014e8fa4d04c2bca7fe8947996",
+      "modified": false
+    },
+    {
+      "path": "<dev>/hardware/platform/rtl/platform_supervisor.sv",
+      "bytes": 6993,
+      "sha256": "21966c751711d3c0992e3ace5c8a5334c58fb946474ac8eade4084934a9031e6",
+      "modified": false
+    },
+    {
+      "path": "<dev>/host/linux/catapult-control/catapult_control.c",
+      "bytes": 30914,
+      "sha256": "69ed5825c989be6aa831c7c086720da0f829a95ebfa601932f11d0326e305309",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/docs/direct-slot-smbus-20261022/SHA256SUMS",
+      "bytes": 2431,
+      "sha256": "2a5aa97afb39373881133affda520196fc467368800e8e256f00e890b9092d14",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/docs/direct-slot-smbus-20261022/factory-passive-sample.log",
+      "bytes": 24063,
+      "sha256": "f30d9df48d6d48b45a63850b2e62695b1a5f4e341eeb19f69fbdd4e4af984da8",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/docs/direct-slot-smbus-20261022/5SGSMD5K1F40C1_post.bsd",
+      "bytes": 186593,
+      "sha256": "2f2eed034509338625c0cf222ebaf552dd297dd315720e9b42908a454b97d490",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/repos/catapult_v2_pikes_peak/docs/bom.xlsx",
+      "bytes": 6917,
+      "sha256": "dcb98d143d3a0d20824bfac6904e1f57182cbabe5240e5a0a57c75abcee0fedb",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/repos/storey-peak/BOM.md",
+      "bytes": 2492,
+      "sha256": "7b486255f9a33da693b0328cc5833f454cb7459c85b54d7bf4694901a29a343e",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/repos/jtag-mpsse-blaster/Src/JTAG-MPSSE-Blaster.c",
+      "bytes": 15738,
+      "sha256": "4def9d7444ccdf0f689b6a5291d9daea34f73139fb7e74edf4090f94ecdd95f7",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/docs/passive-observation-20261020/photos.json",
+      "bytes": 1496,
+      "sha256": "e557d9ba826cd69c06bebbec24559d6e8951d2c2f96b5e7e47fd936204caf77e",
+      "modified": false
+    },
+    {
+      "path": "<local>/cardpics/photo_1_2026-10-20_23-10-42.jpg",
+      "bytes": 386256,
+      "sha256": "7c08567fb917fe3c085185e8e32238935b22a90777d815aded1faee5d4ccdcb2",
+      "modified": false
+    },
+    {
+      "path": "<local>/cardpics/photo_2_2026-10-20_23-10-42.jpg",
+      "bytes": 277986,
+      "sha256": "b5c949c07cadddb047a81c1be88927ae81532d220bb4519e4d7c57565ed74024",
+      "modified": false
+    },
+    {
+      "path": "<local>/cardpics/photo_3_2026-10-20_23-10-42.jpg",
+      "bytes": 328797,
+      "sha256": "695033e9c4543b581aea1e37956e412bd1e9d4e608498831ae83fbd95778d08c",
+      "modified": false
+    },
+    {
+      "path": "<local>/cardpics/photo_4_2026-10-20_23-10-42.jpg",
+      "bytes": 364755,
+      "sha256": "f728ff3b3d57e4cb76be868ae9eba4dde44e8ed754754d2cd1142a74a3be8126",
+      "modified": false
+    },
+    {
+      "path": "<local>/cardpics/photo_5_2026-10-20_23-10-42.jpg",
+      "bytes": 363815,
+      "sha256": "e151c781fee0d793c0c366e34b70955bbc273712bbae1f3a1723b5f95beef1d7",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/analysis/reset-power-map-20261027/RP101.txt",
+      "bytes": 134138,
+      "sha256": "66a70f9585d9668a010db9cea4dc768842c4bbc3017347f4a93253ce2035da61",
+      "modified": false
+    },
+    {
+      "path": "<corpus>/analysis/reset-power-map-20261027/ES1010SI.txt",
+      "bytes": 52553,
+      "sha256": "bd439b64febb42487ec593e9edd2c4f6158cf4aa05d0236c75d6522cb36077e1",
+      "modified": false
+    },
+    {
+      "path": "<dev>/docs/POWER_COMPONENTS.md",
+      "bytes": 3550,
+      "sha256": "3378baef55dfe80d74bd31a3e3d12e1d708bcf202e87e41cf12360008c62a679",
+      "scope": "Task-updated documentation with added ownership-map cross-reference; current hash, not a preserved pre-task version",
+      "modified_in_task": true
+    },
+    {
+      "path": "<dev>/docs/BOARD_COMPONENT_MARKINGS.md",
+      "bytes": 7052,
+      "sha256": "0a1630a047f3bce56048ba01cd0c19b99702670294b4822a8dd6a964bde3478c",
+      "scope": "Task-updated documentation with added ownership-map cross-reference; current hash, not a preserved pre-task version",
+      "modified_in_task": true
+    },
+    {
+      "path": "<dev>/docs/MANAGEMENT_CONTROL_ARTIFACT_RE.md",
+      "bytes": 6674,
+      "sha256": "d563abf2cdddfac5a1040638eed5b0c25c3eb7c3d18d6078a98b9ed6a95a8e48",
+      "modified": false,
+      "scope": "Reviewed record as found before any later edit"
+    },
+    {
+      "path": "<dev>/docs/PCIE_CLOCK_BUFFER_INTERFACE.md",
+      "bytes": 4921,
+      "sha256": "504745ba38ff35b3f9a379e1b49200f1a0ca99ff4d88e7eb82c06c0bd0ee1a39",
+      "modified": false,
+      "scope": "Reviewed record as found before any later edit"
+    }
+  ],
+  "revisions": {
+    "storey-peak": "93b77fbe34628c8b00d33e6b389619512732fa04",
+    "catapult_v2_pikes_peak": "0efd9c53f54791a837aa0937812b7de499ca676b",
+    "jtag-mpsse-blaster": "c4ac7853081298bf37a51bc2b623c044a041a9ad",
+    "pp-sp-reference-design": "15e382ec0663fa666e09633eec353ffcc7b49dcf"
+  },
+  "license": "Original notices retained in internal sources and PDFs. No project license or redistribution rights inferred. Public reference contains findings/hashes only.",
+  "scope": "Offline current-source/capture/vendor audit; no firmware programming, native execution or card observation. Source snapshots do not identify old SOF source revisions."
+}

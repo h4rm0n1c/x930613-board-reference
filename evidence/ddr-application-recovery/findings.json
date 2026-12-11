@@ -1,0 +1,86 @@
+{
+  "source_record": "Development checkpoint docs/checkpoints/2026-10-19-ddr-application-recovery.json",
+  "source_archive_manifest_sha256": "d4bd4965506a63458e470d8138b34b5ceae301c62411aaf19613caeda71dd5b7",
+  "evidence": "CONFIRMED paired Icarus and Verilator simulation of the application and shared memory service. No board integration or hardware access.",
+  "application_behavior": [
+    "Consumes the fatal read response and retains page, local generation, and reason until application acknowledgement.",
+    "Waits for both application acknowledgement and committed retirement before allocating a replacement.",
+    "Initializes and verifies three full-page passes on the replacement.",
+    "Preserves another client's data during recovery.",
+    "Stops explicitly on repeated-loss allocator exhaustion or silent corruption without fatal ECC."
+  ],
+  "simulation_modes": [
+    {
+      "mode": 0,
+      "losses": 1,
+      "replacements": 1,
+      "verified_full_page_passes": 3
+    },
+    {
+      "mode": 1,
+      "losses": 3,
+      "replacements": 2,
+      "result": "allocator exhaustion"
+    },
+    {
+      "mode": 2,
+      "losses": 0,
+      "result": "silent corruption stops application"
+    }
+  ],
+  "negative_regressions": [
+    "Previous access guard leaked fatal payload.",
+    "Bypassing committed-retirement gate allowed premature replacement."
+  ],
+  "validation": {
+    "standalone_snapshot_run": "2026-11-03",
+    "result": "PASS in all three modes under Icarus and Verilator",
+    "portable_job": "fpga-mcp-job-wbkwuqbl",
+    "portable_job_exit_code": 0,
+    "portable_job_elapsed_seconds": 519
+  },
+  "source_hashes": [
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_application_client_mux.sv",
+      "sha256": "5cc72604d4362fb029bea634e512eb2775a5fee80c76549e2b0210882a6623ca"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_application_memory_service.sv",
+      "sha256": "f96437e90c0d5430a5a2cd883be84a5449b9e7b39f0fee806d723b67693fb1d5"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_bad_page_map.sv",
+      "sha256": "25c2cc26fdbb6356d6909cdd46fbc4119c51702a72375f7e3e23253e385702a6"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_multi_client_memory_service.sv",
+      "sha256": "0e264cb6d3973b654b076f5f6b449f84f0839dafac93b44545e38a9d14891b99"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_page_access_guard.sv",
+      "sha256": "d482948087d0acbe173d7bcb3f248d3740a86af0d48b4ca8065a705b525c4c98"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_page_allocator.sv",
+      "sha256": "b08d82a72ce7adba2d86b9b1916ea8cf9772fa25361b1e0c7e9575003330e27d"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_page_recovery_demo.sv",
+      "sha256": "262d2cdad82032726744cd5f6c05f7cec4a0df856c4c48c04eca26cfa76df502"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/hardware/ddr3_bringup/rtl/ddr_runtime_fault_manager.sv",
+      "sha256": "b6d493c2ffe62c0f966c4604ba8f1ea33215dd277550b7fafd5af67532031c44"
+    },
+    {
+      "path": "snapshots/2026-10-27-ddr-page-recovery/tests/ddr_page_recovery_demo_tb.sv",
+      "sha256": "2254b06f8e1be2782b48985f24c31170d12cc462eee5b36fa3132a7242944b82"
+    }
+  ],
+  "limits": [
+    "The recovery example is not instantiated in the accepted card image.",
+    "No physical ECC injection or live page retirement ran.",
+    "The example rebuilds disposable test data; it does not recover prior application contents.",
+    "Allocation free, global session identity, scrub, and reset recovery remain open."
+  ]
+}

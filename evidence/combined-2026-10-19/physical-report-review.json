@@ -1,0 +1,79 @@
+{
+  "hardware_actions": false,
+  "image_eligible": false,
+  "scope": "Report sanity/positive timing/chosen routing bounds only; final ownership/coverage/clock review still required",
+  "timing_minima": {
+    "Slow 900mV 85C Model": {
+      "Setup": 0.043,
+      "Hold": 0.089,
+      "Recovery": 0.723,
+      "Removal": 0.121,
+      "Minimum Pulse Width": 0.096
+    },
+    "Slow 900mV 0C Model": {
+      "Setup": 0.263,
+      "Hold": 0.072,
+      "Recovery": 0.997,
+      "Removal": 0.176,
+      "Minimum Pulse Width": 0.096
+    },
+    "Fast 900mV 85C Model": {
+      "Setup": 0.272,
+      "Hold": 0.005,
+      "Recovery": 1.234,
+      "Removal": 0.07,
+      "Minimum Pulse Width": 0.094
+    },
+    "Fast 900mV 0C Model": {
+      "Setup": 0.354,
+      "Hold": 0.031,
+      "Recovery": 1.399,
+      "Removal": 0.096,
+      "Minimum Pulse Width": 0.094
+    }
+  },
+  "bundles": {
+    "maximum_raw_delay_ns": {
+      "packet_snapshot": 2.535,
+      "packet_test": 1.993,
+      "ddr_request": 8.069,
+      "ddr_response": 7.093,
+      "temperature": 1.363
+    },
+    "review_route_bounds_ns": {
+      "packet_snapshot": 24.0,
+      "packet_test": 24.0,
+      "temperature": 24.0,
+      "ddr_request": 12.0,
+      "ddr_response": 8.0
+    },
+    "endpoint_counts": {
+      "packet_snapshot": [
+        2816,
+        2816
+      ],
+      "packet_test": [
+        1536,
+        1536
+      ],
+      "ddr_request": [
+        102,
+        102
+      ],
+      "ddr_response": [
+        68,
+        68
+      ],
+      "temperature": [
+        107,
+        110
+      ]
+    },
+    "corners": 4,
+    "scope": "Chosen lab route bounds; DDR request12ns needs actual AFI clock/handshake review; not full signoff"
+  },
+  "evidence_sha256": {
+    "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag.sta.summary": "e2785da418b0dfa7c055ff2ed9d215e4051a90c45763d9990195d768ad481693",
+    "<dev>/build/catapult-combined-ready-m43bxxkc/bundle-review/raw-delays.tsv": "22bf0da0a9fdb1cd8e923d6209e99a79dbaba3bf500467b14e118ba6bdae64e0"
+  }
+}

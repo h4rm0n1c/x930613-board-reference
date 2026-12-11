@@ -1,0 +1,10 @@
+{
+  "archive": "<archive>",
+  "archive_manifest_sha256": "70faf27de94fa135015341d778c1aa1f73ac87f87c2fde8d892ed34ad3b8b6b4",
+  "files": 429,
+  "candidate_build": "catapult-combined-admission-auca1gd8",
+  "source_files": 405,
+  "evidence": "CONFIRMED frozen source and paired queue/generated-DMA functional tests; generation/full validation/fit still pending",
+  "hardware_access": false,
+  "image_eligible": false
+}

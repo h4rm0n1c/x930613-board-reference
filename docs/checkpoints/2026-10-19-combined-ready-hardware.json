@@ -1,0 +1,32 @@
+{
+  "evidence": "CONFIRMED on our card: reviewed combined image Gen2x1, startup READY, eight all-pass packet batches alternating with DDR roundtrip/isolation/128iterations, clean DMA lifetime and exact baseline restoration. Bounded lab evidence, not simultaneous throughput or production signoff.",
+  "archive": "<archive>",
+  "archive_manifest_sha256": "dc5505009d32c088524f332cede1e4c584ef5049575a81b8d3dc6037a5dd5326",
+  "files": 179,
+  "candidate_build": "catapult-combined-ready-m43bxxkc",
+  "candidate_sha256": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5",
+  "hardware_access": true,
+  "link": "Gen2x1",
+  "packet_batches": 8,
+  "packet_frames": 1024,
+  "retained_packet_faults": false,
+  "ddr_isolated_pages": 8,
+  "ddr_bytes_per_page": 4096,
+  "ddr_integrity_iterations": 128,
+  "temperature_c": [
+    31,
+    34
+  ],
+  "candidate_startup_bad_pages": 3,
+  "candidate_startup_usable_pages": 1048573,
+  "restored_startup": {
+    "bad_pages": 2,
+    "usable_pages": 1048574
+  },
+  "restored": true,
+  "dma_cleanup_certain": true,
+  "root_power_policy": "auto",
+  "host_coexistence_checked": true,
+  "simultaneous_packet_dma": false,
+  "persistent_writes": false
+}

@@ -1,0 +1,454 @@
+{
+  "date": "2026-10-26",
+  "scope": "New public source-intelligence acquisition, not card tests. Full originals remain in the external corpus.",
+  "documents": [
+    {
+      "path": "mle-overview.html",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/docs/npapdemo/erd_overview/erd_overview.html",
+      "retrieved_utc": "2026-10-26T01:27:07.063556+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/devzone/docs/npapdemo/erd_overview/erd_overview.html",
+      "status": 200,
+      "content_type": "text/html",
+      "last_modified": "Wed, 21 Oct 2026 08:30:01 GMT",
+      "etag": "\"15ad0-65e558da26dda\"",
+      "sha256": "68b18e66e0ab7a4b7cb29de2851eab8a7f46c64a5e9fda0611969b130c1bb454",
+      "bytes": 88784
+    },
+    {
+      "path": "mle-changelog.html",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/datasheet/npap/npap_datasheet/npap-changelog/",
+      "retrieved_utc": "2026-10-26T01:27:07.065467+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/devzone/datasheet/npap/npap_datasheet/npap-changelog/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null,
+      "etag": null,
+      "sha256": "e7b64e6598cbd17618e6a6ac626395339b3e302a02b21d6965582548a8d1bbc6",
+      "bytes": 114286
+    },
+    {
+      "path": "mle-guide-index.html",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/docs/npapdemo/index.html",
+      "retrieved_utc": "2026-10-26T01:27:07.066694+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/devzone/docs/npapdemo/index.html",
+      "status": 200,
+      "content_type": "text/html",
+      "last_modified": "Wed, 21 Oct 2026 08:30:01 GMT",
+      "etag": "\"2918-65e558da26dda\"",
+      "sha256": "e802efd1340a8a46126b44022319d737bef7e728e7a117f65328e70ad00ebfe9",
+      "bytes": 10520
+    },
+    {
+      "path": "mle-guide-sources.txt",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/docs/npapdemo/_sources/erd_overview/erd_overview.rst.txt",
+      "retrieved_utc": "2026-10-26T01:27:07.067418+00:00",
+      "modifications": "none",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "mle-datasheet-20260316.pdf",
+      "requested_url": "https://www.missinglinkelectronics.com/wp-content/uploads/2026/03/MLE_NPAP_Datasheet_for_TCP_IP_Stack-20260316.pdf",
+      "retrieved_utc": "2026-10-26T01:27:08.388435+00:00",
+      "modifications": "none",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "ocs-tray-mezzanine-v2.pdf",
+      "requested_url": "https://www.opencompute.org/documents/microsoft-ocs-v2-tray-mezzanine",
+      "retrieved_utc": "2026-10-26T01:27:08.672330+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.opencompute.org/documents/microsoft-ocs-v2-tray-mezzanine/",
+      "status": 200,
+      "content_type": "application/pdf",
+      "last_modified": null,
+      "etag": null,
+      "sha256": "624c12d5111b6630dd30181e1928f3138808fc49347d1827d56a959ee84bc69d",
+      "bytes": 1420646
+    },
+    {
+      "path": "wirebond-gist.json",
+      "requested_url": "https://api.github.com/gists/9e75db58112bb49c6b2debad7dc13cb2",
+      "retrieved_utc": "2026-10-26T01:27:08.994313+00:00",
+      "modifications": "none",
+      "resolved_url": "https://api.github.com/gists/9e75db58112bb49c6b2debad7dc13cb2",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "last_modified": "Thu, 19 Feb 2026 10:40:34 GMT",
+      "etag": "W/\"ab27e2bd5fe98e54b63d466773d1c564178ef7139c660283271ac1667a474afb\"",
+      "sha256": "ab27e2bd5fe98e54b63d466773d1c564178ef7139c660283271ac1667a474afb",
+      "bytes": 22743
+    },
+    {
+      "path": "racerxdl-repo.json",
+      "requested_url": "https://api.github.com/repos/racerxdl/pcieledblink",
+      "retrieved_utc": "2026-10-26T01:27:09.687371+00:00",
+      "modifications": "none",
+      "resolved_url": "https://api.github.com/repos/racerxdl/pcieledblink",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "last_modified": "Wed, 08 Oct 2025 12:31:59 GMT",
+      "etag": "W/\"80ddd05601e8a89831ef0b6e08b2afef4d33d179a70d426f27d7dfc0ed843cb9\"",
+      "sha256": "80ddd05601e8a89831ef0b6e08b2afef4d33d179a70d426f27d7dfc0ed843cb9",
+      "bytes": 5300
+    },
+    {
+      "path": "community-driver-repo.json",
+      "requested_url": "https://api.github.com/repos/j-marjanovic/pp-sp-linux-driver",
+      "retrieved_utc": "2026-10-26T01:27:09.719264+00:00",
+      "modifications": "none",
+      "resolved_url": "https://api.github.com/repos/j-marjanovic/pp-sp-linux-driver",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "last_modified": "Thu, 30 Apr 2026 20:18:27 GMT",
+      "etag": "W/\"b0ea342b473c580b61c9e9d28c8951f11ae24f26bbaa19657307746ee2c073df\"",
+      "sha256": "b0ea342b473c580b61c9e9d28c8951f11ae24f26bbaa19657307746ee2c073df",
+      "bytes": 5631
+    },
+    {
+      "path": "academic-program.html",
+      "requested_url": "https://www.microsoft.com/en-us/research/academic-program/project-catapult-academic-program/",
+      "retrieved_utc": "2026-10-26T01:27:09.856475+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.microsoft.com/en-us/research/academic-program/project-catapult-academic-program/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null,
+      "etag": null,
+      "sha256": "c2f993334528fcaf697170705591298011d5ebb3fe2215e09dc30c89e77d7684",
+      "bytes": 174910
+    },
+    {
+      "path": "mle-evaluation-choices.html",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/datasheet/npap-evaluation-choices/",
+      "retrieved_utc": "2026-10-26T01:31:32.241335+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/devzone/datasheet/npap-evaluation-choices/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "8d2c02c54b96ec9cffe7f3d41d790839b5ed8e8f263f082ab55f358e59f10bf1",
+      "bytes": 81655
+    },
+    {
+      "path": "mle-evaluation-reference.html",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/evaluation-reference-design/",
+      "retrieved_utc": "2026-10-26T01:31:32.243274+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/devzone/evaluation-reference-design/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "e41c873afc6f2494ae1906ff7fe8f0e22b58f659ed54cf765486380e6f823fad",
+      "bytes": 67347
+    },
+    {
+      "path": "mle-product.html",
+      "requested_url": "https://www.missinglinkelectronics.com/ip-cores/npap-tcp-udp-ip-stack/",
+      "retrieved_utc": "2026-10-26T01:31:32.244465+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/ip-cores/npap-tcp-udp-ip-stack/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "25c65d64ad6e27e35bec0ce6b8372224078b1f0400523bab77df5bd69aa433db",
+      "bytes": 219491
+    },
+    {
+      "path": "mle-resource-estimates.html",
+      "requested_url": "https://www.missinglinkelectronics.com/devzone/datasheet/npap/npap_datasheet/npap-fpga-resource-estimates/",
+      "retrieved_utc": "2026-10-26T01:31:32.245209+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/devzone/datasheet/npap/npap_datasheet/npap-fpga-resource-estimates/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "fd5aa0911591b2bf13abc3e3b5fa5a5530c50c257c04b8e03f695ea711904ace",
+      "bytes": 161811
+    },
+    {
+      "path": "mle-org-repositories.json",
+      "requested_url": "https://api.github.com/orgs/missinglinkelectronics/repos?per_page=100",
+      "retrieved_utc": "2026-10-26T01:31:32.246079+00:00",
+      "modifications": "none",
+      "resolved_url": "https://api.github.com/orgs/missinglinkelectronics/repos?per_page=100",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "414cfede70db76e1220331c627bb7332ec957e6f3dffd6d1b16f08bb5cd3431d",
+      "bytes": 238512
+    },
+    {
+      "path": "fabric-content-index.json",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content?spaceKey=fabric&limit=100",
+      "retrieved_utc": "2026-10-26T01:31:33.891723+00:00",
+      "modifications": "none",
+      "resolved_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content?spaceKey=fabric&limit=100",
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "740e7b4a4eda3e96dd55c8f7d7a3a0106f6abe5925a45be443c4b5abc7768b3b",
+      "bytes": 2327
+    },
+    {
+      "path": "fabric-overview.html",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/spaces/fabric/overview",
+      "retrieved_utc": "2026-10-26T01:31:34.448682+00:00",
+      "modifications": "none",
+      "resolved_url": "https://cloud.wikis.utexas.edu/wiki/spaces/fabric/overview",
+      "status": 200,
+      "content_type": "text/html; charset=\"utf-8\"",
+      "sha256": "c3c8de4e130289ab6cfedae858db7fdf39bc0cb05f906917c995f73dbff7b92b",
+      "bytes": 1989764
+    },
+    {
+      "path": "hpe-838875.html",
+      "requested_url": "https://partsurfer.hpe.com/Search.aspx?SearchText=838875-001",
+      "retrieved_utc": "2026-10-26T01:31:34.453682+00:00",
+      "modifications": "none",
+      "resolved_url": "https://partsurfer.hpe.com/Search.aspx?SearchText=838875-001",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "8e9e711779f882a2925ad41f367e2f03c3e9289b6e8a18448a6e5876dd5efe5d",
+      "bytes": 140017
+    },
+    {
+      "path": "intel-stratixv-avmm.pdf",
+      "requested_url": "https://www.intel.com/programmable/technical-pdfs/683411.pdf",
+      "retrieved_utc": "2026-10-26T01:31:35.016793+00:00",
+      "modifications": "none",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "mle-datasheet-current.pdf",
+      "requested_url": "https://www.missinglinkelectronics.com/wp-content/uploads/2012/08/MLE_NPAP_Datasheet_for_TCP_IP_Stack.pdf",
+      "retrieved_utc": "2026-10-26T01:32:43.891944+00:00",
+      "modifications": "none",
+      "resolved_url": "https://www.missinglinkelectronics.com/wp-content/uploads/2012/08/MLE_NPAP_Datasheet_for_TCP_IP_Stack.pdf",
+      "status": 200,
+      "bytes": 929445,
+      "sha256": "44c60b9a37d62f62344e3aa69b3eb3c01836a6ef100c94aca691e70f57683358",
+      "content_type": "application/pdf"
+    },
+    {
+      "path": "fabric-home-attachments.json",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073/child/attachment?limit=100",
+      "retrieved_utc": "2026-10-26T01:32:43.893905+00:00",
+      "modifications": "none",
+      "resolved_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073/child/attachment?limit=100",
+      "status": 200,
+      "bytes": 5417,
+      "sha256": "5d656d536b64cff2d7cbc4f07be3788ea495f6ff8dd999fef6b491f5a13569f2",
+      "content_type": "application/json"
+    },
+    {
+      "path": "fabric-home-versions.json",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073/version?limit=100",
+      "retrieved_utc": "2026-10-26T01:32:43.895030+00:00",
+      "modifications": "none",
+      "resolved_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073/version?limit=100",
+      "status": 200,
+      "bytes": 42790,
+      "sha256": "3c17eaa7086d61b2f4b7c289fecbf303e1fc9b513434eebcbdb4e015f2b80e3b",
+      "content_type": "application/json"
+    },
+    {
+      "path": "fabric-harp-attachments.json",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37422743/child/attachment?limit=100",
+      "retrieved_utc": "2026-10-26T01:32:43.895774+00:00",
+      "modifications": "none",
+      "resolved_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37422743/child/attachment?limit=100",
+      "status": 200,
+      "bytes": 207,
+      "sha256": "9ac4053c5aeff88773c0353d1da4b07bd55dfce089a41bf2ba53004ab334e0a3",
+      "content_type": "application/json"
+    },
+    {
+      "path": "tacc-archive-index.json",
+      "requested_url": "https://web.archive.org/cdx/search/cdx?url=*.tacc.utexas.edu/*CatapultAcademic*&output=json&filter=statuscode:200&collapse=urlkey",
+      "retrieved_utc": "2026-10-26T01:32:43.896813+00:00",
+      "modifications": "none",
+      "error": "The read operation timed out"
+    },
+    {
+      "path": "intel-pcie-features.html",
+      "requested_url": "https://docs.altera.com/r/docs/683411/current/features",
+      "retrieved_utc": "2026-10-26T01:32:44.837496+00:00",
+      "modifications": "none",
+      "resolved_url": "https://docs.altera.com/r/docs/683411/current/features",
+      "status": 200,
+      "bytes": 2626,
+      "sha256": "db1bd5104834de3bfb1130b738a315fa9431e7889875f9ffb87f4598347c7056",
+      "content_type": "text/html;charset=UTF-8"
+    },
+    {
+      "path": "fabric-fpl-tutorial-2016.pdf",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073/child/attachment/att37437080/download",
+      "retrieved_utc": "2026-10-26T01:34:53.659309+00:00",
+      "modifications": "none",
+      "resolved_url_without_query": "https://api.media.atlassian.com/file/5ba16679-9b80-4e5c-8227-5d7a436348b3/binary",
+      "status": 200,
+      "bytes": 7747314,
+      "sha256": "51690ef4b27ebb237043535e7a174fa2b5a368a01ec46738ae3f124b860c21bc",
+      "content_type": "application/pdf"
+    },
+    {
+      "path": "fabric-home-version1.json",
+      "requested_url": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073?status=historical&version=1&expand=body.storage",
+      "retrieved_utc": "2026-10-26T01:34:53.660381+00:00",
+      "modifications": "none",
+      "resolved_url_without_query": "https://cloud.wikis.utexas.edu/wiki/rest/api/content/37421073",
+      "status": 200,
+      "bytes": 3092,
+      "sha256": "202763cb94611a326912396c3fd90b6388335bab180938d8ad23a63aee274a39",
+      "content_type": "application/json"
+    },
+    {
+      "path": "hpe-835975.html",
+      "requested_url": "https://partsurfer.hpe.com/Search.aspx?SearchText=835975-B21",
+      "retrieved_utc": "2026-10-26T01:34:53.661152+00:00",
+      "modifications": "none",
+      "resolved_url_without_query": "https://partsurfer.hpe.com/Search.aspx",
+      "status": 200,
+      "bytes": 131462,
+      "sha256": "c16419d596e83ce19bb26cf0f7fe20604995c3e930a23b87d489ecbaabd9b799",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "hpe-838874.html",
+      "requested_url": "https://partsurfer.hpe.com/Search.aspx?SearchText=838874-001",
+      "retrieved_utc": "2026-10-26T01:34:53.661950+00:00",
+      "modifications": "none",
+      "resolved_url_without_query": "https://partsurfer.hpe.com/Search.aspx",
+      "status": 200,
+      "bytes": 137783,
+      "sha256": "60051ed30108c0d7dc97304f3767d01803296f6a251b5aac3a1b423bbe9cc59d",
+      "content_type": "text/html; charset=utf-8"
+    }
+  ],
+  "repositories": [
+    {
+      "name": "pcieledblink",
+      "url": "https://github.com/racerxdl/pcieledblink",
+      "revision": "b7cd022968aeaa7b0a0102ba47fe6ba2d3aaab17",
+      "retrieved_utc": "2026-10-26T01:33:26.349251+00:00",
+      "complete_tracked_tree": true,
+      "modified": false,
+      "license": "No repository-level license identified; generated Intel notices retained. No redistribution grant inferred.",
+      "tracked_files": 262,
+      "selected_file_hashes": [
+        {
+          "path": "PCIeLedBlink.qsf",
+          "git_blob": "395f123b1b2e7743a4695b86bd3620b582e94013",
+          "bytes": 4626,
+          "sha256": "9b5eb2fccafe9742b3252facf674467d348dce177cff022e8f9fa5f11048dda5"
+        },
+        {
+          "path": "PCIeLedBlink.v",
+          "git_blob": "f7cf5983ee5ecd3c17de533dae643e22318bfada",
+          "bytes": 2969,
+          "sha256": "cb3482c453cd772e6fd954183b06e6904539ebadf8e01ab02e392f9e4e3d741f"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "f9f7d60d0475b95def4d92fccbe153a4245e9331",
+          "bytes": 212,
+          "sha256": "0fbcb57e5507e4a99e33c03fe2e9651077f68d0402c3f7f10e2c11c9daab9de5"
+        },
+        {
+          "path": "pcie2ram.qsys",
+          "git_blob": "cf9e063a847f8f1247c43a306061cc27a8e0f69b",
+          "bytes": 32186,
+          "sha256": "78e0a36bcd794084a67b889df92fc3e4501d2f6e6d9b7dd53e5b6fbf65744942"
+        },
+        {
+          "path": "pcie2ram.sopcinfo",
+          "git_blob": "9f710f19834837a707aa21e911b355a89a722ba6",
+          "bytes": 229685,
+          "sha256": "7a9540b5072b1b60f478a3bc5369952702fb75dfbab44224cf0a43ecfcfb11d4"
+        },
+        {
+          "path": "pcie2ram/synthesis/pcie2ram.v",
+          "git_blob": "7d21bc3c588f91a7b8c60bbf4ed8398dc81e3fc7",
+          "bytes": 60182,
+          "sha256": "eb5ea5f28d7ae18880b644735fe83ab96e6db7d6bac1e6151b25c3cb485e099f"
+        }
+      ]
+    },
+    {
+      "name": "pp-sp-linux-driver",
+      "url": "https://github.com/j-marjanovic/pp-sp-linux-driver",
+      "revision": "aaf043ed50befd2f23a8faf77294604050e597c6",
+      "retrieved_utc": "2026-10-26T01:33:26.395196+00:00",
+      "complete_tracked_tree": true,
+      "modified": false,
+      "license": "GPL-2.0 in C/header notices; MODULE_LICENSE GPL",
+      "tracked_files": 17,
+      "selected_file_hashes": [
+        {
+          "path": "README.md",
+          "git_blob": "96aebbfc3857f243443e07a70ec95408a164e7ac",
+          "bytes": 71,
+          "sha256": "546c1ae3809bcd724110da59cade33b013907511ce80c2c9aa2c65329936cf3c"
+        },
+        {
+          "path": "pp_sp_pcie.c",
+          "git_blob": "a8f1de5dbb002115690dccfdfbd57631700f3485",
+          "bytes": 9545,
+          "sha256": "674e4a66a5bb9d727d46b50272d722a13107ce558b231ddd359b14dd81f9ad0a"
+        },
+        {
+          "path": "pp_sp_pcie.h",
+          "git_blob": "58a84fc34ff0ae6f9f090ca6a01bda835389353c",
+          "bytes": 1115,
+          "sha256": "693940edb26826d6c48ea4a69cfbaab880cfbfbd183531b36f5d7232f1605139"
+        },
+        {
+          "path": "pp_sp_test.c",
+          "git_blob": "00a174744fef94b1766c22561c63156908c99406",
+          "bytes": 6929,
+          "sha256": "4fe031fa21b7385770223c69645875fb23a9b56ea46fc497545301b137709136"
+        }
+      ]
+    }
+  ],
+  "license_context": {
+    "OCS_specification": {
+      "version": "2.0, 2014-10-30",
+      "notice": "Microsoft copyright; specification states OWFa 1.0 availability; original legal pages retained."
+    },
+    "MLE_documents": {
+      "notice": "Original vendor pages and notices retained privately. No open-source license or ERD105 package distribution right inferred. Developer-license access described on evaluation page."
+    },
+    "racerxdl_pcieledblink": {
+      "notice": "No repository-level license identified. Generated Intel source notices remain intact; public visibility is not a redistribution grant."
+    },
+    "pp_sp_linux_driver": {
+      "notice": "C and header files explicitly state GNU GPL version 2; module declares GPL. Original headers retained."
+    },
+    "wirebond_gist": {
+      "notice": "No explicit license established by this audit; source retained for analysis only."
+    },
+    "HPE_pages": {
+      "notice": "Original manufacturer pages and copyright retained; no software package acquired."
+    },
+    "institutional_sources": {
+      "notice": "Public metadata and original PDF retained; tutorial body is password-protected and uninspected. No SDK acquired or license accepted."
+    },
+    "installed_vendor_metadata": {
+      "notice": "Quartus installation source preserved privately with original vendor notice; not republished."
+    },
+    "our_repository": {
+      "notice": "No license selected or changed."
+    }
+  },
+  "extraction_limits": {
+    "fabric-fpl-tutorial-2016.pdf": {
+      "download_sha256": "51690ef4b27ebb237043535e7a174fa2b5a368a01ec46738ae3f124b860c21bc",
+      "pdftotext": "Incorrect password",
+      "pdfinfo_url": "Incorrect password",
+      "body_inspected": false,
+      "password_or_restriction_bypass_attempted": false
+    },
+    "intel-pcie-features.html": {
+      "HTTP_status": 200,
+      "content": "JavaScript application shell; no full feature-document body claimed."
+    }
+  }
+}

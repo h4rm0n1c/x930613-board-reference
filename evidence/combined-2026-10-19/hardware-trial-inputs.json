@@ -1,0 +1,22 @@
+{
+  "baseline-abi07.sof": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+  "candidate.sof": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5",
+  "ddr-roundtrip128": "db592ace25f8b5c3ee6ab4ac6117abc96443b4eea40a7d6d64bf744d8fcdbac4",
+  "host-source/scripts/packet-qsfp-mmio32.c": "fc4ab64edd69a1d866962536662294e04d0aa4b082d0ef7a6c33fcc1c1f7fcec",
+  "host-source/scripts/packet-qsfp.py": "3d4414e2df7176914ac1458689e3d0c141f2cecfef8e5d149b704a3694abe424",
+  "host-source/scripts/pcie-ddr-roundtrip.c": "84c2ec712504209e384a404991d51987ff3e97c1d24ded77b45792efb81cb0c3",
+  "host-source/scripts/read-platform-control.py": "6ba24a954a7d01edce7fa28ab6534ff3350c08421573dce46050e24ac08deabe",
+  "host-source/scripts/read-platform-pcie.py": "e8e82166342b96a622ebf717b9faa4e1773407b13ab4b7e68a339f8e4e8e5e01",
+  "host-source/scripts/run-pcie-ddr-workflow.py": "5684c8a4c87e798861e57489fe3d98be60a4955bca4c3e8c12843606697caf27",
+  "host-source/scripts/temperature-status.py": "c65dc5feddaf38bd28072c6fb65243da04d5e1a4ba13980e5d5fb0a9bb0900b1",
+  "host-source/scripts/test-pcie-ddr.py": "ee4798024cf8d30a10bd06ba5c276f040cacb6178d760565b67411f1d67f89f0",
+  "host-source/tests/fixtures/packet-lifecycle-reset-drop.json": "d37b0497d1e8f57b60df9efc0902d22613ecfc59551a08b63f4eafd9c13f8a22",
+  "host-source/tests/test-packet-qsfp.py": "49a6dfbee86186be0896255a383534a5ef5195e9d4159ae4624b515af484117f",
+  "host-source/tests/test-pcie-ddr-harness.py": "e63415bef46144794d2b0ed44bb835415bb0b49fe36acd3e6badf7115cac7c3d",
+  "host-source/tests/test-pcie-ddr-workflow.py": "23a111b0d1cdc7a00e392b49a3a45c0ac981b6c85697e785151316b84c30f4c1",
+  "host-source/tests/test-platform-pcie-reader.py": "58fd10dbbe067d825ad9e5b2ca085bf701a8b1e9edc937e9589f9bba3eb0338a",
+  "load-support.py": "388413a0b95432eb14304128cc3efe8c2a863199341173f84cc0f5f92d2e627c",
+  "packet-mmio.so": "ba700ec0503603883ce729e0a9da94545f623842c032c515916770ddb6de981d",
+  "packet-operation.py": "f328fb36b67b073c7ef30d94ad8ed43376800f7b98991e81deb720c1149d9e01",
+  "run-trial.py": "dd80e46194885b8273bae37dc17ad94c220ea132939f4efb9a86ce87dc6d979f"
+}

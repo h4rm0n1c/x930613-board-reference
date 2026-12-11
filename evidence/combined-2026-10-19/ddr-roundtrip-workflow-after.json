@@ -1,0 +1,253 @@
+{
+  "allocation_expected_result_id": 1,
+  "bar_config_words_after": [
+    "0xfa008000",
+    "0xfa000000"
+  ],
+  "captured_utc": "2026-10-19T13:15:31.155128+00:00",
+  "driver_after": null,
+  "endpoint": "0000:02:00.0",
+  "pci_command_after": "0x0000",
+  "root_port": "0000:00:03.0",
+  "root_power_control_at_snapshot": "on",
+  "root_power_control_before": "on",
+  "root_power_control_to_restore": "on",
+  "sha256": {
+    "helper": "db592ace25f8b5c3ee6ab4ac6117abc96443b4eea40a7d6d64bf744d8fcdbac4",
+    "helper_source": "84c2ec712504209e384a404991d51987ff3e97c1d24ded77b45792efb81cb0c3",
+    "workflow_source": "5684c8a4c87e798861e57489fe3d98be60a4955bca4c3e8c12843606697caf27"
+  },
+  "snapshot": {
+    "abi": [
+      0,
+      11
+    ],
+    "allocation": {
+      "page_valid": true,
+      "rejected_commands": 0,
+      "request_id": 1,
+      "request_inflight": false,
+      "request_pending": false,
+      "result_id": 1,
+      "result_page": 1,
+      "result_status": 0,
+      "result_valid": false,
+      "service_present": true
+    },
+    "application_ready": true,
+    "bad_pages": 3,
+    "capabilities": [
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          2
+        ],
+        "length": 0,
+        "name": "pcie1",
+        "offset": 0,
+        "present": true,
+        "ready": true,
+        "type": 1,
+        "valid": true
+      },
+      {
+        "degraded": true,
+        "instance": 0,
+        "interface": [
+          0,
+          2
+        ],
+        "length": 0,
+        "name": "ddr",
+        "offset": 0,
+        "present": true,
+        "ready": true,
+        "type": 2,
+        "valid": true
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          4
+        ],
+        "length": 1280,
+        "name": "qsfp0",
+        "offset": 4096,
+        "present": true,
+        "ready": false,
+        "type": 3,
+        "valid": false
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          4
+        ],
+        "length": 1024,
+        "name": "qsfp1",
+        "offset": 5376,
+        "present": true,
+        "ready": false,
+        "type": 4,
+        "valid": false
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          1
+        ],
+        "length": 64,
+        "name": "telemetry",
+        "offset": 8192,
+        "present": true,
+        "ready": true,
+        "type": 5,
+        "valid": true
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          1
+        ],
+        "length": 0,
+        "name": "clocks_reset",
+        "offset": 0,
+        "present": true,
+        "ready": true,
+        "type": 6,
+        "valid": true
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          1
+        ],
+        "length": 0,
+        "name": "settings",
+        "offset": 0,
+        "present": false,
+        "ready": false,
+        "type": 7,
+        "valid": false
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          1
+        ],
+        "length": 0,
+        "name": "gpio_leds",
+        "offset": 0,
+        "present": false,
+        "ready": false,
+        "type": 8,
+        "valid": false
+      },
+      {
+        "degraded": false,
+        "instance": 0,
+        "interface": [
+          0,
+          2
+        ],
+        "length": 16,
+        "name": "events",
+        "offset": 1024,
+        "present": true,
+        "ready": true,
+        "type": 9,
+        "valid": true
+      }
+    ],
+    "control_ready": true,
+    "ddr_dma_error": {
+      "code": 0,
+      "valid": false
+    },
+    "ddr_dma_window": {
+      "busy": false,
+      "config_error": false,
+      "page": 1,
+      "service_present": true,
+      "valid": true
+    },
+    "degraded": true,
+    "dma_transport_profile": {
+      "control_native": 2048,
+      "host_aperture_bytes": 1048576,
+      "interface": [
+        0,
+        2
+      ],
+      "max_chunk_bytes": 2032,
+      "native_beat_bytes": 16
+    },
+    "events": {
+      "count": 5,
+      "dropped": 0,
+      "head": {
+        "decoded": {
+          "metadata_reserved": 0,
+          "severity": "information",
+          "severity_code": 0,
+          "source": "platform",
+          "source_code": 0,
+          "type": "platform_health_snapshot",
+          "type_code": 1
+        },
+        "metadata": 1,
+        "payload": 256,
+        "sequence": 0,
+        "timestamp_ticks": 0
+      },
+      "next_sequence": 5,
+      "rejected_acknowledgments": 0,
+      "self_test_accepted": 0
+    },
+    "failure_code": 0,
+    "image_id": 33554435,
+    "map_probe": {
+      "bad": false,
+      "page": 0,
+      "timed_out": false
+    },
+    "memory_enabled": true,
+    "packet_quiescence": {
+      "active_pending_session": 0,
+      "magic": 827607888,
+      "policy": 16777216,
+      "revision": 1
+    },
+    "platform_failed": false,
+    "qsfp_packets": {
+      "base": 4096,
+      "ethernet_validated": false,
+      "logical_lanes": 8,
+      "mode": "independent_baser_lanes",
+      "requires_explicit_capture": true
+    },
+    "state": "ready",
+    "temperature": {
+      "base": 8192,
+      "length": 64,
+      "power_measurement": false,
+      "requires_ordered_capture": true
+    },
+    "thermal_inhibit": false,
+    "usable_pages": 1048573
+  }
+}

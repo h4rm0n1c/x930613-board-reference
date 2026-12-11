@@ -1,0 +1,40 @@
+# Publication record and corrections
+
+This record replaces the dated update notes kept in the private reference repository
+(`evidence/PUBLICATION.md`, through 2026-11-24). Those notes are not part of this release.
+
+## Corrections to the November 2026 records
+
+1. **2026-11-18 source snapshot: Intel files were included, contrary to its README.**
+   - The private snapshot `snapshots/2026-11-18-source/hardware/pcie_gen3_probe/` contained two Intel-derived files:
+     - `example.sdc`, which carries an Altera licence header that does not grant redistribution;
+     - `pcie_de_ep_dma_g3x8.qsys`, Intel's PCIe AVMM DMA example system as re-saved by Qsys.
+   - Its README said no Intel generated files were included. That statement was wrong.
+   - Neither file is in this release. Recreate both from `ip/altera/altera_pcie/altera_pcie_hip_256_avmm/example_design/sv/` in your own Quartus 25.1 installation.
+2. **Development repository third-party policy.** The development repository's `third_party/README.md` said "Nothing is vendored here", but `hardware/pcie_gen3_probe/example.sdc` (Intel) was tracked. It is not in this release.
+3. **Card and cable identifiers.** The card serial was redacted in November, but one QSFP DAC cable serial was not. It is redacted here.
+
+## How this release was prepared
+
+- **Sources:** pinned revisions only.
+  - The development repository is at local checkpoint `96876c8`, its full working tree as of 2026-12-11.
+  - The private reference repository is at `4af2004`.
+  - No Git history is carried into this repository.
+- **Selection:** an explicit allowlist and exclusion list.
+- **Transforms (2026-12-11):**
+  - Local path prefixes became `<dev>`, `<corpus>`, `<reference>` and `<archive>`.
+  - Serials and LAN addresses were redacted.
+  - Patch references were neutralised.
+- **Reduction (2026-12-12):** material in these categories was removed, and each removal is logged:
+  - facts decoded from the factory configuration image;
+  - material derived from Microsoft software;
+  - results that depend on a modified Quartus fitter;
+  - Quartus and Intel IP benchmarking, characterisation and comparison results;
+  - references that depend on unpublished repositories.
+- **Screening:** each file was checked for vendor licence headers, generator banners, Qsys system XML, decompiler output, credentials, serials, binary formats and patch references.
+- **Release checks:** [VALIDATION.md](VALIDATION.md) lists the checks that ran on this tree. No hardware was accessed.
+- **Publication changes (2026-12-12):**
+  - Throughput, latency and stall figures measured with the withheld PCIe settings were replaced by "(card figure omitted)"; one claim made only of such figures was removed.
+  - The first card result with the default settings was added ([record](evidence/2026-12-12-default-settings/findings.json)). That run accessed hardware; the release checks above did not.
+  - Two build options that need unpublished files now stop with an error: `PLATFORM_DDR_DMA_TARGET` and `PLATFORM_PCIE_LINK_PROBE`.
+- Recorded results keep their original evidence labels.

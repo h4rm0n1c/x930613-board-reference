@@ -1,0 +1,22 @@
+{
+  "evidence": "CONFIRMED all12 stages exit0; hot setup -0.356ns REJECTED before loading;151 negative endpoints among512 distinct paths; all1107 inputs/SOF verified;203pins/clocks/raw bounds pass",
+  "archive": "<archive>",
+  "archive_manifest_sha256": "86d8872ad65fef49272b4dad6cb1e4173715969b116417fdf1c100a775d2bae9",
+  "files": 1220,
+  "candidate_build": "catapult-combined-physical-ckdyjbxh",
+  "hardware_access": false,
+  "image_eligible": false,
+  "status": "REJECTED",
+  "reason": "Hot setup -0.356ns;151 negative endpoints in512 distinct paths",
+  "sof_sha256": "27c57d260b47a3dcd849e53fe07125fa5c544999e63dd05b5bba4c46057ca1fb",
+  "compiler_inputs": 1107,
+  "raw_maximum_ns": {
+    "packet_snapshot": 2.276,
+    "packet_test": 2.668,
+    "ddr_request": 8.335,
+    "ddr_response": 7.11,
+    "temperature": 2.008
+  },
+  "pins": 203,
+  "clock_review_exit": 0
+}

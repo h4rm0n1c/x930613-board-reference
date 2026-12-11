@@ -1,0 +1,81 @@
+{
+ "date": "2026-11-11",
+ "scope": "Gen3 x8 link with our own image on hard IP X0",
+ "host": {
+  "root_port": "0000:00:03.0",
+  "endpoint": "0000:02:00.0",
+  "bios_slot_setting": "Gen3, x8x8 bifurcation (user report); no 00:03.2 root function present"
+ },
+ "card_trials": [
+  {
+   "id": "factory-gen3-baseline",
+   "label": "CONFIRMED",
+   "what": "Factory image after host boot with the slot set to Gen3",
+   "result": "root and endpoint LnkSta 8GT/s x8",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "0c56b5f2df9f8108600f7dfe8152510726746f9d66b3aa7b7f92b6d22b3bd192",
+     "note": "lspci -vvv root port"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "094fc1f5b306861f60ae42f3648e881086dc84fac862b91a3d973d3b857f66f3",
+     "note": "lspci -vvv factory endpoint"
+    }
+   ]
+  },
+  {
+   "id": "gen3-probe-x0-hot-reload",
+   "label": "CONFIRMED",
+   "what": "Gen3 x8 link probe on HIP X0, volatile JTAG hot reload over the factory image, no reboot",
+   "sof_sha256": "fb66a4eda58058289a1106e3de296d7a09d7edcb21892201d1b3b4f8f4ce7f15",
+   "root_link": {
+    "raw": "0xf083",
+    "speed_code": 3,
+    "width": 8,
+    "dll_active": true,
+    "training": false
+   },
+   "hold": {
+    "bad_samples": 0,
+    "samples": 240
+   },
+   "endpoint": "1172:0001 class ff0000, BAR0 4 KiB, memory and bus mastering disabled",
+   "equalisation": "EqualizationComplete, phases 1, 2 and 3 complete on root and endpoint",
+   "timing": {
+    "setup": 0.413,
+    "hold": 0.046,
+    "recovery": 0.999,
+    "removal": 0.085
+   },
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "0db6e523f43a30f8afa88412d7aab51f7747ceb8d55e411a7f7aaf022e3bfc4c",
+     "note": "runner result"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "4c1c5681890c728a000004bfa0abd5d3e0bb5881515442d766657a85298d76b7",
+     "note": "240 hold samples"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "9deacfe722cd81cc25d26b56094d44fd1dde60868a2f19d2c49fb41121f3ed4b",
+     "note": "lspci -vvv probe endpoint"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "74d9df61216e87471888b21ddde57848dfdea81e04d831796adfb2cb19bc06a8",
+     "note": "lspci -vvv root port after the hold"
+    }
+   ]
+  }
+ ],
+ "not_established": [
+  "Whether the factory table is needed, or Intel default presets also train on this host",
+  "DMA or platform services at Gen3",
+  "x8/x8 bifurcated operation; 00:03.2 still absent with the BIOS set to x8x8"
+ ]
+}

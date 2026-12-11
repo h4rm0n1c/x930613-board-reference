@@ -1,0 +1,14 @@
+X930613-001 board reference
+
+Copyright (c) 2026 h4rm0n1c
+
+This repository uses more than one licence. REUSE.toml gives the licence and
+copyright of each file. The licence texts are in LICENSES/.
+
+  Original RTL and hardware build inputs   CERN-OHL-P-2.0
+  Software, scripts and tests              BSD-2-Clause
+  Documentation and evidence records       CC-BY-4.0
+  Linux kernel module                      GPL-2.0-only
+  third_party/                             the licence in each directory
+
+See NOTICE.md for third-party notices.

@@ -1,0 +1,14 @@
+{
+  "kind": "validation",
+  "target": "check",
+  "state": "complete",
+  "created_at": 1792415603.6568193,
+  "started_at": 1792415603.7012372,
+  "argv": [
+    "make",
+    "check"
+  ],
+  "timeout_seconds": 1800,
+  "exit_code": 0,
+  "finished_at": 1792416097.1392653
+}

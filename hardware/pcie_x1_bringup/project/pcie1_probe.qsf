@@ -1,0 +1,67 @@
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY pcie1_probe_top
+set_global_assignment -name SYSTEMVERILOG_FILE "../../../hardware/pcie_x1_bringup/rtl/pcie1_probe_top.sv"
+set_global_assignment -name QIP_FILE "../qsys_generated/synthesis/pcie_x1.qip"
+set_global_assignment -name SDC_FILE "../../../hardware/pcie_x1_bringup/constraints/pcie1_probe.sdc"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+
+# PCIe1, the first physical x8 group (edge lanes 0-7).
+set_location_assignment PIN_M23 -to board_clk125
+set_instance_assignment -name IO_STANDARD "SSTL-135" -to board_clk125
+set_location_assignment PIN_AV2 -to "pcie1_rx[0]"
+set_location_assignment PIN_AT2 -to "pcie1_rx[1]"
+set_location_assignment PIN_AP2 -to "pcie1_rx[2]"
+set_location_assignment PIN_AM2 -to "pcie1_rx[3]"
+set_location_assignment PIN_AH2 -to "pcie1_rx[4]"
+set_location_assignment PIN_AF2 -to "pcie1_rx[5]"
+set_location_assignment PIN_AD2 -to "pcie1_rx[6]"
+set_location_assignment PIN_AB2 -to "pcie1_rx[7]"
+set_location_assignment PIN_AV1 -to "pcie1_rx[0](n)"
+set_location_assignment PIN_AT1 -to "pcie1_rx[1](n)"
+set_location_assignment PIN_AP1 -to "pcie1_rx[2](n)"
+set_location_assignment PIN_AM1 -to "pcie1_rx[3](n)"
+set_location_assignment PIN_AH1 -to "pcie1_rx[4](n)"
+set_location_assignment PIN_AF1 -to "pcie1_rx[5](n)"
+set_location_assignment PIN_AD1 -to "pcie1_rx[6](n)"
+set_location_assignment PIN_AB1 -to "pcie1_rx[7](n)"
+set_location_assignment PIN_AU4 -to "pcie1_tx[0]"
+set_location_assignment PIN_AR4 -to "pcie1_tx[1]"
+set_location_assignment PIN_AN4 -to "pcie1_tx[2]"
+set_location_assignment PIN_AL4 -to "pcie1_tx[3]"
+set_location_assignment PIN_AG4 -to "pcie1_tx[4]"
+set_location_assignment PIN_AE4 -to "pcie1_tx[5]"
+set_location_assignment PIN_AC4 -to "pcie1_tx[6]"
+set_location_assignment PIN_AA4 -to "pcie1_tx[7]"
+set_location_assignment PIN_AU3 -to "pcie1_tx[0](n)"
+set_location_assignment PIN_AR3 -to "pcie1_tx[1](n)"
+set_location_assignment PIN_AN3 -to "pcie1_tx[2](n)"
+set_location_assignment PIN_AL3 -to "pcie1_tx[3](n)"
+set_location_assignment PIN_AG3 -to "pcie1_tx[4](n)"
+set_location_assignment PIN_AE3 -to "pcie1_tx[5](n)"
+set_location_assignment PIN_AC3 -to "pcie1_tx[6](n)"
+set_location_assignment PIN_AA3 -to "pcie1_tx[7](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[0]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[1]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[2]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[3]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[4]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[5]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[6]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_rx[7]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[0]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[1]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[2]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[3]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[4]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[5]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[6]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "pcie1_tx[7]"
+set_location_assignment PIN_AF6 -to pcie1_refclk
+set_location_assignment PIN_AF5 -to "pcie1_refclk(n)"
+set_instance_assignment -name IO_STANDARD HCSL -to pcie1_refclk
+set_location_assignment PIN_AB28 -to pcie1_perst_n
+set_location_assignment PIN_A11 -to led0
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led0
+set_instance_assignment -name SLEW_RATE 0 -to led0

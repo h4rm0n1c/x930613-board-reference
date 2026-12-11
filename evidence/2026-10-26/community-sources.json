@@ -1,0 +1,69 @@
+{
+  "date_utc": "2026-10-25T23:51:08.197546+00:00",
+  "scope": "All six distinct external GitHub repositories linked directly from the seed README, plus the seed repository. Blog links are separate supporting sources.",
+  "repositories": [
+    {
+      "requested_url": "https://github.com/tow3rs/catapult-v3-smartnic-re",
+      "local_revision": "dc125eab3ea1d2c3e4fa62543868977a0142e019",
+      "live_head": "dc125eab3ea1d2c3e4fa62543868977a0142e019",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/tow3rs/catapult-v3-smartnic-re.git"
+    },
+    {
+      "requested_url": "https://github.com/j-marjanovic/otma-fpga-bringup",
+      "local_revision": "15e382ec0663fa666e09633eec353ffcc7b49dcf",
+      "live_head": "15e382ec0663fa666e09633eec353ffcc7b49dcf",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/j-marjanovic/pp-sp-reference-design.git"
+    },
+    {
+      "requested_url": "https://github.com/j-marjanovic/ocs-tray-mezzanine-adapter",
+      "local_revision": "615f8ecc46d45509489b2cb63000085243fa8d46",
+      "live_head": "615f8ecc46d45509489b2cb63000085243fa8d46",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/j-marjanovic/ocs-tray-mezzanine-adapter.git"
+    },
+    {
+      "requested_url": "https://github.com/j-marjanovic/jtag-quartus-ft232h",
+      "local_revision": "b32ebb43c99876d626993135eecd892d43d1b93f",
+      "live_head": "b32ebb43c99876d626993135eecd892d43d1b93f",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/j-marjanovic/jtag-quartus-ft232h.git"
+    },
+    {
+      "requested_url": "https://github.com/wirebond/catapult_v2_pikes_peak",
+      "local_revision": "0efd9c53f54791a837aa0937812b7de499ca676b",
+      "live_head": "0efd9c53f54791a837aa0937812b7de499ca676b",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/wirebond/catapult_v2_pikes_peak.git"
+    },
+    {
+      "requested_url": "https://github.com/MorriganR/Microsoft-Catapult-DDR3L-pinout",
+      "local_revision": "a7048550b60390934738f3046b84fbb842a55f20",
+      "live_head": "a7048550b60390934738f3046b84fbb842a55f20",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/MorriganR/Microsoft-Catapult-DDR3L-pinout.git"
+    },
+    {
+      "requested_url": "https://github.com/tow3rs/jtag-mpsse-blaster",
+      "local_revision": "c4ac7853081298bf37a51bc2b623c044a041a9ad",
+      "live_head": "c4ac7853081298bf37a51bc2b623c044a041a9ad",
+      "live_error": "",
+      "local_clean": true,
+      "matches_live_head": true,
+      "local_origin": "https://github.com/tow3rs/jtag-mpsse-blaster.git"
+    }
+  ]
+}

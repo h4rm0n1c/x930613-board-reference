@@ -1,0 +1,10 @@
+{
+  "label": "COMMUNITY-CONFIRMED",
+  "context": "validated extraction of recovered QSF; not an electrical trace",
+  "source_url": "https://github.com/j-marjanovic/pp-sp-reference-design/blob/15e382ec0663fa666e09633eec353ffcc7b49dcf/project/otma_bringup.qsf",
+  "source_sha256": "5af0409719263f24cc1a839b0e419873f3fcadb02113d258896dc3c10633f53a",
+  "extractor": "implementation/scripts/extract-ddr-pinmap.py",
+  "output_sha256": "a048d26b9206c4e6f8279745a6359850623494162ac0721f1e37b2aae85f55af",
+  "assignments": 128,
+  "format_modification": "CSV line endings normalized to LF; assignments unchanged"
+}

@@ -1,0 +1,22 @@
+{
+  "hardware_actions": false,
+  "image_eligible": false,
+  "status": "pass",
+  "generated_dma_sha256": "73ada3e1d9459f4b80ff369365262b8010b04bede8f0579803d5cf7ad5a0a549",
+  "tests": {
+    "dma": {
+      "exit": 0,
+      "log": "<dev>/build/catapult-combined-ready-m43bxxkc/exact-generation-dma.log",
+      "evidence": [
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/generated-dma-pipeline.ndrYDZ"
+      ]
+    },
+    "ddr": {
+      "exit": 0,
+      "log": "<dev>/build/catapult-combined-ready-m43bxxkc/exact-generation-ddr.log",
+      "evidence": [
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/generated-ddr-fabric.njhNLA"
+      ]
+    }
+  }
+}

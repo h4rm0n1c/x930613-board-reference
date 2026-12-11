@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Retarget a QSF's pcie1_* PCIe ports from HIP X202 (AV2 group) to HIP X0.
+
+In the full x16 slot of our host, our images link on Hard IP HSSIGEN3PCIEHIP_X0_Y12
+(bank B0L, AV38 group); images on X202 (bank B0R) never detected receivers there.
+Port names keep the pcie1_* prefix.
+
+Usage: pcie-hip-x0.py PROJECT.qsf   (rewrites the file in place)
+
+Rewrites every pcie1_* location on the X202 group and refuses unknown or
+already-converted input. Transceiver settings stay at the Quartus defaults.
+The tested card images also carried six non-default transceiver settings,
+which this release withholds; a link with the defaults is UNTESTED.
+The X0 HIP needs no sv_second_pcie_hip LD_PRELOAD shim."""
+import re
+import sys
+from pathlib import Path
+
+X202_TO_X0 = {
+    # RX+ / RX- lanes 0..7
+    'AV2': 'AV38', 'AT2': 'AT38', 'AP2': 'AP38', 'AM2': 'AM38',
+    'AH2': 'AH38', 'AF2': 'AF38', 'AD2': 'AD38', 'AB2': 'AB38',
+    'AV1': 'AV39', 'AT1': 'AT39', 'AP1': 'AP39', 'AM1': 'AM39',
+    'AH1': 'AH39', 'AF1': 'AF39', 'AD1': 'AD39', 'AB1': 'AB39',
+    # TX+ / TX- lanes 0..7
+    'AU4': 'AU36', 'AR4': 'AR36', 'AN4': 'AN36', 'AL4': 'AL36',
+    'AG4': 'AG36', 'AE4': 'AE36', 'AC4': 'AC36', 'AA4': 'AA36',
+    'AU3': 'AU37', 'AR3': 'AR37', 'AN3': 'AN37', 'AL3': 'AL37',
+    'AG3': 'AG37', 'AE3': 'AE37', 'AC3': 'AC37', 'AA3': 'AA37',
+    # Reference clock and PERST#
+    'AF6': 'AF34', 'AF5': 'AF35', 'AB28': 'AC28',
+}
+LOCATION = re.compile(r'^(set_location_assignment PIN_)([A-Z]+[0-9]+)( -to "?pcie1_[^"\s]*"?\s*)$')
+LANE = re.compile(r'pcie1_(rx|tx)\[([0-7])\]')
+MARKER = '# pcie-hip-x0.py: retargeted to HIP X0 / AV38 group'
+
+
+def x0_marker(lanes):
+    return [MARKER]
+
+def retarget(text):
+    if MARKER in text:
+        raise SystemExit('QSF already retargeted to HIP X0')
+    if re.search(r'XCVR_\w+ .*pcie1_', text):
+        raise SystemExit('QSF already carries pcie1_* XCVR settings; refusing to mix')
+    out, moved, lanes = [], set(), set()
+    for line in text.splitlines():
+        m = LOCATION.match(line)
+        if m:
+            old = m.group(2)
+            if old not in X202_TO_X0:
+                raise SystemExit(f'Unexpected pcie1_* pin {old}: {line}')
+            moved.add(old)
+            lane = LANE.search(line)
+            if lane:
+                lanes.add(int(lane.group(2)))
+            line = m.group(1) + X202_TO_X0[old] + m.group(3)
+        out.append(line)
+    required = {'AF6', 'AF5', 'AB28', 'AV2', 'AV1', 'AU4', 'AU3'}
+    if not required <= moved:
+        raise SystemExit(f'Missing required pcie1_* pins: {sorted(required - moved)}')
+    return '\n'.join(out + x0_marker(lanes)) + '\n', len(moved), sorted(lanes)
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    path = Path(sys.argv[1])
+    text, moved, lanes = retarget(path.read_text())
+    path.write_text(text)
+    print(f'pcie-hip-x0: {path}: {moved} pins moved to X0/AV38; lanes {lanes}; '
+          'transceiver settings left at Quartus defaults')
+
+
+if __name__ == '__main__':
+    main()

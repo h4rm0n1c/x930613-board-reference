@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-27",
+  "hardware_access": false,
+  "board_mark_authority": "Storey Peak community BOM only; no own-card PU17 identity",
+  "observed_community_mark": "70H",
+  "selected_installed_part": null,
+  "external_watchdog_presence": "UNKNOWN",
+  "candidates": [
+    {
+      "manufacturer": "Nisshinbo",
+      "part": "RP101N251B",
+      "function": "2.5-V LDO",
+      "evidence": "Official RP101 datasheet page32, SOT-23-5 marking70H",
+      "local_file": "RP101.pdf",
+      "url": "https://www.nisshinbo-microdevices.co.jp/en/pdf/datasheet/rp101-ea.pdf",
+      "pins": {
+        "1": "VDD",
+        "2": "GND",
+        "3": "CE",
+        "4": "NC",
+        "5": "VOUT"
+      }
+    },
+    {
+      "manufacturer": "Torex",
+      "family": "XC6111",
+      "function": "Voltage detector with reset/watchdog functions",
+      "evidence": "Official shared-family PDF page24 permits first7, second0, thirdH; H repeats for two voltage options",
+      "url": "https://product.torexsemi.com/system/files/series/xc6112.pdf",
+      "local_pdf": null,
+      "coverage": "Web-rendered primary table inspected, screenshot requested; direct PDF downloads403. This JSON is an analyst transcription, not original PDF bytes.",
+      "pins": {
+        "1": "RESETB",
+        "2": "VSS",
+        "3": "MRB",
+        "4": "WD",
+        "5": "VIN"
+      }
+    }
+  ],
+  "limits": [
+    "Mark is nonunique. Neither candidate identifies installed PU17.",
+    "Package, full mark layout and board pin roles must distinguish candidates.",
+    "Watchdog-capable part does not prove its watchdog is active."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-26",
+  "hardware_access": false,
+  "inputs": [
+    {
+      "source": "<corpus>/docs/passive-observation-20261020/baseline-scan/post-model/5SGSMD5K1F40C1_post.bsd",
+      "sha256": "2f2eed034509338625c0cf222ebaf552dd297dd315720e9b42908a454b97d490",
+      "modified": false
+    },
+    {
+      "source": "<corpus>/docs/passive-observation-20261020/baseline-scan/passive-sample.log",
+      "sha256": "fd6d478e63323fe7f74a92bfeef10bd08652e7ae4e59f0074ec9cfbb8cbb5738",
+      "modified": false
+    },
+    {
+      "source": "<corpus>/docs/passive-observation-20261020/observer/post-model/5SGSMD5K1F40C1_post.bsd",
+      "sha256": "ad9f4c73981932a48df8d3dd8dba95f2ea3cda958a31caaa28ec01d5995d704c",
+      "modified": false
+    },
+    {
+      "source": "<corpus>/docs/passive-observation-20261020/observer/passive-sample.log",
+      "sha256": "db59103e08566dc259211b2daaf968f8fc12b3c9e081dacb5d3dab8607640b17",
+      "modified": false
+    }
+  ],
+  "results": [
+    {
+      "profile": "baseline-scan",
+      "samples": 8,
+      "MSEL_4_to_0": "10010",
+      "cells": {
+        "0": 1485,
+        "1": 1488,
+        "2": 1491,
+        "3": 1494,
+        "4": 1497
+      },
+      "boundary_length": 2775,
+      "ordering": "rightmost character is cell0",
+      "scope": "Pin levels during retained JTAG-loaded image; not a new POR capture"
+    },
+    {
+      "profile": "observer",
+      "samples": 128,
+      "MSEL_4_to_0": "10010",
+      "cells": {
+        "0": 1485,
+        "1": 1488,
+        "2": 1491,
+        "3": 1494,
+        "4": 1497
+      },
+      "boundary_length": 2775,
+      "ordering": "rightmost character is cell0",
+      "scope": "Pin levels during retained JTAG-loaded image; not a new POR capture"
+    }
+  ],
+  "vendor_interpretation": {
+    "scheme": "Active Serial (x1 or x4)",
+    "POR_delay": "Fast",
+    "table_VCCPGM_V": 3.0,
+    "source": "Stratix V Handbook 2011 Table 9-4; current handbook 683665 section8.2 corroborates",
+    "limits": "Nominal table voltage is not a voltage measurement; MSEL does not distinguish x1/x4 or Standard/Remote update policy"
+  },
+  "status": "PASS"
+}

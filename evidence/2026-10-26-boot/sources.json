@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-26",
+  "inputs": [
+    {
+      "path": "$QUARTUS_ROOTDIR/bin/quartus_map",
+      "sha256": "27a1bf5dd18d3ff3b1d85469db3a0d6fc4b77b6136f5b498afa60047af3cf30a",
+      "version": "25.1std.0 Build1129; see preserved logs"
+    },
+    {
+      "path": "$QUARTUS_ROOTDIR/bin/quartus_fit",
+      "sha256": "27a1bf5dd18d3ff3b1d85469db3a0d6fc4b77b6136f5b498afa60047af3cf30a",
+      "version": "25.1std.0 Build1129; see preserved logs"
+    },
+    {
+      "path": "$QUARTUS_ROOTDIR/bin/quartus_asm",
+      "sha256": "27a1bf5dd18d3ff3b1d85469db3a0d6fc4b77b6136f5b498afa60047af3cf30a",
+      "version": "25.1std.0 Build1129; see preserved logs"
+    },
+    {
+      "path": "$QUARTUS_ROOTDIR/bin/quartus_cpf",
+      "sha256": "27a1bf5dd18d3ff3b1d85469db3a0d6fc4b77b6136f5b498afa60047af3cf30a",
+      "version": "25.1std.0 Build1129; see preserved logs"
+    },
+    {
+      "path": "<dev>/host/linux/catapult-control/catapult_control.c",
+      "sha256": "69ed5825c989be6aa831c7c086720da0f829a95ebfa601932f11d0326e305309",
+      "purpose": "Current source-as-found event polling; not old SOF source provenance"
+    },
+    {
+      "path": "<corpus>/docs/emr-unloader-followup-20261019/Stratix_V_Handbook-2011.txt",
+      "sha256": "c5da1bc7b4238ffc02e033429909d7448c4d68aa7e48bd69200dc12dcd8f1eed",
+      "purpose": "Vendor MSEL Table9-4 and remote-upgrade contract"
+    }
+  ],
+  "license": "No new license selected. Original vendor notices retained in local reports; originals unchanged. Public projection contains findings and hashes only.",
+  "source_urls": [
+    "https://docs.altera.com/r/docs/683665/current/stratix-v-device-handbook-volume-1-device-interfaces-and-integration/msel-pin-settings",
+    "https://media.digikey.com/pdf/Data%20Sheets/Altera%20PDFs/Stratix_V_Handbook.pdf"
+  ],
+  "hardware_access": false,
+  "backend": "MCP Quartus backend disconnected; installed CLI used offline; no server setup"
+}

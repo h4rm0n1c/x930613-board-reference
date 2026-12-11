@@ -1,0 +1,78 @@
+{
+ "date": "2026-11-12",
+ "scope": "Gen3 x8 platform register service on hard IP X0 and the 32-bit BAR0 access rule",
+ "host": {
+  "root_port": "0000:00:03.0",
+  "endpoint": "0000:02:00.0",
+  "root_completion_timeout": "DevCtl2 range 50 us to 50 ms"
+ },
+ "card_trials": [
+  {
+   "id": "gen3-platform-wide-copy-failure",
+   "label": "CONFIRMED",
+   "what": "Gen3 platform image, step-traced platform reader copying BAR0 with a wide Python slice (mm[:])",
+   "sof_sha256": "a9d893ae4975d45ddcf8f0f8c3e87edbfb4e862a14603aa3dfefe59ecef1e80f",
+   "result": "link held 240/240; config reads, Memory Space Enable and the 16-byte header read passed; the 4 KiB copy stalled about 4.5 s, then the endpoint answered config reads with ffff",
+   "note": "The reported error 'command register did not retain requested value' came from the restore write after the endpoint stopped responding, not from the enable write.",
+   "score": "platform reader 3 of 3 failed with the wide copy; config-only command tests 5 of 5 passed on the same image",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "5d07e97c3e4dbbb200a5c04f2cd3cdb3ce06ce287f9cd2441e4a07c95b71c5c7",
+     "note": "step trace"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "ba27890da00b3ebbf645f8a3a07341a7dce471e228a84fc6990167d57b8c24a1",
+     "note": "run result"
+    }
+   ]
+  },
+  {
+   "id": "gen3-platform-dword-reader",
+   "label": "CONFIRMED",
+   "what": "Same image, reader copying BAR0 with 32-bit loads only, loaded from an isolated root port",
+   "sof_sha256": "a9d893ae4975d45ddcf8f0f8c3e87edbfb4e862a14603aa3dfefe59ecef1e80f",
+   "result": "Gen3 x8 held 240/240; 4 KiB BAR0 read in about 0.8 ms; ABI 0.7, state ready, memory enabled, 1,048,573 usable and 3 bad DDR pages",
+   "note": "Gen2 runs of this card reported 2 bad pages; the third is UNEXPLAINED.",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "e9ad1725cc8a657e956718a8c39afca88c2aeea3acebb2e216239afd87a15a0f",
+     "note": "trace and decoded platform state"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "314512f37679daf813a29ed53ea2264e125ee97e1162ce1d2fe73e093d09f731",
+     "note": "run result"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "4c1c5681890c728a000004bfa0abd5d3e0bb5881515442d766657a85298d76b7",
+     "note": "link samples"
+    }
+   ]
+  }
+ ],
+ "source_findings": [
+  {
+   "id": "gen3-rxm-single-dword",
+   "label": "CONFIRMED",
+   "what": "Intel Quartus 25.1 altpcieav_dma_rxm.sv line 265 accepts a BAR0 read only when its length is one dword; line 578 answers other reads with Completer Abort.",
+   "basis": "vendor source and Icarus simulation (+wide reproduces the abort for 2, 4 and 8 dwords)"
+  },
+  {
+   "id": "gen3-rxm-burst-bar2-only",
+   "label": "CONFIRMED",
+   "what": "enable_rxm_burst_hwtcl=1 moves only BAR2 to the bursting master (altpcieav_256_app.sv lines 246-248); BAR0 stays single-dword.",
+   "basis": "vendor source"
+  },
+  {
+   "id": "gen3-dma-native-sim",
+   "label": "UNVERIFIED",
+   "what": "A native Gen3 DMA path (Intel descriptor controller on BAR2 with an ownership gate) passes a two-page round trip in simulation; no card result.",
+   "basis": "simulation only"
+  }
+ ],
+ "excluded": "SOFs, factory flash, Intel generated RTL; local paths identify preserved originals and are not downloads"
+}

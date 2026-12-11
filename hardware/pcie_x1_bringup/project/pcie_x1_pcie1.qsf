@@ -1,0 +1,26 @@
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY pcie_x1_top
+set_global_assignment -name SYSTEMVERILOG_FILE "../../../hardware/pcie_x1_bringup/rtl/pcie_x1_top.sv"
+set_global_assignment -name QIP_FILE "../qsys_generated/synthesis/pcie_x1.qip"
+set_global_assignment -name SDC_FILE "../../../hardware/pcie_x1_bringup/constraints/pcie_x1.sdc"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+
+# First x8 group: PCIe1 lane 0 and its dedicated 100 MHz refclk/PERST pins.
+set_location_assignment PIN_AV2 -to pcie_rx
+set_location_assignment PIN_AV1 -to "pcie_rx(n)"
+set_location_assignment PIN_AU4 -to pcie_tx
+set_location_assignment PIN_AU3 -to "pcie_tx(n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to pcie_rx
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to pcie_tx
+
+set_location_assignment PIN_AF6 -to refclk
+set_location_assignment PIN_AF5 -to "refclk(n)"
+set_instance_assignment -name IO_STANDARD HCSL -to refclk
+set_location_assignment PIN_AB28 -to perst_n
+
+# BAR0 register bit drives the documented user LED for lane-0 boot tests.
+set_location_assignment PIN_A11 -to led0
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led0
+set_instance_assignment -name SLEW_RATE 0 -to led0

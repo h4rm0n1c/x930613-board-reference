@@ -1,0 +1,68 @@
+{
+  "archive": "<archive>",
+  "archive_manifest_sha256": "12c2f7a07fb2afabc0ef565f7144639d8eec62f5755b14e3dc46b03294243f9a",
+  "files": 1230,
+  "candidate_build": "catapult-combined-ready-m43bxxkc",
+  "evidence": "CONFIRMED all12 stages and offline bounded-lab review pass; four-corner positive timing,203pins/clocks, raw bounds,1107input/SOF hashes; unchanged vendor coverage limitations. No hardware result yet.",
+  "hardware_access": false,
+  "image_eligible": false,
+  "status": "offline_bounded_lab_review_pass",
+  "scope": "Positive four-corner timing and reviewed pins/clocks/crossings. Separate host/hardware preflight and finite volatile trial required. Not production signoff.",
+  "candidate_sha256": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5",
+  "baseline_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+  "compiler_inputs": 1107,
+  "timing_minima": {
+    "Slow 900mV 85C Model": {
+      "Setup": 0.043,
+      "Hold": 0.089,
+      "Recovery": 0.723,
+      "Removal": 0.121,
+      "Minimum Pulse Width": 0.096
+    },
+    "Slow 900mV 0C Model": {
+      "Setup": 0.263,
+      "Hold": 0.072,
+      "Recovery": 0.997,
+      "Removal": 0.176,
+      "Minimum Pulse Width": 0.096
+    },
+    "Fast 900mV 85C Model": {
+      "Setup": 0.272,
+      "Hold": 0.005,
+      "Recovery": 1.234,
+      "Removal": 0.07,
+      "Minimum Pulse Width": 0.094
+    },
+    "Fast 900mV 0C Model": {
+      "Setup": 0.354,
+      "Hold": 0.031,
+      "Recovery": 1.399,
+      "Removal": 0.096,
+      "Minimum Pulse Width": 0.094
+    }
+  },
+  "raw_maximum_ns": {
+    "packet_snapshot": 2.535,
+    "packet_test": 1.993,
+    "ddr_request": 8.069,
+    "ddr_response": 7.093,
+    "temperature": 1.363
+  },
+  "pins": 203,
+  "packet_clock_ratio": "8/33",
+  "adc_clock_distinct": true,
+  "afi_period_ns": 5.0,
+  "pcie_period_ns": 4.0,
+  "request_protocol_minimum_ns": 15.0,
+  "request_protocol_explanation": "Request toggle traverses two AFI synchronizers, then destination state; client captures no earlier than fourth destination edge, at least three full AFI periods. Source payload held through response.",
+  "response_protocol_minimum_ns": 12.0,
+  "response_protocol_explanation": "Three source synchronizers then registered capture on fourth source edge; source250MHz. Payload held until acknowledgment.",
+  "coverage_rows": 5670,
+  "coverage_multiset_unchanged": true,
+  "limitations": [
+    "Setup +0.043ns and fast hold +0.005ns are small positive model margins.",
+    "Existing vendor/internal testbus/JTAG coverage limitations remain; no full unconstrained-path signoff claim.",
+    "Only bounded alternating packet/DMA lab trial; no simultaneous production throughput.",
+    "No fault injection, persistent programming or I2C stimulus."
+  ]
+}

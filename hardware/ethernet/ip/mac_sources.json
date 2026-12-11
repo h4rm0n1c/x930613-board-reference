@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/alexforencich/verilog-ethernet",
+  "revision": "77320a9471d19c7dd383914bc049e02d9f4f1ffb",
+  "local_path": "third_party/verilog-ethernet",
+  "purpose": "External MIT MAC dependency, vendored verbatim with its COPYING notice; no Intel RTL is included",
+  "files_sha256": {
+    "rtl/eth_mac_10g.v": "bcc21bf95ef53be1f5c363d1e03368c1b99bfe520273a5c576f7024cd13ac310",
+    "rtl/axis_xgmii_tx_64.v": "e65559d1aad43507629efa1b54e59a9bfa650ee2e06f1ead8451c1b4134fe8e2",
+    "rtl/axis_xgmii_rx_64.v": "99d2b9578a440f03232030ae3da72eeb26b1cc8321d8eb24aa34b98fc46b8ccb",
+    "rtl/lfsr.v": "5502c8203b0dfc7246c1a2de93e60c199ded3c1d7840b106350d714f72a9a079",
+    "COPYING": "8ea57f95365e9b16a5b516f422b71269183a1ae53bab5878ae6d69039e58fe77"
+  }
+}

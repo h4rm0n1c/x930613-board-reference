@@ -1,0 +1,188 @@
+{
+ "date": "2026-11-10",
+ "scope": "PCIe hard IP selection and first full-slot x8 links on the recorded card and host",
+ "host": {
+  "root_port": "0000:00:03.0",
+  "endpoint": "0000:02:00.0",
+  "bios_slot_setting": "Gen2, x8x8 bifurcation option reported on by the user; no 00:03.2 root function was present"
+ },
+ "card_trials": [
+  {
+   "id": "probe-x0-first-action",
+   "label": "CONFIRMED",
+   "what": "X0/AV38 probe image with six transceiver settings that differ from the Quartus defaults; this release withholds their values, volatile JTAG load as first action after a power cycle",
+   "sof_sha256": "b273b18423b73a5fd01f487d935ba79cc7a8f85a50e43d4ae7a59928397fd1b4",
+   "root_link": {
+    "raw": "0xf082",
+    "speed_code": 2,
+    "width": 8,
+    "dll_active": true,
+    "training": false
+   },
+   "runner_verdict": {
+    "link_held": false,
+    "bad_samples": 240,
+    "samples": 240,
+    "reason": "runner required endpoint Data Link Layer Link Active; this HIP reports it as 0 (optional bit)"
+   },
+   "rescored": {
+    "bad_samples": 0,
+    "samples": 240,
+    "criterion": "root stable and endpoint present with matching speed/width"
+   },
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "66c64139a34a6f6110aa827bfe66abdf74f39a9f2a0a6ab44305a85b85320cdf",
+     "note": "raw runner result"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "fbe00f72638e79c12677d9593c4636c8870d0beadf4d9dff334b4a854e9a3b9c",
+     "note": "saved hold samples used for the re-score"
+    }
+   ]
+  },
+  {
+   "id": "probe-x0-independent-build",
+   "label": "CONFIRMED",
+   "what": "Independent build of the same X0/AV38 probe by a second session",
+   "result": "240 of 240 root samples 0xf082 (5 GT/s x8, DLL active); endpoint LnkSta 5GT/s x8",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "d15ba6ef3cdc2271513f93216610186f2e3f05de7babfcaeaf25ee3115a655d6",
+     "note": "sample histogram"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "ff2d36c2bae058d957c5f86a4f6df9d494e839d4a47a04dd0a8cfc6af51f1e91",
+     "note": "lspci endpoint capture"
+    }
+   ]
+  },
+  {
+   "id": "platform-x0-hot-reload",
+   "label": "CONFIRMED",
+   "what": "DDR/DMA platform image on X0, volatile JTAG hot reload over a running image, no reboot or power cycle",
+   "sof_sha256": "8e88f0ad6c579235eaba75cd4e630ac19e1a0e8fc7c788231a9cb89bf29ad3d8",
+   "scope": "hot reload over running image (no power cycle); no Link Disable before load",
+   "root_link": {
+    "raw": "0xf082",
+    "speed_code": 2,
+    "width": 8,
+    "dll_active": true,
+    "training": false
+   },
+   "hold": {
+    "bad_samples": 0,
+    "samples": 240
+   },
+   "platform_state": {
+    "abi": [
+     0,
+     7
+    ],
+    "state": "ready",
+    "control_ready": true,
+    "application_ready": true,
+    "memory_enabled": true,
+    "degraded": true,
+    "platform_failed": false,
+    "usable_pages": 1048574,
+    "bad_pages": 2
+   },
+   "timing": "met all four operating conditions: setup +0.102, hold +0.025, recovery +0.713, removal +0.098 ns",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "cbc6d174f7f4aaa1171dcc2673961b93468b5d977be750e612acc31fc2f7fb3f",
+     "note": "runner result"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "75c910b361a0b450df0615a405cbefcca7fcb05bd4faa07843de98b182cfef55",
+     "note": "decoded BAR0 control capture after the hold"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "16a1505aee1bb869d222acada14a388d88556b33b3a9a437e06e46445886d469",
+     "note": "timing report"
+    }
+   ]
+  },
+  {
+   "id": "platform-x0-ddr-roundtrip",
+   "label": "CONFIRMED",
+   "what": "Host-to-DDR-to-host DMA round trip, two pages of 4096 bytes, xorshift32 seed 0x12345678, at Gen2 x8",
+   "result": [
+    "PCIe DDR roundtrip PASS: 4096 bytes pattern=xorshift32 seed=0x12345678 pages=1; host IOVAs 0x10000->0x11000; card-local target 0x00200000; payload/guards verified, DMA reset, mappings released; initially invalid window remains selected to an allocated page",
+    "PCIe DDR roundtrip PASS: 4096 bytes pattern=xorshift32 seed=0x12345678 pages=1; host IOVAs 0x10000->0x11000; card-local target 0x00200000; payload/guards verified, DMA reset, mappings released"
+   ],
+   "first_attempt": {
+    "result": "CATP ABI/aperture/DMA profile or ready DDR capability mismatch",
+    "cause": "8-byte-beat helper used against a 16-byte-beat image; refused before bus mastering"
+   },
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "4a4593515cbed7d95c5be3b78df32905f8a5a9f789a2458b0d6e9ef1b796af29",
+     "note": "helper log"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "e90100c452cbeac60519dc756d3829085edd8e5cb64351c2948eb4a7958b7c2f",
+     "note": "helper log"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "52acefb0aadfe3dfcbca4ba411c6ee897edf32b9a4b27b36e42a184919d3be82",
+     "note": "refused first attempt"
+    }
+   ]
+  }
+ ],
+ "not_established": [
+  "Whether the hard IP move or the six transceiver settings is the necessary change",
+  "Gen3 operation of the X0 hard IP",
+  "x8/x8 bifurcated operation with both hard IPs",
+  "Survival of PERST# on a warm reboot with our image in configuration flash",
+  "Host BIOS support for x8/x8 bifurcation on this slot"
+ ],
+ "source_checks": [
+  {
+   "path": "scripts/build-catapult-diag.sh",
+   "sha256": "6fa2b9335bdf519e277ed7403e2a20eb13c1ea4ae1458a3d1c7e45c7c090abb3",
+   "witnesses": [
+    {
+     "line": 25,
+     "text": "pcie_hip=${CATAPULT_PCIE_HIP:-x0}"
+    }
+   ]
+  },
+  {
+   "path": "scripts/pcie-ddr-roundtrip.c",
+   "sha256": "81f80e62e33b5355b99d8216bcbc759ad27b8100c7b547b167216c50ef8bbe50",
+   "witnesses": [
+    {
+     "line": 1778,
+     "text": "if (argc == 2 && strcmp(argv[1], \"--profile\") == 0) {"
+    }
+   ]
+  },
+  {
+   "path": "hardware/board_inventory/constraints/pcie1_inventory.sdc",
+   "sha256": "246abfbff6e8700330f06fed89f6f3dcc0b5976c1e13ebf19742fae305f4dff8",
+   "witnesses": [
+    {
+     "line": 69,
+     "text": "set hip_npor_release [get_registers {*hip_reset_release*release_pipe[1]}]"
+    },
+    {
+     "line": 61,
+     "text": "set app_reset_release_stages [get_registers {*app_reset_release*release_pipe[*]}]"
+    }
+   ]
+  }
+ ]
+}

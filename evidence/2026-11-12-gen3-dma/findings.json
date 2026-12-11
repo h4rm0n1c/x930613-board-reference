@@ -1,0 +1,213 @@
+{
+ "date": "2026-11-12",
+ "scope": "Gen3 x8 host-to-DDR DMA through Intel's descriptor controller and our operation gate, its throughput, and the build and operating lessons from bringing it up",
+ "host": {
+  "root_port": "0000:00:03.0",
+  "endpoint": "0000:02:00.0",
+  "binding": "vfio-pci, alone in its IOMMU group",
+  "bar_access": "single aligned 32-bit loads and stores only"
+ },
+ "images": [
+  {
+   "sof_sha256": "66e7790ad706df5a62e94453d5a5ad76f03b03c9c44aa8f16390bf0e57a57993",
+   "build": "seed 2; first Gen3 DMA image",
+   "timing": "met",
+   "outcome": "loaded; DMA impossible (gate stayed in power-up quarantine)"
+  },
+  {
+   "sof_sha256": "f9e39e39587f3aa023ebfc4c0aed2022124b9251b850ad23264bddc78e09d4c3",
+   "build": "seed 5 after three fixes",
+   "timing": "setup +0.003 ns, hold +0.016 ns",
+   "outcome": "DMA CONFIRMED; measured below"
+  }
+ ],
+ "card_trials": [
+  {
+   "id": "gen3-dma-first-image-quarantine",
+   "label": "CONFIRMED",
+   "sof_sha256": "66e7790ad706df5a62e94453d5a5ad76f03b03c9c44aa8f16390bf0e57a57993",
+   "what": "Volatile JTAG load, then the host tool in live mode",
+   "result": "Gen3 x8 held 120/120; BAR2 mailbox answered 'DMA1'; gate status stayed active from load onward; the tool refused before allocation; bus mastering never enabled",
+   "cause": "dma_operation_gate resets into QUARANTINE and leaves only when recovery_quiesced is high and the DDR target is idle. The top level tied recovery_quiesced low; every simulation tied it high.",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "fc072651b1e07caaa4d870a3d470ab209b51afce889395269798079e5946180e",
+     "note": "session record"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "3cd44b29693eb0d4519f72dc83e2cbc48d43003cdb34300430f0d128450ebd43",
+     "note": "traced tool run"
+    }
+   ]
+  },
+  {
+   "id": "gen3-dma-roundtrip",
+   "label": "CONFIRMED",
+   "sof_sha256": "f9e39e39587f3aa023ebfc4c0aed2022124b9251b850ad23264bddc78e09d4c3",
+   "what": "4 KiB host page to an owned DDR page and back, one process per session",
+   "result": "Runs 2, 3, 4 and 6: four completions DONE per run, returned page equal to source, guard page intact. Runs 2 and 3 were flagged only by the tool's table check, which did not yet allow the read controller's status word. Runs 4 and 6 print GEN3_DMA_ROUNDTRIP_PASS.",
+   "score": "4 of 4 data-correct round trips; 2 of 4 passed the tool's original strict table check",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "99221279ade2c10dd67614b99ca3c51fefae4cd8304f145c0f5a23898ac6a7f5",
+     "note": "session record"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "851735c689362721fb812476cde899ade55e26bbe1650cf501eed130d6f476aa",
+     "note": "run 2"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "90e994eb4b52f7bb9793f7cdbbe505ee2f7a5478911f576b7c2823561517b640",
+     "note": "run 3, table+0x008 = 1"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "4f964ba4e2d19e9da6ae328dfe3a1d1a402dc8a2dc8db24db4b7b90cbba2737c",
+     "note": "run 4 PASS"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "8ea7bb40df5eeb68ea2a4718b13e2080806dc56bdc2ad915ed535d981bf4173f",
+     "note": "run 6 PASS after the rejection"
+    }
+   ]
+  },
+  {
+   "id": "gen3-dma-unowned-rejection",
+   "label": "CONFIRMED",
+   "sof_sha256": "f9e39e39587f3aa023ebfc4c0aed2022124b9251b850ad23264bddc78e09d4c3",
+   "what": "DDR window selected on a healthy page that was never allocated",
+   "result": "Both directions completed FAILED, fault DDR, error 9 (page access); no payload completion followed; destination and guard pages unchanged; the next owned round trip passed",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "8c6afee4f56ef8705e5280a4fc453f9dd7dde8c6f2124c6e65401eb64be64ea4",
+     "note": "run 5"
+    }
+   ]
+  },
+  {
+   "id": "gen3-dma-unlogged-session",
+   "label": "INFERRED",
+   "sof_sha256": "f9e39e39587f3aa023ebfc4c0aed2022124b9251b850ad23264bddc78e09d4c3",
+   "what": "Procedure fault: a health-polling loop ran the live tool, which performed one full session with its output discarded",
+   "result": "A later read-only snapshot shows four completions, all acknowledged, the last DONE. The data comparison was lost, so the pass is inferred only.",
+   "lesson": "Poll with a read-only mode. Every live session consumes an allocation and a descriptor slot.",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "3731277851453cc50255d7d8ebb2ab5b7b62903eb1f0d4121ecc79edbd9ab6bd",
+     "note": "read-only snapshot"
+    }
+   ]
+  },
+  {
+   "id": "gen3-dma-throughput",
+   "label": "CONFIRMED",
+   "sof_sha256": "f9e39e39587f3aa023ebfc4c0aed2022124b9251b850ad23264bddc78e09d4c3",
+   "what": "--bench: one owned page; 64, 256, 1024 and 4096 bytes, 20 round trips each; host CLOCK_MONOTONIC from the last-pointer write to the spin-polled mailbox completion",
+   "result_median_us": {
+    "64": {
+     "host_to_ddr": 7.75,
+     "ddr_to_host": 9.43
+    },
+    "256": {
+     "host_to_ddr": 10.83,
+     "ddr_to_host": 14.81
+    },
+    "1024": {
+     "host_to_ddr": 21.51,
+     "ddr_to_host": 35.9
+    },
+    "4096": {
+     "host_to_ddr": 63.0,
+     "ddr_to_host": 119.01
+    }
+   },
+   "result_mb_per_s_4096": {
+    "host_to_ddr": 65.0,
+    "ddr_to_host": 34.4
+   },
+   "descriptor_fetch_us": 2.44,
+   "integrity": "80 of 80 round trips data-correct, untouched page tail checked; status words 80/80 in both directions; no kernel messages; bus mastering off afterwards",
+   "analysis": "INFERRED from the 1 KiB to 4 KiB slope: about 108 ns (27 cycles at 250 MHz) per 8-byte beat into DDR and 216 ns (54 cycles) out. The one-beat, one-outstanding DDR bridge sets the rate, not PCIe.",
+   "evidence": [
+    {
+     "local_path": "<archive>",
+     "sha256": "926545ff455fddabe00e07e2e1a331cdf06da3a159f8a60b91342c5ab73c2424",
+     "note": "benchmark log"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "22e77d3d38873a13d0d7e46ec5cb91a16a6052a21d19699bb475e0bb899585c6",
+     "note": "session record"
+    },
+    {
+     "local_path": "<archive>",
+     "sha256": "3df57e08925667c3668c23e6e09a4518551250a7caa24c711627bfac662fa387",
+     "note": "tool source used; identical to the snapshot copy"
+    }
+   ]
+  }
+ ],
+ "source_findings": [
+  {
+   "id": "gen3-dma-status-words",
+   "label": "CONFIRMED",
+   "context": "card-trial",
+   "finding": "On the card both descriptor controllers write 1 to their own table at base + 4 x ID after each payload. Intel's generated simulation shows neither: its fabric ties the Txs port off, and the Qsys listing marks the read controller's status master as terminated.",
+   "unknown": "How the read controller's word reaches host memory."
+  },
+  {
+   "id": "gen3-dcs-protocol",
+   "label": "CONFIRMED",
+   "context": "simulation-and-card",
+   "finding": "Descriptor controller registers on BAR2: read controller at 0x000, write controller at 0x100; table base 0x00/0x04, FIFO 0x08/0x0C, last pointer 0x10, size 0x14, control 0x18. Writing FIFO low reloads the table address. Last pointers read 0xFF after load. Each direction produces two completions: the fetch (ID 0x80|n read, 0xC0|n write), then the payload (ID n). The controllers keep their state between host processes."
+  },
+  {
+   "id": "gen3-dcs-index-127",
+   "label": "INFERRED",
+   "context": "vendor-source",
+   "finding": "Descriptor index 127 makes the controller wrap its table address. Our tool stops at 126; reload the image for more slots."
+  },
+  {
+   "id": "gen3-gate-startup-quarantine",
+   "label": "CONFIRMED",
+   "context": "card-and-simulation",
+   "finding": "A gate that resets into quarantine needs a release that exists in hardware. Our fix leaves the power-up quarantine once; a later fault quarantine still holds until reset. Simulations now tie recovery_quiesced low, as the hardware does."
+  }
+ ],
+ "build_findings": [
+  {
+   "id": "quartus-synchronizer-ram-inference",
+   "label": "CONFIRMED",
+   "context": "compilation",
+   "finding": "Quartus 25.1 inferred a three-stage, 80-bit synchronizer as altshift_taps RAM. That is unsafe for clock crossing and failed 250-MHz timing (-0.148 ns). preserve plus AUTO_SHIFT_REGISTER_RECOGNITION OFF kept it in flip-flops."
+  },
+  {
+   "id": "wide-enable-from-ownership-compare",
+   "label": "CONFIRMED",
+   "context": "compilation",
+   "finding": "An ownership compare feeding the enables of 104 bridge registers failed 250-MHz timing (-0.148 ns). Capturing every idle request unconditionally removed the path without changing behaviour; the bridge bench passes in Icarus and Verilator."
+  }
+ ],
+ "operating_findings": [
+  {
+   "id": "post-load-ddr-qualification",
+   "label": "CONFIRMED",
+   "context": "card-trial",
+   "finding": "Right after a volatile load, platform health read 0x102 (DDR startup qualification running). It later read 0xf03 (ready). DMA tools must wait for ready."
+  },
+  {
+   "id": "post-load-vfio-rebind",
+   "label": "CONFIRMED",
+   "context": "card-trial",
+   "finding": "The load harness refuses a driver-owned endpoint. Unbind before loading and bind vfio-pci again afterwards."
+  }
+ ]
+}

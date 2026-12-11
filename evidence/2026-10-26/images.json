@@ -1,0 +1,834 @@
+{
+  "date": "2026-10-25 saved verification; published 2026-10-26",
+  "origin_sha256": "b9c8e001fba80dd8a271efb9bba6dbbf11c00952198cf60584ef196828c6d799",
+  "scope": "Selected artifact/interface/tool identities. Paths and binaries are not published. The original catalog identifies full local locations.",
+  "verification": {
+    "artifact_count": 14,
+    "artifact_hashes": "all match recorded expectations",
+    "compressed_artifacts": [
+      "CLK24",
+      "CLK1"
+    ],
+    "hardware_access": false,
+    "programming": false
+  },
+  "images": [
+    {
+      "id": "R07",
+      "name": "Recovery and control baseline",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "PCIe CATP",
+        "pci_vendor_device": "1172:0001",
+        "abi": [
+          0,
+          7
+        ],
+        "bar0_bytes": 4096,
+        "bar2_bytes": 32768,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": null,
+        "profile": "Legacy exact-image control/events and owned DDR lab route; no DMA1 discovery suffix"
+      },
+      "uses": [
+        "Default volatile rollback",
+        "DDR startup qualification, page exclusion and allocation service",
+        "Control/health events; MSI measured on this exact image"
+      ],
+      "limits": [
+        "Gen1; x8 observed in full slot, x1 on riser; width stability unresolved",
+        "No production DMA queue; no active QSFP or board-telemetry service",
+        "No verified source-revision binding for this retained rollback"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25281073,
+        "stored_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+        "sof_bytes": 25281073,
+        "sof_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+        "filename": "baseline-abi07.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-platform-pcie.py",
+          "sha256": "e8e82166342b96a622ebf717b9faa4e1773407b13ab4b7e68a339f8e4e8e5e01"
+        },
+        {
+          "filename": "catapult_control.c",
+          "sha256": "69ed5825c989be6aa831c7c086720da0f829a95ebfa601932f11d0326e305309"
+        },
+        {
+          "filename": "catapult_control.ko",
+          "sha256": "cdf8ed4f0cbcde5f6f89aaa50ab644e35f14ba517a45348339aa101f2f231598"
+        }
+      ],
+      "source_provenance": {
+        "status": "UNKNOWN_original_build_binding",
+        "revision": null,
+        "note": "Original source-to-SOF binding is unknown. Do not associate nearby candidate manifests or current source with this rollback."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true
+    },
+    {
+      "id": "D128",
+      "name": "Gen2 DDR payload diagnostic",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "PCIe CATP",
+        "pci_vendor_device": "1172:0001",
+        "abi": [
+          0,
+          8
+        ],
+        "bar0_bytes": 4096,
+        "bar2_bytes": 32768,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": null,
+        "profile": "Frozen explicit native128 helper82366219c4f4; legacy ABI does not identify DMA width"
+      },
+      "uses": [
+        "Gen2 x1 host-to-owned-DDR integrity",
+        "Eight-page isolation;128 full-page iterations;846 completed native128 chunks"
+      ],
+      "limits": [
+        "Explicit16-byte native DMA profile;127beats/2032bytes per chunk;1MiB host IOVA limit",
+        "QSFP reset-held; no physical packet/native qualification",
+        "Raw response routing misses extra6ns margin goal; production timing/recovery open"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25303688,
+        "stored_sha256": "e394a83f2beeed6e6b5a6b514fa99ea86b8f5b0d39b7912370f89df8327c871e",
+        "sof_bytes": 25303688,
+        "sof_sha256": "e394a83f2beeed6e6b5a6b514fa99ea86b8f5b0d39b7912370f89df8327c871e",
+        "filename": "candidate.sof"
+      },
+      "tools": [
+        {
+          "filename": "pcie-ddr-roundtrip",
+          "sha256": "82366219c4f43d30a28277700deb6ef37a0703394a9a01403848ffd3d5f09052"
+        },
+        {
+          "filename": "run-reviewed-volatile.py",
+          "sha256": "3c7ca510c03fd54f2ba49cf3e50cef85878262cac002e67889f860fec5cbc812"
+        },
+        {
+          "filename": "run-pcie-ddr-workflow.py",
+          "sha256": "5684c8a4c87e798861e57489fe3d98be60a4955bca4c3e8c12843606697caf27"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true
+    },
+    {
+      "id": "N80",
+      "name": "Raw native80 QSFP and on-die temperature",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "PCIe CATP",
+        "pci_vendor_device": "1172:0001",
+        "abi": [
+          0,
+          10
+        ],
+        "bar0_bytes": 16384,
+        "bar2_bytes": 32768,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": null,
+        "profile": "NAT1 atBAR0+0x1000,80 parallel bits/lane; TMP1 at+0x2000"
+      },
+      "uses": [
+        "All8 raw DAC paths at10.3125Gbit/s",
+        "30-second2.475Tbit PRBS test; lease expiry/rearm; on-die temperature"
+      ],
+      "limits": [
+        "Raw PRBS, no Ethernet packets",
+        "Only measured same-card DAC topology; no module sideband control",
+        "BME off; no DMA qualification; no production thermal policy"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25320324,
+        "stored_sha256": "115c2112540cd95ad44e4ad9ad059d22027af2b30768941686c9637cac9d81bc",
+        "sof_bytes": 25320324,
+        "sof_sha256": "115c2112540cd95ad44e4ad9ad059d22027af2b30768941686c9637cac9d81bc",
+        "filename": "candidate.sof"
+      },
+      "tools": [
+        {
+          "filename": "native-qsfp.py",
+          "sha256": "e6981859c8e33cd3f1af6e9125fc2c70795a3db7381fd73be8b11f2d6f8bc268"
+        },
+        {
+          "filename": "native-qsfp-mmio32.so",
+          "sha256": "67e2021aa2d9d0a77476ac22f4762ad86ee84e799be72fb0fdfd2aa3ca0a4b2e"
+        },
+        {
+          "filename": "evaluate-dac-case.py",
+          "sha256": "eb889a5e9a5ae729203cd5f7a65eebd669c6991421a9f53abc3de67bd0c8417d"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "d1ff32575bc1eeef3ac72fe4413f10bc9fd4c607784f4f8f3291980ae13dfb1d"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true
+    },
+    {
+      "id": "P11",
+      "name": "Standalone packet lifecycle diagnostic",
+      "classification": "measured_bounded_lab_with_known_retained_fault",
+      "interface": {
+        "transport": "PCIe CATP",
+        "pci_vendor_device": "1172:0001",
+        "abi": [
+          0,
+          11
+        ],
+        "bar0_bytes": 16384,
+        "bar2_bytes": 32768,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": null,
+        "profile": "PKT1 packet-v1 atBAR0+0x1000; TMP1 at+0x2000; no qualified DMA profile"
+      },
+      "uses": [
+        "Eight BASE-R packet paths; on-die temperature",
+        "33 strict batches pass; all34 active intervals pass4352 frames"
+      ],
+      "limits": [
+        "Known retained lane7 RXdrop before batch34; strict batch34 fails",
+        "Frozen lifecycle helper; retained and active-interval results are distinct",
+        "BME off; no DMA qualification; no bonded40GbE"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25338394,
+        "stored_sha256": "3a6802a0a2278b2a31d1c0a5aed851fbd89cd44316673118d760eaa415996834",
+        "sof_bytes": 25338394,
+        "sof_sha256": "3a6802a0a2278b2a31d1c0a5aed851fbd89cd44316673118d760eaa415996834",
+        "filename": "candidate.sof"
+      },
+      "tools": [
+        {
+          "filename": "packet-qsfp.py",
+          "sha256": "6be23bed77a3354bada69dd58b182b51ad0a26339f466f893e62034c51d9e710"
+        },
+        {
+          "filename": "packet-mmio.so",
+          "sha256": "ba700ec0503603883ce729e0a9da94545f623842c032c515916770ddb6de981d"
+        },
+        {
+          "filename": "packet-operation.py",
+          "sha256": "2e52cab91333c8918aed945c96492170a1ac4eb84ea0537a42abad0bc6ba2a52"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "dd38d986a274730d10e209e50a90800ae65b07e59131ba6e10be11607aa4bb49"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true
+    },
+    {
+      "id": "C11",
+      "name": "Combined DDR, packet and temperature diagnostic",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "PCIe CATP",
+        "pci_vendor_device": "1172:0001",
+        "abi": [
+          0,
+          11
+        ],
+        "bar0_bytes": 16384,
+        "bar2_bytes": 32768,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": null,
+        "profile": "PCIe interface0.2 DMA1;16-byte native beats,2032-byte max command,1MiB IOVA limit; PKT1 and TMP1"
+      },
+      "uses": [
+        "Preferred retained combined lab profile",
+        "8 clean packet batches/1024frames alternating with DDR roundtrip,8-page isolation and128iterations"
+      ],
+      "limits": [
+        "Alternating bounded workloads, not simultaneous throughput",
+        "Small positive timing margins: setup0.043ns,hold0.005ns; vendor coverage incomplete",
+        "Exclusive VFIO DMA ownership; packets stopped during DMA; retain mappings after uncertain post-GO failure"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25354375,
+        "stored_sha256": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5",
+        "sof_bytes": 25354375,
+        "sof_sha256": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5",
+        "filename": "candidate.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-platform-pcie.py",
+          "sha256": "e8e82166342b96a622ebf717b9faa4e1773407b13ab4b7e68a339f8e4e8e5e01"
+        },
+        {
+          "filename": "packet-qsfp.py",
+          "sha256": "3d4414e2df7176914ac1458689e3d0c141f2cecfef8e5d149b704a3694abe424"
+        },
+        {
+          "filename": "packet-mmio.so",
+          "sha256": "ba700ec0503603883ce729e0a9da94545f623842c032c515916770ddb6de981d"
+        },
+        {
+          "filename": "ddr-roundtrip128",
+          "sha256": "db592ace25f8b5c3ee6ab4ac6117abc96443b4eea40a7d6d64bf744d8fcdbac4"
+        },
+        {
+          "filename": "run-pcie-ddr-workflow.py",
+          "sha256": "5684c8a4c87e798861e57489fe3d98be60a4955bca4c3e8c12843606697caf27"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "dd80e46194885b8273bae37dc17ad94c220ea132939f4efb9a86ce87dc6d979f"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "tool_selection_note": "Use host-fix/scripts/read-platform-pcie.py, not the earlier host-source reader."
+    },
+    {
+      "id": "BRD1",
+      "name": "External board telemetry producer",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "027CA0B7",
+        "profile": "BRT0+BRT1,288bits each;BRD1/1 local64-byte register image"
+      },
+      "uses": [
+        "One bounded TMP411/INA219 batch through realBRD1 registers",
+        "Temperature,voltage/shunt,current/power decoding"
+      ],
+      "limits": [
+        "No PCIe mapping; no continuous service integration",
+        "Exclusive monitor-bus lease and at24 coordination required",
+        "Remote route/accuracy and total-card power coverage unknown"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25067433,
+        "stored_sha256": "24bde5c7304d2f7137ccea727539aaa8da58d05d2e946430668dbcd2de6a3ba8",
+        "sof_bytes": 25067433,
+        "sof_sha256": "24bde5c7304d2f7137ccea727539aaa8da58d05d2e946430668dbcd2de6a3ba8",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "c7d494581c126258a4b575971d05064aac35e3df09563f782b3bea9ee801d0f4"
+        },
+        {
+          "filename": "decode-board-telemetry.py",
+          "sha256": "5d5438f6ec4af8ffed73ef6c63759751017801abbd5838a82a11f75f0e85228c"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "4c6d6a5522b104d34e7450f887d69abaa651d17d628d6add8afde1e196aba3e4"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 19,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "QSID",
+      "name": "NIC DAC identity",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "02849CE6",
+        "profile": "QSID,288bits,8-bit frozen report selector;8 pages"
+      },
+      "uses": [
+        "103 guarded pointer-only reads; Ubiquiti DAC-QSFP28-0.5M identity and checksums"
+      ],
+      "limits": [
+        "NIC/QSFP0 only; no module-control/page/data write",
+        "Stops on unsupported identifier,not-ready,page mismatch or bus error",
+        "EEPROM declarations,not new interoperability qualification"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25065182,
+        "stored_sha256": "858c6ecad23bb4d22ae08a6dc8607414fcc54878e481dea9abfcd8dccee14026",
+        "sof_bytes": 25065182,
+        "sof_sha256": "858c6ecad23bb4d22ae08a6dc8607414fcc54878e481dea9abfcd8dccee14026",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "972d9a3461aee15dc8c2669666193e0f33b672e12274cb9b2a7f47dcead4c786"
+        },
+        {
+          "filename": "decode-peripheral-identity.py",
+          "sha256": "06d744a7ba5b368c16d0d8b7aa3128464b28d74c8bff3d1babcd0e6e2f15c06c"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "19b3f1788d99e5f96d1d6e56cf4727254e217acb76240b921bda072e94cdadfd"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 16,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "QSRD",
+      "name": "QSFP management presence and cage mapping",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "02670DF2",
+        "profile": "QSRD,96bits,fixed read-only report"
+      },
+      "uses": [
+        "Four finite current-address attempts; QSF and reversed orientations",
+        "NIC=QSFP0 AB24/AC24;Switch=QSFP1 AA25/AB25 from one-ended DAC"
+      ],
+      "limits": [
+        "Current pointer data is not explicit module identity",
+        "No high-speed cage/lane correlation or module sideband control"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25064106,
+        "stored_sha256": "be1c693cadab34575bbc2a0642236ede4cb3a0c8efc1708d58162f6eadf7ab15",
+        "sof_bytes": 25064106,
+        "sof_sha256": "be1c693cadab34575bbc2a0642236ede4cb3a0c8efc1708d58162f6eadf7ab15",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "bebfad899720cee2e9d09fd022236d35d7683698d1e2993afe09c48478891fe5"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "d02b1504a2f167b63a1245adb769ee80f547068580d18b3169360658c1a62ced"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 13,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "I2CR",
+      "name": "Known-address management discovery",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "02A87D33",
+        "profile": "I2CR,488bits,fixed report"
+      },
+      "uses": [
+        "28 finite current-address reads across4 corroborated bus pairs",
+        "Direct-slot addresses0x41/4c/51/6a plus clock6e and QSFP50"
+      ],
+      "limits": [
+        "No blind scan or pointer/data write",
+        "Needs confirmed bus bias and shared monitor-bus ownership; old riser low-bus result is historical"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25066174,
+        "stored_sha256": "c1229318b455abc386efb71ff04b8e7485ca0d5bbed97c62a317ded557fdf19c",
+        "sof_bytes": 25066174,
+        "sof_sha256": "c1229318b455abc386efb71ff04b8e7485ca0d5bbed97c62a317ded557fdf19c",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "0d232ef7ed854ff3b01199332522c4d389d441ffba9f50eca23a7d8a354b52e2"
+        },
+        {
+          "filename": "decode-known-i2c-addresses.py",
+          "sha256": "fdf1db0c4565348f41920196169d2cec5e1585d7abf83e066ea35eb66874f385"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "6c65ce8c42e0781961f75b2205743403fe09b7c65051b79d66458cd2b5152cb5"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 11,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "U5",
+      "name": "Corrected finite TMP411 pointer reader",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "0278AAE7",
+        "profile": "U5RD,288bits,fixed report"
+      },
+      "uses": [
+        "Eight documented identity/config/temperature byte reads",
+        "Corrected final-NACK low phase; all8 physical reads complete"
+      ],
+      "limits": [
+        "No status/alarm register read or continuous telemetry",
+        "Use corrected c745 image; old ec2c image aborts on final-NACK qualification",
+        "Monitor-bus ownership and remote validity remain separate"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25065348,
+        "stored_sha256": "c74523393a341f8ce59388a4e6728d302a6f20d84865cf463cf6acce9634a5a7",
+        "sof_bytes": 25065348,
+        "sof_sha256": "c74523393a341f8ce59388a4e6728d302a6f20d84865cf463cf6acce9634a5a7",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "db9063fa55179782de7986f973fe4c7e751489186a6f7350dbdc8661932a1c56"
+        },
+        {
+          "filename": "decode-report.py",
+          "sha256": "7a6972b33673d0fb691ed80a01bb24f7def77f771b93507eb1d8d28bbbb890c4"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "2e07b4b2f6e0442dd187ef7887bcbb0f90379c093b20e14a34e3a2231714cace"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 15,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "CLK24",
+      "name": "Clock-generator register snapshot",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "02B8F5DA",
+        "profile": "CLK0+CLK1+CLK2,288bits each,fixed reports"
+      },
+      "uses": [
+        "Read24 clock registers0..23 once; four identical presets captured"
+      ],
+      "limits": [
+        "Compressed artifact:extract before programming and verify uncompressed hash",
+        "No frequency,output-enable or preset change",
+        "644.53125MHz is inferred from register map,not calibrated measurement"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "gzip",
+        "stored_bytes": 636660,
+        "stored_sha256": "9c5b0c3e0a57585d75ab7e08e4c332617054e6b436143cb71b7b6997447aeea1",
+        "sof_bytes": 25069368,
+        "sof_sha256": "5f44e49dddc63624e08bb2c3f8687d69b953f05cd364f58bd6d60da651ea39fe",
+        "filename": "observer.sof.gz"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "d25210f97735420baf3055f461a132f54d77aec19f21c0778478923f34430f7d"
+        },
+        {
+          "filename": "decode-clock-snapshot.py",
+          "sha256": "6a8447d04850849c187befbbec7fd16559b8963227b0f8969ffedccdeeb9579c"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "075e6ad6eaf194f1ffddb7eb2a630844a13f360eb0153bc710d1076c6d21f8bd"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 13,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "CLK1",
+      "name": "Historical single clock-register timing probe",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "026728EA",
+        "profile": "CLRD,128bits,fixed report"
+      },
+      "uses": [
+        "Pointer0 reads at nominal100/10/1kHz"
+      ],
+      "limits": [
+        "CLK24 preferred for complete state",
+        "Compressed artifact:extract and verify uncompressed hash",
+        "No clock configuration change or device identity proof from one byte"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "gzip",
+        "stored_bytes": 508933,
+        "stored_sha256": "13361e420e62c3fadb575e70c80166e1e26811bb12f7443c892294d0aa12ca7f",
+        "sof_bytes": 25064256,
+        "sof_sha256": "c11bff4a69f6f8b779fb873cf2c75be850564b761eaee3adf5e2dbfdc1f76a2b",
+        "filename": "observer.sof.gz"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "6d70c4b1019298e9a448d5fbfcd94d1e31c72298ee72edb205fe289edf2a4801"
+        },
+        {
+          "filename": "decode-report.py",
+          "sha256": "4c0bf81353a07fb26058503684e8a7b0ddd000d20aeeb65875aaa9c689239d72"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "7306505ba532ed2332a78f92a0a9ee319d94792cf1b237c94cf70a1fd7cc0f09"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 13,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "PAD",
+      "name": "Passive pad-level observer",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "02573157",
+        "profile": "Native2775-bit SAMPLE/PRELOAD using recorded post-configuration BSDL;no EXTEST"
+      },
+      "uses": [
+        "565 input-only pad observations plus known LED heartbeat"
+      ],
+      "limits": [
+        "Uses its own post-configuration BSDL;baseline unused cells are not physical pin evidence",
+        "Digital samples do not establish voltage,continuity or safe output permission"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25058537,
+        "stored_sha256": "320794144034260ac8f849ce51bf5f32b7633cdea30d6d02e1188c921a85adb8",
+        "sof_bytes": 25058537,
+        "sof_sha256": "320794144034260ac8f849ce51bf5f32b7633cdea30d6d02e1188c921a85adb8",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "passive-sample.tcl",
+          "sha256": "447d4d76b85085c074b829df1bb5d5156e18ff13df3f8a7ce23b7925869a7f63"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 10,
+        "missing": [],
+        "mismatched": []
+      }
+    },
+    {
+      "id": "ACT",
+      "name": "Passive activity and event capture",
+      "classification": "measured_bounded_lab",
+      "interface": {
+        "transport": "JTAG diagnostic only",
+        "pci_vendor_device": null,
+        "abi": null,
+        "bar0_bytes": null,
+        "bar2_bytes": null,
+        "expected_jtag_idcode": "029070DD",
+        "expected_usercode": "03B46E44",
+        "profile": "PASC,160bits,8-bit frozen page selector;134 captured pages"
+      },
+      "uses": [
+        "Finite1ms+1s input observation;19 detailed channels and retained events"
+      ],
+      "limits": [
+        "Event overflow explicitly truncates retained events;counts continue",
+        "No unknown-pad identity,analog voltage or physical frequency proof"
+      ],
+      "recovery_id": "R07",
+      "artifact": {
+        "storage": "sof",
+        "stored_bytes": 25064533,
+        "stored_sha256": "a2f7f1d1a4f76a8d37b2bd164fde2ca6d323b645d8a0c410685a25634dbd06fa",
+        "sof_bytes": 25064533,
+        "sof_sha256": "a2f7f1d1a4f76a8d37b2bd164fde2ca6d323b645d8a0c410685a25634dbd06fa",
+        "filename": "observer.sof"
+      },
+      "tools": [
+        {
+          "filename": "read-report.tcl",
+          "sha256": "c4368a9ddb91e5c4da1bb68d8d75b5d1e121ad09182f30150d54ab8b410fde82"
+        },
+        {
+          "filename": "decode-passive-activity.py",
+          "sha256": "eb66c411a9bc13ff144b7e388b78d84bc8757e343c7b73b1a9b6d12e97f03d30"
+        },
+        {
+          "filename": "run-trial.py",
+          "sha256": "7dd49cb00a70825950ff4c638c8716e62d1b419c04499a05211e15e6cbb31760"
+        }
+      ],
+      "source_provenance": {
+        "status": "recorded_build_inputs",
+        "revision": null,
+        "note": "No Git revision is assigned. Saved build/input records identify the retained inputs; current worktree changes do not identify the source of this SOF."
+      },
+      "load_authorized_by_catalog": false,
+      "runtime_review_required": true,
+      "review_input_audit": {
+        "verified": 13,
+        "missing": [],
+        "mismatched": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+ "date": "2026-10-26",
+ "scope": "Curated knowledge refresh; no fresh hardware measurements. Original implementation snapshots are unchanged.",
+ "source_documents": [
+  {
+   "id": "DIRECT_SLOT_SMBUS_DISCOVERY.md",
+   "origin": "development/docs/DIRECT_SLOT_SMBUS_DISCOVERY.md",
+   "sha256": "5d80bc9405beea45967f86e245a53ac818a9d9066f57d8de0f7ba22bce1fa448",
+   "bytes": 9895,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "DIRECT_SLOT_FPGA_MANAGEMENT.md",
+   "origin": "development/docs/DIRECT_SLOT_FPGA_MANAGEMENT.md",
+   "sha256": "2fe248ddb5ce093cadd938024e3e0277754e7d956762a01ed5096a00cb012bb6",
+   "bytes": 8565,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "BOARD_TELEMETRY_SERVICE.md",
+   "origin": "development/docs/BOARD_TELEMETRY_SERVICE.md",
+   "sha256": "8237415897a80fec43e65f9e4307a3de1eb1dad8cc4b653cc2fea5f979f9a700",
+   "bytes": 12217,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "BOARD_COMPONENT_MARKINGS.md",
+   "origin": "development/docs/BOARD_COMPONENT_MARKINGS.md",
+   "sha256": "ac35c089ee5775668fefb522192e277ce44597d765207be5d2aecd565fed6106",
+   "bytes": 6553,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "CARD_FRU_IDENTITY.md",
+   "origin": "development/docs/CARD_FRU_IDENTITY.md",
+   "sha256": "33e04e2ff1cc6f78eb3d13b1f2e431e10ccc4241366a905bd38b942454767b4a",
+   "bytes": 4932,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "PERIPHERAL_IDENTITY_CHECKS.md",
+   "origin": "development/docs/PERIPHERAL_IDENTITY_CHECKS.md",
+   "sha256": "d3a1c8eb428debbf59c19021ee106087b4030401782193f3fe2a8ed6827dc8c5",
+   "bytes": 8972,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "TMP411_LIMITS.md",
+   "origin": "development/docs/TMP411_LIMITS.md",
+   "sha256": "2cb645bc2fbad27fabc00fccc931d4d16f667e0bd1fff84fbb503c09fb44ebd2",
+   "bytes": 4595,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "QSFP_CAGE_MAPPING.md",
+   "origin": "development/docs/QSFP_CAGE_MAPPING.md",
+   "sha256": "7a6a9a556b67d4c57fdb9ac8d60b871b2d4ec797245b2155cf2f999d42ca01fd",
+   "bytes": 4302,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "CLOCK_REGISTER_SNAPSHOT.md",
+   "origin": "development/docs/CLOCK_REGISTER_SNAPSHOT.md",
+   "sha256": "dac30865833bf5110dd04727d17e400708ada53d6099cd13c3defc2a84f19789",
+   "bytes": 5915,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "PCIE_CLOCK_BUFFER_INTERFACE.md",
+   "origin": "development/docs/PCIE_CLOCK_BUFFER_INTERFACE.md",
+   "sha256": "504745ba38ff35b3f9a379e1b49200f1a0ca99ff4d88e7eb82c06c0bd0ee1a39",
+   "bytes": 4921,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "ENGINEERING_2026-10-23_KERNEL_DRIVER_BIND.md",
+   "origin": "development/docs/ENGINEERING_2026-10-23_KERNEL_DRIVER_BIND.md",
+   "sha256": "9e0730bdde27f018f3537167350c8b77cd705dd0c17de968e7720ff98aca0b99",
+   "bytes": 11879,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "PCIE_IDLE_OBSERVATION.md",
+   "origin": "development/docs/PCIE_IDLE_OBSERVATION.md",
+   "sha256": "8d4d285a878a05398ad9b51f230eb5b58e3af313aebb6e7d6e3e9cf07fb45cf1",
+   "bytes": 4323,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "DMA_TRANSPORT_PROFILE.md",
+   "origin": "development/docs/DMA_TRANSPORT_PROFILE.md",
+   "sha256": "5fc61dc00c26b8648aa209660478ee95d9d6de1907f9997317becfec05daa7b3",
+   "bytes": 13184,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "PCIE_HOST_ADDRESS_TRANSLATION.md",
+   "origin": "development/docs/PCIE_HOST_ADDRESS_TRANSLATION.md",
+   "sha256": "7475c98eac186343053e08c2f0c7b6f95f4ba2fdf8d164c0ec014647d9296af3",
+   "bytes": 3789,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "CONFIGURATION_CRC_MONITOR.md",
+   "origin": "development/docs/CONFIGURATION_CRC_MONITOR.md",
+   "sha256": "09409a2db72b3c947dde234ae1f9d5907a2dbf96a3c58d9a17a1dd482022bc18",
+   "bytes": 7300,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "BOOT_READINESS_AND_FALLBACK.md",
+   "origin": "development/docs/BOOT_READINESS_AND_FALLBACK.md",
+   "sha256": "38b3fcc7dd9af4d5e665d8421e0189427e1f62a398597ce612e1173bc95ec920",
+   "bytes": 9229,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "RE_DESIGN_VALUE.md",
+   "origin": "development/docs/RE_DESIGN_VALUE.md",
+   "sha256": "944dbab6843d9ef55fc82d098fc2d7766dfbcd7ab726f72284bf94a7d9129339",
+   "bytes": 15242,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "COMMUNITY_SOURCE_AUDIT.md",
+   "origin": "development/docs/COMMUNITY_SOURCE_AUDIT.md",
+   "sha256": "830cd8baa2bb32656ce0b9e8cfa63dd9de10654a0e67843e2beefb284436da41",
+   "bytes": 10135,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "FIRMWARE_IMAGES.md",
+   "origin": "development/docs/FIRMWARE_IMAGES.md",
+   "sha256": "1e5e49acc34b0dceb3867a8e5454bfc9485039a55efdb2e7fbd2abda025ba038",
+   "bytes": 13331,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "CARD_KNOWLEDGE_GAPS.md",
+   "origin": "development/docs/CARD_KNOWLEDGE_GAPS.md",
+   "sha256": "bb84bf8bfb559865b037eaa8478b83a2ea25c3d3647c9c9e184a2f26eada4ce0",
+   "bytes": 10035,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "PASSIVE_BOARD_OBSERVATION.md",
+   "origin": "development/docs/PASSIVE_BOARD_OBSERVATION.md",
+   "sha256": "8f053e025c990429f292dcaebcafe1e8b556e8831d2db6f3b7323c366e06a27f",
+   "bytes": 8882,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "PASSIVE_ACTIVITY_CAPTURE.md",
+   "origin": "development/docs/PASSIVE_ACTIVITY_CAPTURE.md",
+   "sha256": "df8a0eb4e71100af119bb54beb7a290c369e18bb1d6d56daead23f460485ea41",
+   "bytes": 9571,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "ONBOARD_PROGRAM_INVENTORY.md",
+   "origin": "development/docs/ONBOARD_PROGRAM_INVENTORY.md",
+   "sha256": "0b571a28e147dbda38f249c3a648b861396a1c4a9542d0385bbd669718d8297e",
+   "bytes": 7022,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "EXTERNAL_MANAGEMENT_SOURCE_RE.md",
+   "origin": "development/docs/EXTERNAL_MANAGEMENT_SOURCE_RE.md",
+   "sha256": "e4439587e9233bcb47178aba8870993aece06f04ddf1888bc0739ecf39a00d2e",
+   "bytes": 9134,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  },
+  {
+   "id": "DMA_ARTIFACT_CONTRACT.md",
+   "origin": "development/docs/DMA_ARTIFACT_CONTRACT.md",
+   "sha256": "04724a5dfd43c684442bdda7eb11eb66856e804ac2161a7fd7e96c0ea926f151",
+   "bytes": 8484,
+   "publication": "Source identity only; original detailed document remains in the development archive."
+  }
+ ],
+ "selected_measurements": [
+  {
+   "id": "cage-map",
+   "origin": "external-docs/qsfp-cage-map-20261025/result.json",
+   "original_sha256": "8ef676840e1a461e9730dc17103a969eb5b178a75bf3153a118322c1e0e6f49f",
+   "original_bytes": 1509,
+   "projection": "Selected fields; unique module serial/date/raw identity bytes omitted. Original remains local. Later user attribution recorded separately where applicable.",
+   "data": {
+    "hardware_access": true,
+    "dma_attempted": false,
+    "restored": true,
+    "user_setup": "NIC connected; Switch empty",
+    "initial_link": {
+     "raw": "0x7081",
+     "speed_code": 1,
+     "width": 8,
+     "dll_active": true,
+     "training": false
+    },
+    "report": "51520104A200A200A200E008",
+    "results": [
+     {
+      "slot": 0,
+      "raw": "0xe008",
+      "done": true,
+      "ack": true,
+      "stop": true,
+      "error": 0,
+      "byte": 8
+     },
+     {
+      "slot": 1,
+      "raw": "0xa200",
+      "done": true,
+      "ack": false,
+      "stop": true,
+      "error": 2,
+      "byte": 0
+     },
+     {
+      "slot": 2,
+      "raw": "0xa200",
+      "done": true,
+      "ack": false,
+      "stop": true,
+      "error": 2,
+      "byte": 0
+     },
+     {
+      "slot": 3,
+      "raw": "0xa200",
+      "done": true,
+      "ack": false,
+      "stop": true,
+      "error": 2,
+      "byte": 0
+     }
+    ],
+    "mapping": {
+     "NIC": 0,
+     "Switch": 1
+    },
+    "observations_complete": true,
+    "restored_link": {
+     "raw": "0x7081",
+     "speed_code": 1,
+     "width": 8,
+     "dll_active": true,
+     "training": false
+    },
+    "restored_startup": {
+     "bad_pages": 3,
+     "usable_pages": 1048573,
+     "state": "ready",
+     "application_ready": true,
+     "memory_enabled": true
+    },
+    "driver_restored": true
+   }
+  },
+  {
+   "id": "dac-identity",
+   "origin": "external-docs/peripheral-identity-20261025/records/qsfp-build/result.json",
+   "original_sha256": "0fb2e1a058588066c507321cbe6b702e3c2bed4f95e4f9ac7ac1f0d0a27858ed",
+   "original_bytes": 1936,
+   "projection": "Selected fields; unique module serial/date/raw identity bytes omitted. Original remains local. Later user attribution recorded separately where applicable.",
+   "data": {
+    "hardware_access": true,
+    "dma_attempted": false,
+    "restored": true,
+    "initial_link": {
+     "raw": "0x7041",
+     "speed_code": 1,
+     "width": 4,
+     "dll_active": true,
+     "training": false
+    },
+    "identity": {
+     "format": "SFF-8636 identity/1",
+     "identifier": 17,
+     "revision_compliance": 8,
+     "flat_memory": true,
+     "page_before": 0,
+     "page_after": 0,
+     "cc_base_valid": true,
+     "cc_ext_valid": true,
+     "identification_integrity_valid": true,
+     "vendor": "Ubiquiti Inc.",
+     "vendor_oui": "24:5a:4c",
+     "part_number": "DAC-QSFP28-0.5M",
+     "revision": "A3",
+     "connector_code": 35,
+     "technology_code": 10,
+     "technology": "copper unequalized",
+     "copper_length_m": 1,
+     "length_code": 1,
+     "nominal_signaling_GBd_per_lane": 25.75,
+     "legacy_ethernet_compliance": [],
+     "extended_compliance_code": 11,
+     "raw_compliance": "8000000000008000",
+     "qualification": "EEPROM declarations, not interoperability or measured-rate acceptance. Checksums do not authenticate the vendor."
+    },
+    "observations_complete": true,
+    "restored_link": {
+     "raw": "0x7081",
+     "speed_code": 1,
+     "width": 8,
+     "dll_active": true,
+     "training": false
+    },
+    "restored_startup": {
+     "bad_pages": 3,
+     "usable_pages": 1048573,
+     "state": "ready",
+     "application_ready": true,
+     "memory_enabled": true
+    },
+    "driver_restored": true
+   }
+  },
+  {
+   "id": "board-telemetry",
+   "origin": "external-docs/board-telemetry-service-20261022/reviewed-project/trial-result.json",
+   "original_sha256": "ba9b00fe567a37f55918d5a583d6b50205ccd867835c0d7a25bdd9af7a479e73",
+   "original_bytes": 2002,
+   "projection": "Selected fields; unique module serial/date/raw identity bytes omitted. Original remains local. Later user attribution recorded separately where applicable.",
+   "data": {
+    "hardware_access": true,
+    "dma_attempted": false,
+    "restored": true,
+    "measurement": {
+     "format": "BRD1/1",
+     "monitor_hz": 125000000,
+     "lease": true,
+     "busy": false,
+     "last_error": 0,
+     "error_count": 0,
+     "age_basis": "read completion; not ADC conversion time",
+     "temperature": {
+      "local_valid": true,
+      "remote_diode_qualified": false,
+      "local_c": 31.0,
+      "remote_c": null,
+      "remote_unqualified_c": 33.1875,
+      "local_q4_raw": 496,
+      "remote_q4_raw": 531,
+      "observed_manufacturer": 85,
+      "observed_device": 18,
+      "config": 0,
+      "conversion_rate_code": 8,
+      "sequence": 1,
+      "age_cycles": 2460921,
+      "age_seconds": 0.019687368
+     },
+     "voltage_monitor": {
+      "valid": true,
+      "bus_mv": 12196,
+      "shunt_uv": 400,
+      "raw_bus": 24394,
+      "raw_shunt_10uv": 40,
+      "overflow": false,
+      "config": 14751,
+      "calibration": 0,
+      "sequence": 1,
+      "age_cycles": 21,
+      "age_seconds": 1.68e-07,
+      "current_a": null,
+      "power_w": null,
+      "coverage": "sensed rail and shunt resistance unqualified"
+     },
+     "stale_cycles": 250000000,
+     "startup_cycles": 125000000,
+     "poll_cycles": 125000000
+    },
+    "observations_complete": true,
+    "restored_link": {
+     "raw": "0x7081",
+     "speed_code": 1,
+     "width": 8,
+     "dll_active": true,
+     "training": false
+    },
+    "restored_startup": {
+     "bad_pages": 4,
+     "usable_pages": 1048572
+    }
+   }
+  },
+  {
+   "id": "idle-link",
+   "origin": "external-docs/pcie-idle-observation-20261025/result.json",
+   "original_sha256": "f172e13159ec855faff585503c7404086cfc2344a4c133bffefa51b36ef01555",
+   "original_bytes": 5101,
+   "projection": "Selected fields; unique module serial/date/raw identity bytes omitted. Original remains local. Later user attribution recorded separately where applicable.",
+   "data": {
+    "evidence": "CONFIRMED on this card/host for the sampled interval only",
+    "start_utc": "2026-10-25T07:51:35.883860+00:00",
+    "end_utc": "2026-10-25T08:01:35.883903+00:00",
+    "sample_count": 121,
+    "observed_seconds": 600.0001609289902,
+    "max_sample_gap_seconds": 5.000104621984065,
+    "endpoint_link_states": [
+     [
+      "2.5 GT/s PCIe",
+      "4"
+     ]
+    ],
+    "root_link_states": [
+     [
+      "2.5 GT/s PCIe",
+      "4"
+     ]
+    ],
+    "endpoint_link_changes": [],
+    "root_link_changes": [],
+    "sample_read_errors": [],
+    "kernel_delta_lines": 0,
+    "kernel_capture_method": "Corrected dmesg --raw captures; full retained history filtered to estimated sample interval with +/-1 second tolerance. Original capture-option failure is preserved.",
+    "event_history_unchanged": true,
+    "all_samples_mmio_reads_enabled": true,
+    "all_samples_root_link_active": true,
+    "limits": [
+     "No continuous tracing; sub-five-second transient states can escape direct sampling.",
+     "Existing sticky AER bits were not cleared; recurrence of the same latched error can remain invisible.",
+     "Root AER reporting is disabled; unchanged Linux counters do not prove zero physical errors.",
+     "Control reads and the existing MSI/watchdog service were active; this is not an electrically idle or low-power qualification.",
+     "No DMA workload, reset, reload, retrain, power-policy write, AER clear, or persistent programming was requested."
+    ],
+    "user_reported_cause": "The user reports that bumping the card while removing a QSFP module caused link narrowing."
+   }
+  },
+  {
+   "id": "tmp411-limits",
+   "origin": "external-docs/tmp411-limits-20261025/decoded.json",
+   "original_sha256": "2464d0e6b229928c241f870feb0ac3e4f105120aa8941068c44830654b78db42",
+   "original_bytes": 1095,
+   "projection": "Selected fields; unique module serial/date/raw identity bytes omitted. Original remains local. Later user attribution recorded separately where applicable.",
+   "data": {
+    "format": "TMP411A limits/1",
+    "high_limit_c": {
+     "local": 85.0,
+     "remote": 85.0
+    },
+    "low_limit_c": {
+     "local": 0.0,
+     "remote": 0.0
+    },
+    "therm_limit_c": {
+     "local": 85,
+     "remote": 85
+    },
+    "therm_hysteresis_c": 10,
+    "therm_release_boundary_c": {
+     "local": 75,
+     "remote": 75
+    },
+    "hysteresis_less_than_all_high_limits": true,
+    "alert_masked": false,
+    "measurement_shutdown": false,
+    "alert_pin_mode": "ALERT interrupt",
+    "extended_range": false,
+    "conversions_per_second": 8,
+    "local_resolution_bits": 9,
+    "local_resolution_step_c": 0.5,
+    "remote_resolution_bits": 12,
+    "consecutive_out_of_limit_measurements": 1,
+    "smbus_timeout_enabled": true,
+    "n_factor_correction_signed": 0,
+    "nominal_effective_n_factor": 1.008,
+    "additive_offset_registers": "Not read: only TMP411E has documented11/12 support; card marking identifies A.",
+    "alarm_output_board_routing": "UNKNOWN",
+    "board_safe_temperature_limits": "UNKNOWN",
+    "qualification": "Configured sensor setpoints only. No thermal trip, board shutdown or physical calibration acceptance."
+   }
+  },
+  {
+   "id": "community-audit",
+   "origin": "external-docs/community-source-audit-20261026/verification.json",
+   "original_sha256": "50c402f655484cce76c655b3ff62b44d1ef6b1c2339fb9ab9dca9ca95aaa2f7d",
+   "original_bytes": 558,
+   "projection": "Selected fields; unique module serial/date/raw identity bytes omitted. Original remains local. Later user attribution recorded separately where applicable.",
+   "data": {
+    "result": "PASS",
+    "repositories_at_recorded_live_HEAD": 7,
+    "seed_external_repository_links_covered": 6,
+    "tracked_paths_inventoried": 282,
+    "original_source_files_hash_verified": 165,
+    "workbooks_decoded": 6,
+    "issue_PR_records": 20,
+    "issue_comments": 55,
+    "ddr_comparison_replayed": true,
+    "hardware_access": false,
+    "network_access_by_verifier": false,
+    "scope_limits": "Selected source/worksheet/license preservation and relevant-thread inspection; not all binary artifacts, all historical revisions, or all recursive external links."
+   }
+  },
+  {
+   "id": "health-event-msi",
+   "origin": "private-checkpoints/20261023-driver-post-probe/msi-selftest-state-after.json",
+   "original_sha256": "70f4b762442514fbaaa7877ca8203637527f175cc0ed8cea4f887888f2657ec7",
+   "original_bytes": 499,
+   "projection": "Complete technical state JSON; original source file is retained locally.",
+   "data": {
+    "endpoint": "0000:02:00.0",
+    "vendor_device": "0x1172:0x0001",
+    "driver": "catapult-control",
+    "abi_version": "0x00000007",
+    "event_transport": "msi-requested+watchdog-poll",
+    "event_irq_count": 1,
+    "event_irq_vector_counts": "0:1 1:0",
+    "event_log": "00000005 44285705 000000fe 45565454",
+    "endpoint_pci_command": "0x0406",
+    "endpoint_devsta_clear": true,
+    "raid_driver": "aacraid",
+    "raid_mount_present": true,
+    "dma_request_issued": false,
+    "persistent_storage_written": false
+   }
+  }
+ ],
+ "later_shunt_interpretation": {
+  "source": "BOARD_COMPONENT_MARKINGS.md and BOARD_TELEMETRY_SERVICE.md",
+  "context": "User visual/tracing report plus arithmetic applied to the saved shunt/bus capture. The original finite decoder output did not qualify current/power.",
+  "nominal_shunt_ohm": 0.001,
+  "sample_shunt_uv": 400,
+  "sample_bus_v": 12.196,
+  "derived_current_a": 0.4,
+  "derived_monitored_rail_w": 4.8784,
+  "total_card_coverage": "UNKNOWN"
+ },
+ "fru_summary": {
+  "context": "CONFIRMED saved-data decode; source CARD_FRU_IDENTITY.md",
+  "manufacturer": "Microsoft",
+  "product": "SPFPGA",
+  "part": "X930613-001",
+  "product_version": "2.0",
+  "checksums_valid": [
+   "common header",
+   "Product Info"
+  ],
+  "record_bytes": 88,
+  "stream_header_index": 13295,
+  "abs_eeprom_alignment": "INFERRED",
+  "unit_serial_publication": "Literal omitted; field exists and includes one trailing space.",
+  "asset_tag": "0000000",
+  "file_id": "0 ",
+  "custom": [
+   "A ",
+   "N/A"
+  ],
+  "board_info_area": false,
+  "standard_manufacturing_date": null
+ },
+ "source_boundaries": [
+  "No current Git revision assigned to an older SOF.",
+  "Community claims remain separate from own-card measurements.",
+  "Vendor boot/CRC contracts do not establish installed factory policy.",
+  "No raw flash, EEPROM dump, vendor binary or generated SOF is included."
+ ]
+}

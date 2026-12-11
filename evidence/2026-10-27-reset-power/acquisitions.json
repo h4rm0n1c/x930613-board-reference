@@ -1,0 +1,38 @@
+[
+  {
+    "file": "ES1010SI.pdf",
+    "requested_url": "https://docs.altera.com/api/khub/documents/tWq_6i7OLONDAgJn~pPxDw/content",
+    "final_url": "https://docs.altera.com/api/khub/documents/tWq_6i7OLONDAgJn~pPxDw/content",
+    "bytes": 912434,
+    "sha256": "dab6d8edba5556d631e1aae10bfdb714f4498880021ebfdfdcd6e4aee426b107",
+    "modifications": "none",
+    "status": "acquired"
+  },
+  {
+    "file": "EC7100VQI.pdf",
+    "requested_url": "https://www.infinite-electronic.kr/datasheet/5b-EC7100VQI.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "XC6111.pdf",
+    "requested_url": "https://product.torexsemi.com/system/files/series/xc6111.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "RP101.pdf",
+    "requested_url": "https://www.nisshinbo-microdevices.co.jp/en/pdf/datasheet/rp101-ea.pdf",
+    "final_url": "https://www.nisshinbo-microdevices.co.jp/en/pdf/datasheet/rp101-ea.pdf",
+    "bytes": 573586,
+    "sha256": "43eb221bf3520d37020eb5646f19645eda98cfa94c1b73c3e1fcc08509d4b341",
+    "status": "acquired",
+    "modifications": "none"
+  },
+  {
+    "file": "XC611x.pdf",
+    "requested_url": "https://product.torexsemi.com/system/files/series/xc6112.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

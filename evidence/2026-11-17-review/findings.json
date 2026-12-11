@@ -1,0 +1,30 @@
+{
+ "date": "2026-11-17",
+ "context": "Derived source-review results and historical saved tests, not new card activity.",
+ "source_repository": "private development tree",
+ "source_sha256": {
+  "docs/APPLICATION_PLATFORM.md": "47e7dc52050dcfd14e524e0f22394c283ec4b55d62496a85e59e9847b5c0f1e1",
+  "docs/APPLICATION_READINESS_GATES.md": "edf378fd86fbca60eef3183cb99db2e359b2dec52c9dcc9f156258f34f548d42",
+  "docs/CONTROL_ABI.md": "1aae999f94f70ee2ac43197409e3a4876530eaa8b31922e6f7507c18392c9f18",
+  "docs/DDR_LINE_FABRIC.md": "c2efbeffc1b7c3232a434b753082b730a7a6d97341138f2cdd92621208b6ddc4",
+  "docs/DDR_MEMORY_LIFECYCLE.md": "44545412f1e88f62ea7146970a0a431ffaf227519ddb046a457a290192f85edf",
+  "docs/DMA_OPERATION_GATE.md": "630f727a580b64a80527210ea2ea4e3bada0a1a31b24e8d3cb018479cbdb9774",
+  "docs/BOARD_COMPONENT_MARKINGS.md": "0a1630a047f3bce56048ba01cd0c19b99702670294b4822a8dd6a964bde3478c",
+  "docs/TMP411_LIMITS.md": "2cb645bc2fbad27fabc00fccc931d4d16f667e0bd1fff84fbb503c09fb44ebd2",
+  "docs/U5_MONITOR_BRINGUP.md": "f201bc19f49fce68426da7b1b120e3ea42cc06db58cd10105b03878dd61b6181",
+  "docs/PASSIVE_BOARD_OBSERVATION.md": "8f053e025c990429f292dcaebcafe1e8b556e8831d2db6f3b7323c366e06a27f",
+  "docs/PASSIVE_ACTIVITY_CAPTURE.md": "df8a0eb4e71100af119bb54beb7a290c369e18bb1d6d56daead23f460485ea41",
+  "docs/ONBOARD_PROGRAM_INVENTORY.md": "0b571a28e147dbda38f249c3a648b861396a1c4a9542d0385bbd669718d8297e",
+  "docs/MICROSOFT_HOST_DMA_PROTOCOL.md": "68e0ba6e30484612527a5909ebd217e657702af22af536dfb028d5f96a5b2218",
+  "docs/ENGINEERING_2026-10-23_KERNEL_DRIVER_BIND.md": "9e0730bdde27f018f3537167350c8b77cd705dd0c17de968e7720ff98aca0b99",
+  "docs/DESIGN_RULES.md": "7708d33c2759a31cc0dcb619ae6f463da8bd647283d17e4a448433faee5ae7ad",
+  "docs/TIMING_AUDIT.md": "fa0b4399788eb39c6ea95880c89dce58dcf006d7024050328a5b5db2aeaaae66"
+ },
+ "claims": {
+  "ddr_recovery": "CONFIRMED in paired simulation using a behavioral backend; physical DBE retirement remains unverified.",
+  "driver_msi": "CONFIRMED on the recorded ABI 0.7 image and host for one event; earlier failures remain recorded.",
+  "sensor_limits": "CONFIRMED in two saved card register captures; safe thermal limits and alarm routes remain unknown.",
+  "source_scope": "Excluded unique identity and raw factory/vendor material remain local."
+ },
+ "review_date": "2026-11-18"
+}

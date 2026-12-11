@@ -1,0 +1,19 @@
+{
+  "evidence": "CONFIRMED physical snapshots plus explicitly labeled offline arithmetic replay",
+  "archive": "<archive>",
+  "manifest_sha256": "e2dfc9e56d2c02cc659b3b59d91e964bf71b5140591506106682017a713d8c1e",
+  "candidate_sha256": "3a6802a0a2278b2a31d1c0a5aed851fbd89cd44316673118d760eaa415996834",
+  "strict_clean_batches": 33,
+  "strict_failed_batch": 34,
+  "all_34_active_transfer_intervals_good": true,
+  "payload_frames": 4352,
+  "pre_session_event": "Lane7 RXdrop1 present before ARM (armed0), unchanged after admission and after TEST; no FCS/malformed/overflow/underflow/bad-payload events",
+  "mechanism": "Exact STOP-vs-RX-start/internal fence cause UNVERIFIED; occurrence between application batches CONFIRMED",
+  "restored": true,
+  "restored_startup": {
+    "bad_pages": 4,
+    "usable_pages": 1048572
+  },
+  "host_coexistence_checked": true,
+  "host_policy_restored": true
+}

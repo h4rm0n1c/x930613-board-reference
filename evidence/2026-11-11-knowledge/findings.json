@@ -1,0 +1,127 @@
+{
+ "date": "2026-11-11",
+ "scope": "Factory Gen3 link in the full slot, Gen2 x8 reconfiguration count, Gen3 IP boundary, test_in value, package pad functions, I2C bus numbering, DMA completion contract",
+ "card_observations": [
+  {
+   "id": "factory-gen3-x8-full-slot",
+   "label": "CONFIRMED",
+   "what": "Factory image 1414:b100 after host boot, full x16 slot",
+   "results": [
+    {
+     "date": "2026-11-04",
+     "endpoint_lnksta": "8GT/s x8",
+     "evidence": {
+      "local_path": "<archive>",
+      "sha256": "62bbed37510e06d56d6af2cb114feed238de529dd6c819a2b0dfef71106a8883",
+      "note": "lspci -vv endpoint capture"
+     }
+    },
+    {
+     "date": "2026-11-04",
+     "endpoint_lnksta": "5GT/s (downgraded) x8",
+     "evidence": {
+      "local_path": "<archive>",
+      "sha256": "1245f07b3dd0d27fa1a2418540efca88f462f1c17bfb3d5e724f6b28ecffac13",
+      "note": "lspci -vv endpoint capture, earlier boot"
+     }
+    },
+    {
+     "date": "2026-11-10",
+     "root_lnksta_samples": 12,
+     "all_0x7083": true,
+     "decode": "0x7083 = 8 GT/s, x8, DLL active",
+     "evidence": {
+      "local_path": "<archive>",
+      "sha256": "330bb7e25aa44bb6d344df3b903a408ae9ebda6b37d42d65519b5ff68d56d2e9",
+      "note": "root port preflight samples"
+     }
+    }
+   ],
+   "limits": "Two of three captures reached Gen3; the cause of the Gen2 boot is not recorded. The BIOS slot speed setting has since changed to Gen2."
+  }
+ ],
+ "source_checks": [
+  {
+   "path": "scripts/build-pcie-x1.sh",
+   "sha256": "409c8b085966c902310c6c87db08c121cc383962c4b492d40bd5cc636470c052",
+   "witnesses": [
+    {
+     "line": 212,
+     "text": "# The Gen1/2 x8 reference uses ten transceiver-controller interfaces and"
+    },
+    {
+     "line": 217,
+     "text": "if parameter.get(\"name\") == \"number_of_reconfig_interfaces\":"
+    }
+   ]
+  },
+  {
+   "path": "docs/ENGINEERING_2026-11-04_AV1_DDR_DMA_GEN2_X8_TRIAL.md",
+   "sha256": "7e53a7825aa076db4ebf475bbaa1b69f49c03cc160b5a873a9f9bc628f8daf02",
+   "witnesses": [
+    {
+     "line": 277,
+     "text": "transceiver controller for ten interfaces but left the PCIe reconfiguration"
+    },
+    {
+     "line": 268,
+     "text": "25.1 has Gen1/2 x8 variants, but its parameter validation rejects Gen3 x8."
+    },
+    {
+     "line": 273,
+     "text": "fit. It includes the Gen3 PCIe reconfiguration driver, eleven-interface"
+    }
+   ]
+  },
+  {
+   "path": "docs/ENGINEERING_2026-11-05_PCIE1_MINIMAL.md",
+   "sha256": "421b218f7febd67cc45ee2cf2e5f05cb879827b7bf0f1548aa08e5f73edf887e",
+   "witnesses": [
+    {
+     "line": 25,
+     "text": "used `0x88`. Intel's documented value is `0xA8`:"
+    },
+    {
+     "line": 29,
+     "text": "- Intel's V-series PCIe guide \"Test Signals\" table: bit 5 = 1 prevents"
+    },
+    {
+     "line": 37,
+     "text": "use `0x90`, which sets bits [4:3] to `10` against the documented `01`."
+    }
+   ]
+  },
+  {
+   "path": "docs/PIN_MAP.md",
+   "sha256": "2b0ef4917a62a902ef7155fc4952252f22801940738979aad91fe86b97d60e29",
+   "witnesses": [
+    {
+     "line": 16,
+     "text": "exact F1517 package table: AR34/RZQ_0,AK6/RZQ_1,J6/RZQ_4,AN34/CLKUSR,"
+    },
+    {
+     "line": 34,
+     "text": "### I2C bus numbering and measured monitor-bus access"
+    }
+   ]
+  },
+  {
+   "path": "docs/DMA_OPERATION_GATE.md",
+   "sha256": "77f74fe721ce4fa6e8f509e8607581658d8027c91c6805006bfd8856a8695420",
+   "witnesses": [
+    {
+     "line": 23,
+     "text": "reports `UNCERTAIN`."
+    },
+    {
+     "line": 30,
+     "text": "18 clear is a successful HIP-side emission result; it does not prove that host"
+    },
+    {
+     "line": 61,
+     "text": "The mailbox holds one completion and blocks new submissions until the host"
+    }
+   ]
+  }
+ ]
+}

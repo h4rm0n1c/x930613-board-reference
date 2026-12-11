@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "subject": "Hard IP X0 platform control image with Quartus default transceiver settings, first card loads",
+  "image": {
+    "build": "make platform-build from this repository (defaults: X0, Gen2 x8, no optional services)",
+    "quartus": "Quartus Prime Standard 25.1std.0 Build 1129, unmodified",
+    "sof_sha256": "fb17a358117b857a47413a98548c74915195b84b487925d98bbd1e2579e38bb6",
+    "transceiver_settings": "No XCVR assignments. The hard IP TX analog parameters (hwtcl_override_g2_txvod, rvod_sel_a..e, rpre_emph_a..e) equal the defaults in Intel's altera_pcie_sv_hip_ast/pcie_sv_parameters_common.tcl",
+    "timing": "worst setup +0.320 ns, hold +0.039 ns, recovery +0.760 ns, removal +0.089 ns",
+    "note": "A rebuild gives a different SOF hash; the hash identifies the image that was loaded"
+  },
+  "host": "X79 board, Xeon E5-2687W, Linux 6.12; card in the full x16 slot, root port 0000:00:03.0 with x8 capability",
+  "method": "Volatile JTAG SRAM load (no flash write) by a guarded local load script: endpoint removed, quartus_pgm -m JTAG -o p;<sof>, root link stable for 12 samples, scoped rescan of the root port, then 60 s hold sampling root and endpoint link status every 250 ms. No BAR access, no driver.",
+  "runs": [
+    {
+      "id": "A2",
+      "time": "05:21 to 05:23 +0800",
+      "seating": "Card reseated with power off. The factory image linked at Gen3 x8 in the same slot two minutes before the load",
+      "result": "Configured; enumerated as 1172:0001 with BAR0 4 KiB and BAR2 32 KiB; link trained at 5 GT/s (Gen2) x2 on root and endpoint; 12 of 12 post-load and 240 of 240 hold samples identical, no retraining seen",
+      "errors": "Root port, clear before: SurpriseDown (expected: the FPGA is reconfigured while the link is up) and a correctable ReceiverError (from training or the hold; not resolved). No kernel error messages",
+      "label": "CONFIRMED"
+    },
+    {
+      "id": "A1",
+      "time": "03:29 to 03:31 +0800",
+      "seating": "Before reseating. The factory image also showed only x4 in this condition",
+      "result": "Link trained at 2.5 GT/s (Gen1) x4 and held 240 of 240 samples. Confounded by the seating fault; not used as a characterisation",
+      "label": "CONFIRMED, confounded"
+    }
+  ],
+  "conclusions": [
+    "With Quartus default transceiver settings, the X0 image trains, enumerates with the expected identity and BAR sizes, and holds a Gen2 link for 60 s on one card.",
+    "It does not reach the built width: Gen2 x2 instead of x8, on a seating where the factory image trained x8. The cause is UNKNOWN.",
+    "Not tested with default settings: BAR and MMIO access, interrupts, DMA, repeatability across cold starts, Gen3."
+  ]
+}

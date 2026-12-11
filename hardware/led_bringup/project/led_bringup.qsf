@@ -1,0 +1,21 @@
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY led_bringup
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 8
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/led_bringup.sv
+set_global_assignment -name SDC_FILE ../constraints/led_bringup.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../../../build/led_bringup/output_files
+
+# Keep every unused package pin passive; this design touches no bus or transceiver pins.
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+
+# The documented 125 MHz board clock and user LED 0 from the Storey Peak pinout.
+set_location_assignment PIN_M23 -to clk125
+set_instance_assignment -name IO_STANDARD "SSTL-135" -to clk125
+set_location_assignment PIN_A11 -to led0
+set_instance_assignment -name IO_STANDARD "2.5 V" -to led0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led0
+set_instance_assignment -name SLEW_RATE 0 -to led0
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Standard Edition"

@@ -1,0 +1,129 @@
+signal,package_pin,group,bit
+memory_mem_a[0],PIN_J27,address/control,0
+memory_mem_a[10],PIN_K27,address/control,10
+memory_mem_a[11],PIN_L27,address/control,11
+memory_mem_a[12],PIN_N27,address/control,12
+memory_mem_a[13],PIN_M27,address/control,13
+memory_mem_a[14],PIN_N21,address/control,14
+memory_mem_a[15],PIN_K28,address/control,15
+memory_mem_a[1],PIN_J21,address/control,1
+memory_mem_a[2],PIN_J29,address/control,2
+memory_mem_a[3],PIN_L28,address/control,3
+memory_mem_a[4],PIN_P26,address/control,4
+memory_mem_a[5],PIN_M26,address/control,5
+memory_mem_a[6],PIN_N25,address/control,6
+memory_mem_a[7],PIN_P25,address/control,7
+memory_mem_a[8],PIN_N22,address/control,8
+memory_mem_a[9],PIN_N26,address/control,9
+memory_mem_ba[0],PIN_J28,address/control,0
+memory_mem_ba[1],PIN_K21,address/control,1
+memory_mem_ba[2],PIN_L26,address/control,2
+memory_mem_cas_n[0],PIN_L24,address/control,0
+memory_mem_ck[0],PIN_J23,address/control,0
+memory_mem_ck_n[0],PIN_J24,address/control,0
+memory_mem_cke[0],PIN_K24,address/control,0
+memory_mem_cs_n[0],PIN_N23,address/control,0
+memory_mem_dm[0],PIN_N33,DQ byte 0,0
+memory_mem_dm[1],PIN_H34,DQ byte 1,1
+memory_mem_dm[2],PIN_C34,DQ byte 2,2
+memory_mem_dm[3],PIN_E30,DQ byte 3,3
+memory_mem_dm[4],PIN_D28,DQ byte 4,4
+memory_mem_dm[5],PIN_E27,DQ byte 5,5
+memory_mem_dm[6],PIN_D25,DQ byte 6,6
+memory_mem_dm[7],PIN_D22,DQ byte 7,7
+memory_mem_dm[8],PIN_D21,DQ byte 8,8
+memory_mem_dq[0],PIN_R32,DQ byte 0,0
+memory_mem_dq[10],PIN_G32,DQ byte 1,2
+memory_mem_dq[11],PIN_K33,DQ byte 1,3
+memory_mem_dq[12],PIN_J33,DQ byte 1,4
+memory_mem_dq[13],PIN_G34,DQ byte 1,5
+memory_mem_dq[14],PIN_K34,DQ byte 1,6
+memory_mem_dq[15],PIN_J34,DQ byte 1,7
+memory_mem_dq[16],PIN_D33,DQ byte 2,0
+memory_mem_dq[17],PIN_C33,DQ byte 2,1
+memory_mem_dq[18],PIN_B32,DQ byte 2,2
+memory_mem_dq[19],PIN_A32,DQ byte 2,3
+memory_mem_dq[1],PIN_P32,DQ byte 0,1
+memory_mem_dq[20],PIN_A34,DQ byte 2,4
+memory_mem_dq[21],PIN_A35,DQ byte 2,5
+memory_mem_dq[22],PIN_A36,DQ byte 2,6
+memory_mem_dq[23],PIN_A37,DQ byte 2,7
+memory_mem_dq[24],PIN_G31,DQ byte 3,0
+memory_mem_dq[25],PIN_H31,DQ byte 3,1
+memory_mem_dq[26],PIN_E31,DQ byte 3,2
+memory_mem_dq[27],PIN_F30,DQ byte 3,3
+memory_mem_dq[28],PIN_C30,DQ byte 3,4
+memory_mem_dq[29],PIN_D30,DQ byte 3,5
+memory_mem_dq[2],PIN_M33,DQ byte 0,2
+memory_mem_dq[30],PIN_A31,DQ byte 3,6
+memory_mem_dq[31],PIN_B31,DQ byte 3,7
+memory_mem_dq[32],PIN_E28,DQ byte 4,0
+memory_mem_dq[33],PIN_H28,DQ byte 4,1
+memory_mem_dq[34],PIN_G28,DQ byte 4,2
+memory_mem_dq[35],PIN_C28,DQ byte 4,3
+memory_mem_dq[36],PIN_B28,DQ byte 4,4
+memory_mem_dq[37],PIN_A28,DQ byte 4,5
+memory_mem_dq[38],PIN_B29,DQ byte 4,6
+memory_mem_dq[39],PIN_A29,DQ byte 4,7
+memory_mem_dq[3],PIN_T31,DQ byte 0,3
+memory_mem_dq[40],PIN_G26,DQ byte 5,0
+memory_mem_dq[41],PIN_F26,DQ byte 5,1
+memory_mem_dq[42],PIN_H26,DQ byte 5,2
+memory_mem_dq[43],PIN_D27,DQ byte 5,3
+memory_mem_dq[44],PIN_B26,DQ byte 5,4
+memory_mem_dq[45],PIN_A26,DQ byte 5,5
+memory_mem_dq[46],PIN_C26,DQ byte 5,6
+memory_mem_dq[47],PIN_C27,DQ byte 5,7
+memory_mem_dq[48],PIN_G24,DQ byte 6,0
+memory_mem_dq[49],PIN_F24,DQ byte 6,1
+memory_mem_dq[4],PIN_N34,DQ byte 0,4
+memory_mem_dq[50],PIN_G25,DQ byte 6,2
+memory_mem_dq[51],PIN_D24,DQ byte 6,3
+memory_mem_dq[52],PIN_C24,DQ byte 6,4
+memory_mem_dq[53],PIN_C25,DQ byte 6,5
+memory_mem_dq[54],PIN_B25,DQ byte 6,6
+memory_mem_dq[55],PIN_A25,DQ byte 6,7
+memory_mem_dq[56],PIN_H23,DQ byte 7,0
+memory_mem_dq[57],PIN_G23,DQ byte 7,1
+memory_mem_dq[58],PIN_H22,DQ byte 7,2
+memory_mem_dq[59],PIN_C22,DQ byte 7,3
+memory_mem_dq[5],PIN_P34,DQ byte 0,5
+memory_mem_dq[60],PIN_B22,DQ byte 7,4
+memory_mem_dq[61],PIN_A22,DQ byte 7,5
+memory_mem_dq[62],PIN_B23,DQ byte 7,6
+memory_mem_dq[63],PIN_A23,DQ byte 7,7
+memory_mem_dq[64],PIN_F20,DQ byte 8,0
+memory_mem_dq[65],PIN_E20,DQ byte 8,1
+memory_mem_dq[66],PIN_G20,DQ byte 8,2
+memory_mem_dq[67],PIN_C20,DQ byte 8,3
+memory_mem_dq[68],PIN_C21,DQ byte 8,4
+memory_mem_dq[69],PIN_E21,DQ byte 8,5
+memory_mem_dq[6],PIN_L34,DQ byte 0,6
+memory_mem_dq[70],PIN_B20,DQ byte 8,6
+memory_mem_dq[71],PIN_A20,DQ byte 8,7
+memory_mem_dq[7],PIN_L33,DQ byte 0,7
+memory_mem_dq[8],PIN_F32,DQ byte 1,0
+memory_mem_dq[9],PIN_G33,DQ byte 1,1
+memory_mem_dqs[0],PIN_N32,DQ byte 0,0
+memory_mem_dqs[1],PIN_F33,DQ byte 1,1
+memory_mem_dqs[2],PIN_E34,DQ byte 2,2
+memory_mem_dqs[3],PIN_D31,DQ byte 3,3
+memory_mem_dqs[4],PIN_H29,DQ byte 4,4
+memory_mem_dqs[5],PIN_G27,DQ byte 5,5
+memory_mem_dqs[6],PIN_E24,DQ byte 6,6
+memory_mem_dqs[7],PIN_F23,DQ byte 7,7
+memory_mem_dqs[8],PIN_G21,DQ byte 8,8
+memory_mem_dqs_n[0],PIN_M32,DQ byte 0,0
+memory_mem_dqs_n[1],PIN_E33,DQ byte 1,1
+memory_mem_dqs_n[2],PIN_D34,DQ byte 2,2
+memory_mem_dqs_n[3],PIN_C31,DQ byte 3,3
+memory_mem_dqs_n[4],PIN_G29,DQ byte 4,4
+memory_mem_dqs_n[5],PIN_F27,DQ byte 5,5
+memory_mem_dqs_n[6],PIN_E25,DQ byte 6,6
+memory_mem_dqs_n[7],PIN_E23,DQ byte 7,7
+memory_mem_dqs_n[8],PIN_F21,DQ byte 8,8
+memory_mem_odt[0],PIN_M21,address/control,0
+memory_mem_ras_n[0],PIN_L21,address/control,0
+memory_mem_reset_n,PIN_L20,control,
+memory_mem_we_n[0],PIN_P23,address/control,0
+oct_rzqin,PIN_B34,control,

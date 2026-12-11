@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-18",
+  "evidence": "CONFIRMED physical card",
+  "archive": "<archive>",
+  "candidate_sha256": "e394a83f2beeed6e6b5a6b514fa99ea86b8f5b0d39b7912370f89df8327c871e",
+  "helper_sha256": "82366219c4f43d30a28277700deb6ef37a0703394a9a01403848ffd3d5f09052",
+  "native_dma_bytes": 16,
+  "link": "Gen2 x1 using x8-capable HIP on lane-0 riser",
+  "passed": [
+    "64-byte roundtrip",
+    "8-page full-page isolation with deferred rereads",
+    "128 full-page integrity iterations plus final reread",
+    "846 done/length DMA chunks with payload/guard checks",
+    "DMA drain/reset and mapping release each workflow",
+    "known ABI0.7 volatile restoration and fresh startup",
+    "Adaptec binding and checkpoint mount coexistence"
+  ],
+  "candidate_startup": {
+    "bad_pages": 2,
+    "usable_pages": 1048574
+  },
+  "final_state": {
+    "status": "COMPLETE_PASS_BASELINE_RESTORED",
+    "candidate_sha256": "e394a83f2beeed6e6b5a6b514fa99ea86b8f5b0d39b7912370f89df8327c871e",
+    "native_helper_bytes": 16,
+    "helper_sha256": "82366219c4f43d30a28277700deb6ef37a0703394a9a01403848ffd3d5f09052",
+    "command": "run-reviewed-volatile.py --execute-volatile <candidate sha>",
+    "transcript": "volatile-trial-transcript.log",
+    "safe_failure_policy": "Uncertain workflow retains VFIO, awake root and image; no routine kill/rollback. Inspect trial-result.json and child logs.",
+    "completed": [
+      "64-byte Gen2 x1 roundtrip",
+      "eight distinct full pages and deferred rereads",
+      "128 full-page write/read iterations plus final reread"
+    ],
+    "dma_chunks": 846,
+    "cleanup": "each payload workflow released maps, reset DMA, unbound endpoint and restored command0; outer baseline restore still pending",
+    "loaded": "known ABI 0.7 Gen1 x1 baseline",
+    "allocation_result_id": 0,
+    "bad_pages": 3,
+    "usable_pages": 1048573,
+    "root_power": "auto",
+    "driver": "unbound",
+    "baseline_restored": true
+  },
+  "validation": [
+    "ten offline C harness tests, both native width profiles",
+    "eighteen workflow tests",
+    "SIM_JOBS=8 make check exit0",
+    "Icarus/Verilator exact generated DMA; old mode stalls as expected, native16/64/2032-byte requests complete",
+    "git diff --check"
+  ],
+  "not_qualified": [
+    "throughput",
+    "long-duration stability",
+    "production driver, queues and interrupts",
+    "general reset/removal/cold boot",
+    "full timing signoff",
+    "physical QSFP links/CSR/cage routing",
+    "power/temperature readings"
+  ],
+  "no_persistent_programming": true,
+  "recovery_record": "ENGINEERING_2026-10-17_GEN2_COMPOSITE.md"
+}

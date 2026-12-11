@@ -1,0 +1,134 @@
+{
+  "hardware_actions": false,
+  "image_eligible": false,
+  "reason": "Exact-image pin, timing, coverage, bundle and hardware-step review required",
+  "project": "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag",
+  "stages": {
+    "map": {
+      "exit": 0,
+      "seconds": 752.002822637558,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_map",
+        "--read_settings_files=on",
+        "--write_settings_files=off",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "fifo-storage-gate": {
+      "exit": 0,
+      "seconds": 0.549485445022583,
+      "argv": [
+        "python3",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/review-tools/check-fifo-storage.py",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "packet-preflight": {
+      "exit": 0,
+      "seconds": 60.24550771713257,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_sta",
+        "-t",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/scripts/check-packet-qsfp-postmap.tcl",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/packet-preflight"
+      ]
+    },
+    "temperature-preflight": {
+      "exit": 0,
+      "seconds": 61.823737144470215,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_sta",
+        "-t",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/scripts/check-temperature-postmap.tcl",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/temperature-preflight"
+      ]
+    },
+    "plan": {
+      "exit": 0,
+      "seconds": 192.5804624557495,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_fit",
+        "--plan",
+        "--read_settings_files=on",
+        "--write_settings_files=off",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "clock-plan-review": {
+      "exit": 0,
+      "seconds": 0.036042213439941406,
+      "argv": [
+        "python3",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/scripts/check-native-clock-plan.py",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/plan.log",
+        "--packet"
+      ]
+    },
+    "fit": {
+      "exit": 0,
+      "seconds": 1678.109913110733,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_fit",
+        "--read_settings_files=on",
+        "--write_settings_files=off",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "fit-options-gate": {
+      "exit": 0,
+      "seconds": 0.3421058654785156,
+      "argv": [
+        "python3",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/review-tools/check-fit-options.py",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "asm": {
+      "exit": 0,
+      "seconds": 60.793983936309814,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_asm",
+        "--read_settings_files=on",
+        "--write_settings_files=off",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "sta": {
+      "exit": 0,
+      "seconds": 240.92627692222595,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_sta",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag"
+      ]
+    },
+    "timing-review": {
+      "exit": 0,
+      "seconds": 79.33940744400024,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_sta",
+        "-t",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/scripts/report-catapult-coverage.tcl",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/timing-review"
+      ]
+    },
+    "bundle-review": {
+      "exit": 0,
+      "seconds": 61.459742069244385,
+      "argv": [
+        "$QUARTUS_ROOTDIR/bin/quartus_sta",
+        "-t",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/scripts/report-catapult-bundles.tcl",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag",
+        "<dev>/build/catapult-combined-ready-m43bxxkc/bundle-review"
+      ]
+    }
+  },
+  "changed_inputs": [],
+  "running_stage": null,
+  "sof_sha256": {
+    "<dev>/build/catapult-combined-ready-m43bxxkc/source/build/catapult-diag.mls9rR/project/catapult_diag.sof": "4b42e9d9224a922fe0d448648a0ddc92c41387a2af3406db75e26d10ca0c96e5"
+  }
+}

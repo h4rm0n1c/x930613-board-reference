@@ -1,0 +1,265 @@
+{
+  "evidence": "CONFIRMED on our card, bounded 0.4s counted PRBS per case",
+  "candidate_sha256": "115c2112540cd95ad44e4ad9ad059d22027af2b30768941686c9637cac9d81bc",
+  "trial": "<dev>/build/native80-alltx-trial-yut3l84j",
+  "cases": [
+    {
+      "case": "lane0",
+      "mask": 1,
+      "receivers": [
+        4
+      ],
+      "checked_bits": 4201456880,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544359.245674,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 34,
+      "passed": true
+    },
+    {
+      "case": "lane1",
+      "mask": 2,
+      "receivers": [
+        5
+      ],
+      "checked_bits": 4204085280,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544411.234343,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "lane2",
+      "mask": 4,
+      "receivers": [
+        6
+      ],
+      "checked_bits": 4205747440,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544473.373177,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "lane3",
+      "mask": 8,
+      "receivers": [
+        7
+      ],
+      "checked_bits": 4196432560,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544443.074823,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "lane4",
+      "mask": 16,
+      "receivers": [
+        0
+      ],
+      "checked_bits": 4206112400,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544420.47805,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "lane5",
+      "mask": 32,
+      "receivers": [
+        1
+      ],
+      "checked_bits": 4221221760,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544212.618881,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "lane6",
+      "mask": 64,
+      "receivers": [
+        2
+      ],
+      "checked_bits": 4203291840,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544327.61315,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "lane7",
+      "mask": 128,
+      "receivers": [
+        3
+      ],
+      "checked_bits": 4197350960,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 10312544255.223156,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "group0",
+      "mask": 15,
+      "receivers": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "checked_bits": 16788174720,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 41250176542.43144,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 34,
+      "passed": true
+    },
+    {
+      "case": "group1",
+      "mask": 240,
+      "receivers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_bits": 16774254400,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 41250176861.07824,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    },
+    {
+      "case": "full-duplex",
+      "mask": 255,
+      "receivers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checked_bits": 33605428720,
+      "bit_errors": 0,
+      "lost_locks": 0,
+      "estimated_aggregate_bits_per_second": 82500353614.0257,
+      "all_normal_effective_polarity": true,
+      "temperature_c": 35,
+      "passed": true
+    }
+  ],
+  "total_checked_bits": 100803556960,
+  "all_cases_pass": true,
+  "physical_cage_labels": "UNKNOWN",
+  "internal_serial_loopback": false,
+  "monitor_calibration": "Nominal125MHz, no external calibration",
+  "limits": [
+    "Short PRBS interval only",
+    "No Ethernet PCS/MAC/packet service",
+    "No production BER/thermal qualification",
+    "No DMA in this trial"
+  ],
+  "temperature_after": {
+    "interface": "TMP1",
+    "valid": true,
+    "raw_code": 163,
+    "temperature_c": 35,
+    "within_characterized_range": true,
+    "specified_accuracy_c": 8,
+    "sample_sequence": 71,
+    "sample_age_cycles": 20822331,
+    "sample_age_seconds": 0.166578648,
+    "monitor_hz": 125000000,
+    "source_hz": 1000000,
+    "stale_limit_cycles": 250000000,
+    "age_includes_capture_allowance_cycles": 125000,
+    "conversion_busy": false,
+    "conversion_timed_out": false,
+    "conversion_timeout_count": 0,
+    "clock_live": true,
+    "clock_age_cycles": 6711,
+    "capture_pending": false,
+    "capture_timed_out": false,
+    "recovery_pending": false,
+    "power_measurement_available": false
+  },
+  "restored": true,
+  "measured_logical_tx_to_rx": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      3
+    ]
+  ],
+  "restored_startup": {
+    "bad_pages": 2,
+    "usable_pages": 1048574
+  },
+  "root_power_policy": "auto",
+  "candidate_final_link": {
+    "raw": "0xf012",
+    "speed_code": 2,
+    "width": 1,
+    "dll_active": true,
+    "training": false
+  },
+  "restored_link": {
+    "raw": "0xf011",
+    "speed_code": 1,
+    "width": 1,
+    "dll_active": true,
+    "training": false
+  },
+  "archive": "<archive>",
+  "archive_sha256_manifest": "c1f90a51d640eb10fb6eda866ffae27dd42e151c444712b0c316d83a7a4f2b3c"
+}

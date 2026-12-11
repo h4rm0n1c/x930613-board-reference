@@ -1,0 +1,10 @@
+{
+  "archive": "<archive>",
+  "archive_manifest_sha256": "46c5e273ae295b9c83ae58e1b3f7dee9f54ae6cec170b69beeb893787f0d82df",
+  "files": 5,
+  "job": "fpga-mcp-job-47aff5l_",
+  "exit": 0,
+  "seconds": 493,
+  "hardware_access": false,
+  "evidence": "CONFIRMED full portable make check passes after ABI10/11 reader capture fix; FPGA/host physical evidence preserved separately."
+}
