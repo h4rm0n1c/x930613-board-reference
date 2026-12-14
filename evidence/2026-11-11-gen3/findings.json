@@ -1,6 +1,6 @@
 {
  "date": "2026-11-11",
- "scope": "Gen3 x8 link with our own image on hard IP X0",
+ "scope": "Gen3 x8 link with our own image on hard IP X0, and the factory Gen3 configuration",
  "host": {
   "root_port": "0000:00:03.0",
   "endpoint": "0000:02:00.0",
@@ -73,6 +73,25 @@
    ]
   }
  ],
+ "factory_decode": {
+  "label": "CONFIRMED as factory configuration, not as card behaviour",
+  "only_gen3_hip_difference": "phase-2 equalisation request table, entries 1-6",
+  "factory_table": [
+   "P9 more 3 less 3 BER 0 time 4",
+   "P7 2 4 0 4",
+   "P8 5 5 0 4",
+   "P9 6 6 31 12",
+   "P7 6 6 31 8",
+   "P8 6 6 31 4"
+  ],
+  "reproduced_by": "hwtcl_override_g3rxcoef=1 plus gen3_coeff_N_* set_parameter lines for all 24 entries",
+  "pitfall": "with the override on, entries 17-24 must be set to Intel internal defaults explicitly",
+  "qsf_still_needed": [
+   "XCVR_RX_LINEAR_EQUALIZER_CONTROL 7",
+   "XCVR_RX_EQ_BW_SEL BW_FULL_12P5",
+   "XCVR_REFCLK_PIN_TERMINATION DC_COUPLING_EXTERNAL_RESISTOR"
+  ]
+ },
  "not_established": [
   "Whether the factory table is needed, or Intel default presets also train on this host",
   "DMA or platform services at Gen3",

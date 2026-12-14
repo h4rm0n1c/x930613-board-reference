@@ -93,7 +93,7 @@ We keep both properties. We keep our own authority model:
   does today.
 
 The expected effect (INFERRED) is about 8 µs of fixed cost plus about 1 MiB
-at roughly (card figure omitted), about 175 µs, giving (card figure omitted) per direction for
+at roughly 6 GB/s, about 175 µs, giving about 5.7 GB/s per direction for
 1 MiB transfers.
 
 ### Phase B — completion verdict in host memory

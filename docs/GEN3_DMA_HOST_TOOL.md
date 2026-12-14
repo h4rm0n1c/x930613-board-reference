@@ -18,7 +18,7 @@ and the Catapult completion mailbox at BAR2 0x200. Page ownership comes from the
 | Card throughput, image `f9e39e39…` (2026-11-12) | **CONFIRMED.** `--bench`, 4 sizes x 20 transfers each way, all data correct, status words 80/80 both directions, no kernel messages, BME off afterwards. See "Throughput" below. Evidence: `<archive>` |
 | Line DDR path, image `058bd07c…` (seed 5, 2026-11-12) | Built, verdict PASS (setup +0.026, hold +0.010 ns), placement review PASS. Simulation: 4 KiB in 1803 write and 2468 read PCIe cycles, against about 13,800 and 27,600 for the beat bridge. Not yet on the card |
 | Multi-page aperture (Phase A, 2026-11-13), fabric `build/native-gen3-ddr-subsystem.oFRZ6V` | Co-simulation PASS: `OOUO` unchanged; `OMFPO` at 4 pages (legacy before and after multi-page); `MF` at 64 pages (256 KiB per descriptor byte-exact both ways, 8192 DDR lines; a foreign entry gives ok=63 and is refused with error 9, no DDR access); `M` at 111 pages (444 KiB). Not yet built clean or run on the card |
-| Card throughput, line image `8add452c…` (seed 2, 2026-11-12) | **CONFIRMED.** `--bench`, 4 sizes x 20 each way, all data correct, status words 80/80, no new kernel messages. 4 KiB host→DDR (card figure omitted), DDR→host (card figure omitted) (4.3x and 5.2x the beat bridge). See "Line path throughput" below. Evidence: `<archive>` |
+| Card throughput, line image `8add452c…` (seed 2, 2026-11-12) | **CONFIRMED.** `--bench`, 4 sizes x 20 each way, all data correct, status words 80/80, no new kernel messages. 4 KiB host→DDR 278 MB/s, DDR→host 178 MB/s (4.3x and 5.2x the beat bridge). See "Line path throughput" below. Evidence: `<archive>` |
 
 **Card finding (2026-11-12):** `dma_operation_gate` resets into QUARANTINE and leaves only when
 `recovery_quiesced` is high. The top level ties that input to 0, but every simulation tied it to 1,
@@ -138,15 +138,15 @@ Medians of 20 transfers:
 
 | Size | host→DDR (read mover) | DDR→host (write mover) |
 | --- | --- | --- |
-| 64 B | 7.75 µs ((card figure omitted)) | 9.43 µs ((card figure omitted)) |
-| 256 B | 10.83 µs ((card figure omitted)) | 14.81 µs ((card figure omitted)) |
-| 1 KiB | 21.51 µs ((card figure omitted)) | 35.90 µs ((card figure omitted)) |
-| 4 KiB | 63.00 µs ((card figure omitted)) | 119.01 µs ((card figure omitted)) |
+| 64 B | 7.75 µs (8.3 MB/s) | 9.43 µs (6.8 MB/s) |
+| 256 B | 10.83 µs (23.6 MB/s) | 14.81 µs (17.3 MB/s) |
+| 1 KiB | 21.51 µs (47.6 MB/s) | 35.90 µs (28.5 MB/s) |
+| 4 KiB | 63.00 µs (65.0 MB/s) | 119.01 µs (34.4 MB/s) |
 
 - Descriptor fetch to fetch completion: 2.44 µs in every case.
 - Slope from 1 KiB to 4 KiB (INFERRED from these numbers):
-  - host→DDR: about 108 ns per 64-bit beat, about 27 cycles at 250 MHz, (card figure omitted);
-  - DDR→host: about 216 ns per beat, about 54 cycles, (card figure omitted).
+  - host→DDR: about 108 ns per 64-bit beat, about 27 cycles at 250 MHz, about 74 MB/s;
+  - DDR→host: about 216 ns per beat, about 54 cycles, about 37 MB/s.
 - The limit is the DDR side, not PCIe. Gen3 x8 carries about 7 GB/s. `ddr_dma_avalon_target`
   is a no-burst, single-beat bridge: each 8-byte beat makes one full crossing to the DDR
   clock domain and back before the next is accepted. DDR reads (the DDR→host direction) take
@@ -160,10 +160,10 @@ Image `8add452c…`, same tool binary as above, defaults (64, 256, 1024, 4096 by
 
 | Size | host→DDR median | DDR→host median | Round trip |
 | --- | --- | --- | --- |
-| 64 B | 7.75 µs ((card figure omitted)) | 8.10 µs ((card figure omitted)) | 21.3 µs |
-| 256 B | 7.75 µs ((card figure omitted)) | 8.87 µs ((card figure omitted)) | 22.1 µs |
-| 1 KiB | 9.29 µs ((card figure omitted)) | 12.08 µs ((card figure omitted)) | 26.8 µs |
-| 4 KiB | 14.74 µs ((card figure omitted)) | 22.98 µs ((card figure omitted)) | 43.1 µs |
+| 64 B | 7.75 µs (8.3 MB/s) | 8.10 µs (7.9 MB/s) | 21.3 µs |
+| 256 B | 7.75 µs (33 MB/s) | 8.87 µs (29 MB/s) | 22.1 µs |
+| 1 KiB | 9.29 µs (110 MB/s) | 12.08 µs (85 MB/s) | 26.8 µs |
+| 4 KiB | 14.74 µs (278 MB/s) | 22.98 µs (178 MB/s) | 43.1 µs |
 
 - Slope from 1 KiB to 4 KiB (INFERRED): host→DDR about 113 ns per 64-byte line (about 28 cycles,
   matching the simulated 1803 cycles per 4 KiB); DDR→host about 227 ns per line (about 57 cycles;

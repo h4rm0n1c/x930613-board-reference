@@ -14,7 +14,6 @@ Our images before 2026-11-10 used the X202/AV2 block.
 The full slot never detected receivers with those images.
 Moving to X0/AV38 gave a stable Gen2 x8 link on the first load.
 That image also changed six transceiver settings from the Quartus defaults.
-This release withholds their values.
 See [Transceiver settings](#transceiver-settings).
 
 ## Pin groups
@@ -33,16 +32,32 @@ The [move tool](../scripts/pcie-hip-x0.py) holds the complete table.
 
 ## Transceiver settings
 
-Every X0 image in the card results changed six static transceiver settings from the Quartus defaults.
-They cover the transceiver supply mode, reference-clock termination, receiver equalisation and transmitter pre-emphasis.
-This release withholds their values.
-The build scripts in this repository use the Quartus defaults.
+The card's factory configuration image differs from Quartus defaults in six static settings.
+Each one is an ordinary QSF assignment.
+These are values that worked on our card, not a vendor specification.
+The method is in [PROVENANCE.md](../PROVENANCE.md).
 
-We applied the hard IP move and the six settings together.
-It is UNKNOWN whether the move alone gives a stable link.
+| Assignment | Value | Applies to |
+| --- | --- | --- |
+| `XCVR_VCCR_VCCT_VOLTAGE` | `1_0V` | RX and TX lanes |
+| `XCVR_REFCLK_PIN_TERMINATION` | `DC_COUPLING_EXTERNAL_RESISTOR` | Reference clock |
+| `XCVR_RX_LINEAR_EQUALIZER_CONTROL` | `7` | RX lanes |
+| `XCVR_RX_EQ_BW_SEL` | `BW_FULL_12P5` | RX lanes |
+| `XCVR_TX_PRE_EMP_INV_PRE_TAP` | `ON` | TX lanes |
+
+The supply value counts as two of the six settings, VCCR and VCCT.
+Termination, DC gain, signal detect, output swing and other pre-emphasis values equal the defaults.
+The board's VCCR/VCCT rail voltage is UNVERIFIED.
+
+The [move tool](../scripts/pcie-hip-x0.py) appends these settings by default (`--xcvr=card`).
+`make platform-build` passes `CATAPULT_PCIE_XCVR`, `card` by default; `quartus` keeps the Quartus defaults.
+
+We applied the hard IP move and all six settings together in the 2026-11-10 results.
+It is UNKNOWN which setting is necessary.
 CONFIRMED on this card, one load: the default-settings X0 image trained Gen2 x2, not x8.
 The factory image trained x8 in the same seating minutes earlier.
 The cause of the width loss is UNKNOWN; see the [record](../evidence/2026-12-12-default-settings/findings.json).
+No image with the card settings has been loaded since that result.
 
 ## Card results on 2026-11-10
 
@@ -108,7 +123,6 @@ Intel ships a Gen3 x8 reference design, `pcie_de_ep_dma_g3x8.qsys`.
 CONFIRMED on this card: our Gen3 probe on hard IP X0 held Gen3 x8 for 240 of 240 samples.
 It loaded over JTAG on top of the running factory image, without a reboot.
 Root and endpoint reported all three equalisation phases complete.
-The probe used a non-default equalisation request table and the withheld transceiver settings.
 The probe has one 4-KiB BAR and cannot master the bus.
 The probe itself carries no platform service.
 
@@ -136,16 +150,38 @@ The 128-bit Gen2 images do not show this limit.
 
 Evidence: [Gen3 platform register](../evidence/2026-11-12-gen3-platform/findings.json), [dword reader](../scripts/read-platform-pcie.py), [BAR0 bench](../tests/gen3_bar0_read_tb.sv).
 
-### Gen3 equalisation
+### Factory Gen3 configuration
 
-Our Gen3 images asked the host for a non-default set of phase-2 equalisation presets.
-This release withholds that table.
-It is UNKNOWN whether Intel's default table trains on this host.
+Decoded factory bytes show one Gen3 hard IP difference from a default Quartus build.
+It is the phase-2 equalisation request table, which lists the presets the endpoint asks the host to try.
+
+| Entry | Preset | More / less pointer | Required BER | BER time (0.5 ms units) |
+| --- | --- | --- | --- | --- |
+| 1 | P9 | 3 / 3 | 0 | 4 |
+| 2 | P7 | 2 / 4 | 0 | 4 |
+| 3 | P8 | 5 / 5 | 0 | 4 |
+| 4 | P9 | 6 / 6 | 31 | 12 |
+| 5 | P7 | 6 / 6 | 31 | 8 |
+| 6 | P8 | 6 / 6 | 31 | 4 |
+
+Intel's default table tries P7 and P8 in four entries.
+Full swing, low frequency, TX presets and phase controls equal Intel's defaults.
+
+Reproduce the table with documented IP parameters, set by QSF `set_parameter` on the hard IP instance.
+Set `hwtcl_override_g3rxcoef` to 1 and give `gen3_coeff_N_*` values for all 24 entries.
+With the override on, entries 17 to 24 must carry Intel's internal defaults explicitly.
+Leaving them at zero changes nine fields.
+The complete 217-line parameter list is in [`hardware/platform/project/gen3_eq_params.txt`](../hardware/platform/project/gen3_eq_params.txt).
+
+A Gen3 build already selects the factory's 1.0 V supply mode, RX common mode and TX pre-tap inversion.
+Three transceiver settings still need QSF lines: CTLE 7, full equaliser bandwidth and DC-coupled reference clock.
 
 Keep the hard IP's internal data movers connected to some memory, even when unused.
 Left unconnected, Intel's data-mover RTL fails synthesis with error 10232.
 
+It is UNKNOWN whether Intel's default table also trains on this host.
 Evidence: [Gen3 register](../evidence/2026-11-11-gen3/findings.json), [November 11 register](../evidence/2026-11-11-knowledge/findings.json).
+
 ## Not yet established
 
 x8/x8 bifurcation has not been tested.

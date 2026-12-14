@@ -21,13 +21,13 @@ It also does not contain results that depend on a modified Quartus fitter, or Qu
 | Capability | Status | Evidence |
 | --- | --- | --- |
 | JTAG and volatile configuration through the on-card FT232H | Hardware-demonstrated | [Validation](VALIDATION.md), claim `board-jtag` |
-| PCIe Gen2 x8 and Gen3 x8 on hard IP X0 in a full x16 slot | Hardware-demonstrated, one card, with transceiver settings that this release withholds | [Chapter 05](manual/05-pcie.md) |
-| PCIe on hard IP X0 with Quartus default transceiver settings, as this release builds it | Build-verified. On the card (one load, 2026-12-12): trains and enumerates at **Gen2 x2**, not the built x8; held 60 s. Link width UNRESOLVED; BAR, MMIO and DMA with these settings UNTESTED | [Record](evidence/2026-12-12-default-settings/findings.json), [Limitations](LIMITATIONS.md) |
+| PCIe Gen2 x8 and Gen3 x8 on hard IP X0 in a full x16 slot | Hardware-demonstrated, one card, with six transceiver settings and a Gen3 equalisation table decoded from the factory image (published in chapter 05) | [Chapter 05](manual/05-pcie.md) |
+| PCIe on hard IP X0 with Quartus default transceiver settings (`CATAPULT_PCIE_XCVR=quartus`) | Build-verified. On the card (one load, 2026-12-12): trains and enumerates at **Gen2 x2**, not the built x8; held 60 s. Link width UNRESOLVED; BAR, MMIO and DMA with these settings UNTESTED | [Record](evidence/2026-12-12-default-settings/findings.json), [Limitations](LIMITATIONS.md) |
 | DDR3 calibration, ECC reporting and page retirement | Hardware-demonstrated, one card | [Chapters 07 and 08](manual/07-memory.md) |
 | QSFP raw lanes, PRBS soak and DAC packet loopback | Hardware-demonstrated, one card | [Chapter 09](manual/09-network.md) |
 | Temperature, FRU, clock and management bus reads | Hardware-demonstrated, one card | [Chapter 10](manual/10-management.md) |
 | Platform control, events and retirement logic | Simulation-demonstrated | `make sim` |
-| DMA on the card | Earlier results used withheld settings and an unpublished image builder; throughput figures omitted. DMA images are not buildable from this release | [Limitations](LIMITATIONS.md) |
+| DMA on the card | Hardware-demonstrated, one card: Gen3 x8 GoblinDMA 2,850 MB/s host to card and 3,496 MB/s card to host. The DMA images came from an unpublished image builder and are not buildable from this release | [Validation](VALIDATION.md), [Limitations](LIMITATIONS.md) |
 | Simultaneous packet and DMA traffic | Not qualified | [Limitations](LIMITATIONS.md) |
 | Persistent boot images and flash writes | Out of scope | [Chapter 11](manual/11-flash.md) |
 
@@ -66,6 +66,7 @@ They describe card images that you cannot rebuild from this repository.
 | Repository | Content |
 | --- | --- |
 | [goblindma](https://github.com/h4rm0n1c/goblindma) | PCIe DMA engine and host library that run on this platform |
+| [fpga-av1-encoder-research](https://github.com/h4rm0n1c/fpga-av1-encoder-research) | AV1 encoder research that targets this card (experimental) |
 
 ## Documents
 
@@ -77,8 +78,8 @@ They describe card images that you cannot rebuild from this repository.
 | [TESTING.md](TESTING.md) | Host tests, simulations and hardware procedures |
 | [HARDWARE_REQUIREMENTS.md](HARDWARE_REQUIREMENTS.md) | Host, slot, cooling and cable requirements |
 | [VALIDATION.md](VALIDATION.md) | Validation matrix by evidence class |
-| [LIMITATIONS.md](LIMITATIONS.md) | Known limitations, withheld material and open work |
-| [PROVENANCE.md](PROVENANCE.md) | How the material was produced and what is withheld |
+| [LIMITATIONS.md](LIMITATIONS.md) | Known limitations, material outside this release and open work |
+| [PROVENANCE.md](PROVENANCE.md) | How the material was produced, including the factory-image decode, and what is held back |
 | [PUBLICATION_RECORD.md](PUBLICATION_RECORD.md) | Corrections to earlier private records and release preparation |
 | [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) | Licences and third-party notices |
 

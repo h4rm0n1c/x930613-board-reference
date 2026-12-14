@@ -8,8 +8,8 @@ The AV1 target froze the measured v1.5 engine; later sharing proposals remain us
 ## Measured v1.5 baseline
 
 CONFIRMED (saved card logs, 0CzORQ): all 36 single-direction sweep records passed payload comparison.
-For 16 MiB transfers, median H2C/C2H rates were (card figure omitted) with 4 KiB descriptors.
-With 16 MiB descriptors, the medians were (card figure omitted).
+For 16 MiB transfers, median H2C/C2H rates were 1,221.6/1,956.0 MB/s with 4 KiB descriptors.
+With 16 MiB descriptors, the medians were 2,850.2/3,495.6 MB/s.
 Large descriptors amortize the serialized fetch and completion overhead.
 The stall-split experiment is a separate run and has slightly different medians.
 
@@ -109,9 +109,9 @@ The later whole-system design selects a sharper default, described below.
 
 INFERRED 2.5 proposal: measure reason counters first and batch at the shared DDR convergence point.
 It budgets 61–72 M20Ks for buffering and proposes an additive BAR2 extension at 0x800.
-The proposed (card figure omitted) each way is a stretch requirement.
-Its conservative (card figure omitted) allocation was 2.4+2.4 DMA, 1.024 encoder, 0.256 other clients and 0.320 margin.
-The conditional (card figure omitted) predictions require additional measured memory capacity.
+The proposed 4.0 GB/s each way is a stretch requirement.
+Its conservative 6.4 GB/s allocation was 2.4+2.4 DMA, 1.024 encoder, 0.256 other clients and 0.320 margin.
+The conditional 4.11–4.66 GB/s predictions require additional measured memory capacity.
 FEATURES[11:8] collisions, snapshot coherence and reserved credits need explicit ABI resolution.
 
 The later system design replaces a DMA-local scheduler with one service round for every client.
@@ -133,12 +133,12 @@ Refresh and tracking stretch the round and must be counted.
 | Round length | Usable capacity (refresh and tracking 8.3 %, two turns per round) | Worst gap a client sees |
 |---|---|---|
 | 256 AFI cycles, 1.28 us | 11.28 GB/s | 1.93 us |
-| 512, 2.56 us | (card figure omitted) | 3.21 us |
-| **1024, 5.12 us** | **(card figure omitted)** | **5.77 us** |
-| 2048, 10.24 us | (card figure omitted) | 10.89 us |
+| 512, 2.56 us | 11.50 GB/s | 3.21 us |
+| **1024, 5.12 us** | **11.62 GB/s** | **5.77 us** |
+| 2048, 10.24 us | 11.68 GB/s | 10.89 us |
 
 These are model bounds from controller timing, excluding physical row and bank effects.
-The (card figure omitted) planning figure remains until card measurements replace it.
+The 6.4 GB/s planning figure remains until card measurements replace it.
 The 1,024-cycle round predicts a 5.77-microsecond gap; the longest physical controller outage remains UNKNOWN.
 Default quanta allocate 160 lines to encoder streams, 16 to management/scrub, and about 830 to DMA.
 Frame-rate streams can use 32-line FIFOs; accelerated leaf processing needs about 64 lines in the proposal.
@@ -216,7 +216,7 @@ Validate at issue so revoked pages are caught after prefetch.
 On a fault, discard fetched-only younger entries and preserve v1.5's exact failure boundary.
 Overlapped issue would require a negotiated mode and the earlier suffix ledger.
 Four queue pairs/direction, switched at 4 KiB boundaries, are proposed to limit bulk head-of-line delay.
-A 4 KiB job behind a 16 MiB descriptor otherwise waits roughly 5 ms at (card figure omitted).
+A 4 KiB job behind a 16 MiB descriptor otherwise waits roughly 5 ms at 3 GB/s.
 
 A proposed 4 KiB host-memory status page is updated by DMA at 10 Hz and on faults.
 A sequence counter detects stale publication; monitoring avoids recurring MMIO reads.

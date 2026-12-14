@@ -10,7 +10,7 @@
   {
    "id": "probe-x0-first-action",
    "label": "CONFIRMED",
-   "what": "X0/AV38 probe image with six transceiver settings that differ from the Quartus defaults; this release withholds their values, volatile JTAG load as first action after a power cycle",
+   "what": "X0/AV38 probe image with factory transceiver settings, volatile JTAG load as first action after a power cycle",
    "sof_sha256": "b273b18423b73a5fd01f487d935ba79cc7a8f85a50e43d4ae7a59928397fd1b4",
    "root_link": {
     "raw": "0xf082",
@@ -150,6 +150,40 @@
   "Host BIOS support for x8/x8 bifurcation on this slot"
  ],
  "source_checks": [
+  {
+   "path": "scripts/pcie-hip-x0.py",
+   "sha256": "e5d0bb9a1080e7f99d819aa4a726ef6dc5eec14c206f8615ae326a6bbf56e25a",
+   "witnesses": [
+    {
+     "line": 23,
+     "text": "'AV2': 'AV38', 'AT2': 'AT38', 'AP2': 'AP38', 'AM2': 'AM38',"
+    },
+    {
+     "line": 33,
+     "text": "'AF6': 'AF34', 'AF5': 'AF35', 'AB28': 'AC28',"
+    },
+    {
+     "line": 46,
+     "text": "out += [f'set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to \"pcie1_rx[{i}]\"',"
+    },
+    {
+     "line": 48,
+     "text": "f'set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to \"pcie1_rx[{i}]\"',"
+    },
+    {
+     "line": 49,
+     "text": "f'set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to \"pcie1_rx[{i}]\"',"
+    },
+    {
+     "line": 50,
+     "text": "f'set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to \"pcie1_tx[{i}]\"']"
+    },
+    {
+     "line": 44,
+     "text": "'DC_COUPLING_EXTERNAL_RESISTOR -to pcie1_refclk']"
+    }
+   ]
+  },
   {
    "path": "scripts/build-catapult-diag.sh",
    "sha256": "6fa2b9335bdf519e277ed7403e2a20eb13c1ea4ae1458a3d1c7e45c7c090abb3",

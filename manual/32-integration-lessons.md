@@ -91,6 +91,7 @@ A timing audit must load exactly the same SDC set as the signoff run.
 Missing generated IP can silently remove controller constraints and invalidate the analysis.
 Positive slack passes its stated timing check; thin margins make later builds less predictable.
 Classify failures as local RTL, IP or constraints before changing a design.
+Repeated seed and effort sweeps did not solve the Intel AVMM DMA's 250 MHz timing problem.
 The project moved to its own Avalon-ST engine.
 
 A saved image's hash identifies bytes; only complete build provenance associates it with source inputs.
@@ -99,4 +100,4 @@ The source scheduler serializes heavy simulation/build jobs and records process 
 Its bounded MCP exposes status, existing reports and host-only checks rather than arbitrary programming access.
 Agent routing and machine repair history are operational context, not new card evidence.
 
-Local sources: `docs/DESIGN_RULES.md`, `docs/TIMING_AUDIT.md`, `docs/AGENT_TOOLING.md`, and `docs/APPLICATION_READINESS_GATES.md`.
+Local sources: `docs/DESIGN_RULES.md`, `docs/TIMING_AUDIT.md`, `docs/PCIE_PARTITION_LOCK.md`, `docs/AGENT_TOOLING.md`, and `docs/APPLICATION_READINESS_GATES.md`.

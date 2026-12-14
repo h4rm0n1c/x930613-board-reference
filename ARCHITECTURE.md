@@ -37,7 +37,7 @@ flowchart LR
 
 | Block | State on our card |
 | --- | --- |
-| Hard IP X0 (AV38 group) | CONFIRMED: Gen2 x8 and Gen3 x8 links in the full x16 slot, 240 of 240 samples, with transceiver settings that this release withholds; with Quartus defaults UNTESTED |
+| Hard IP X0 (AV38 group) | CONFIRMED: Gen2 x8 and Gen3 x8 links in the full x16 slot, 240 of 240 samples |
 | Hard IP X202 (AV2 group) | CONFIRMED on a lane-0 riser at x1; not the full-slot path (INFERRED) |
 | x8/x8 bifurcation | UNVERIFIED: the second root function did not appear in our host |
 | DDR3 with ECC | CONFIRMED: calibration, ECC counters and full-capacity qualification |

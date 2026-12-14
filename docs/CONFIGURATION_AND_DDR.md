@@ -117,8 +117,10 @@ maximum to 800 MHz. DDR initialization/calibration, a four-word ordinary
 read/write/compare, a 64-KiB walking-one/zero test and 27 sparse address points
 through bit 25 have passed on our installed card. The first full-span streamed
 write/read test failed after initialization. LED diagnostics narrowed the first
-failure to byte range `0x78000000`–`0x78ffffff` (16 MiB). The focused image that
-was loaded passed all four timing corners (minimum DDR-core hold slack +0.017 ns) and was
+failure to byte range `0x78000000`–`0x78ffffff` (16 MiB). The focused seed-0 fit
+had negative DDR-core hold slack. Seed 1 also had fast-corner hold violations
+(-0.043 ns at 85 C and -0.039 ns at 0 C); neither image was loaded. Seed 2
+passed all four timing corners (minimum DDR-core hold slack +0.017 ns) and was
 loaded to FPGA SRAM over volatile JTAG. The read-only probe reported an ECC
 interrupt at word `0x01e267f5`, byte address `0x7899fd40`, after calibration and
 initialization succeeded. The captured expected and sampled 512-bit values

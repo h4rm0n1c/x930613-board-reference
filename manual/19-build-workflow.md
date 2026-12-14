@@ -47,13 +47,16 @@ This remains a compatibility workaround.
 It is not proof of vendor support for the complete design.
 
 The Gen3 DMA image runs a 250-MHz domain with almost no timing margin.
+On 2026-11-12, seed 5 met timing by 0.003 ns; seeds 1 and 4 failed.
+Expect to try several seeds.
 Quartus 25.1 built a three-stage, 80-bit synchronizer as shift-register RAM.
 Set `preserve` and `AUTO_SHIFT_REGISTER_RECOGNITION OFF` on synchronizer registers.
 Keep window and ownership checks off the enables of wide data registers.
 Evidence: [Gen3 DMA register](../evidence/2026-11-12-gen3-dma/findings.json).
 
-The GoblinDMA Gen3 platform image met timing at 250 MHz with setup slack +0.275 ns.
-Fix failing paths by structure first.
+Seed changes did not fix Intel's AVMM DMA at 250 MHz.
+Replacing it with GoblinDMA gave setup +0.275 ns without seed search.
+Fix failing paths by structure first; treat seed sweeps as a last resort.
 Every platform build now runs a timing audit after the fit.
 It reports thin margins, unconstrained clock crossings and dead constraint filters.
 Evidence: [GoblinDMA register](https://github.com/h4rm0n1c/goblindma/blob/main/evidence/2026-11-16-goblindma/findings.json).

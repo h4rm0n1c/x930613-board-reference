@@ -18,11 +18,14 @@ The method for each knowledge gap is in [chapter 23](manual/23-knowledge-gaps.md
 
 Every hard IP X0 result on the card, at Gen2 and at Gen3, used images with six non-default transceiver settings.
 The Gen3 images also used a non-default equalisation request table.
-This release withholds those values.
+Both were decoded from the card's factory configuration image and are published in [chapter 05](manual/05-pcie.md).
+They are values that worked on one card, not a vendor specification.
+It is UNKNOWN which of them is necessary; the board's VCCR/VCCT rail voltage is UNVERIFIED.
 
-The X0 images that this release builds use the Quartus default values.
-Those images compile and meet timing.
-On 2026-12-12 the default-settings platform image was loaded once on our card, freshly reseated in the x16 slot.
+The default build (`CATAPULT_PCIE_XCVR=card`) appends the six settings.
+An image from that build has compiled but has not been loaded on the card.
+`CATAPULT_PCIE_XCVR=quartus` builds with the Quartus default values.
+On 2026-12-12 such a default-settings platform image was loaded once on our card, freshly reseated in the x16 slot.
 It trained and enumerated at Gen2 x2 and held for 60 s, while the factory image had trained x8 in the same seating minutes before.
 The width loss is UNRESOLVED. Its cause is UNKNOWN.
 BAR, MMIO, interrupt and DMA operation with the default settings are UNTESTED. So are repeatability and Gen3.
@@ -30,17 +33,15 @@ An earlier load on a badly seated card trained Gen1 x4.
 See the [record](evidence/2026-12-12-default-settings/findings.json).
 Establish the settings by experiment on your own card before you depend on the link.
 
-Throughput and latency figures measured with the withheld settings are omitted throughout this release and marked "(card figure omitted)".
-
-The hardware records keep the measured link results.
-They describe the images that were measured, not the images that this release builds.
+Throughput and latency figures are card measurements from images with these settings and an unpublished image builder.
+They describe the images that were measured, not images that this release builds.
 
 ## Build reproducibility
 
 | Item | Status |
 | --- | --- |
 | LED image | Rebuildable with unmodified Quartus 25.1std; see [BUILD.md](BUILD.md) |
-| PCIe platform control image, hard IP X0 | Rebuildable with unmodified Quartus 25.1std and default transceiver settings; on the card it trained Gen2 x2 (one load); width loss unresolved |
+| PCIe platform control image, hard IP X0 | Rebuildable with unmodified Quartus 25.1std. Default build: the six card transceiver settings; not yet loaded on the card. `CATAPULT_PCIE_XCVR=quartus`: Quartus defaults; on the card it trained Gen2 x2 (one load); width loss unresolved |
 | PCIe probe image, hard IP X202 | Rebuildable with the community `preload_me.c` shim, which is not included; probe settings are Quartus defaults |
 | Gen3 x8 probe image | Not in this release |
 | Combined DDR, QSFP, temperature and DMA images | Documentation only; the card-image builder is not published |
@@ -65,18 +66,18 @@ Replacements must come from experiment, from Intel documentation, or from files 
 | Second hard IP | x8/x8 bifurcation is not demonstrated |
 | Board routes | U74, JP1 and some clock and GPIO routes remain UNKNOWN |
 
-## Withheld material
+## Material outside this release
 
-These items are outside this release:
+These items are not in this release:
 
 - configuration flash images, factory data and bitstreams;
-- facts decoded from the factory configuration image, including the PCIe transceiver and equalisation settings, the hard IP identity map, configuration and PLL decodes, and the identity of the stored images;
+- facts decoded from the factory configuration image other than the PCIe transceiver settings and the Gen3 equalisation table, including the hard IP identity map, configuration and PLL decodes, and the identity of the stored images;
 - material derived from Microsoft software;
 - results that depend on a modified Quartus fitter;
-- Quartus and Intel IP benchmarking, characterisation and comparison results;
 - vendor documents, Intel IP and generated Quartus databases;
-- the partial reconfiguration shell and the encoder and fabric research that use this platform.
+- the private card-image builder;
+- the partial reconfiguration shell and the fabric research that use this platform.
 
-Where withheld material removed a result, this release states the gap.
+Where held material removed a result, this release states the gap.
 It does not replace the result with an unsupported statement.
 A link to a withheld record shows "(not published)" or "(unpublished research)".

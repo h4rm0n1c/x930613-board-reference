@@ -51,12 +51,15 @@ PY
 python3 "$REPO/scripts/patch-pcie-rx-lock.py" "$out"
 cp "$REPO/hardware/board_inventory/project/pcie1_inventory.qsf" "$out/quartus/platform.qsf"
 cat "$REPO/hardware/platform/project/platform_overrides.qsf" >>"$out/quartus/platform.qsf"
-# PCIe Hard IP: x0 (default) is the full-slot link path. Our tested X0 images
-# also carried withheld transceiver settings; with defaults the link is
-# UNTESTED. x202 reproduces images built before 2026-11-10.
+# PCIe Hard IP: x0 (default) is the full-slot link path, which holds
+# Gen2 x8 on our card with the card transceiver settings (CATAPULT_PCIE_XCVR=card);
+# CATAPULT_PCIE_XCVR=quartus keeps the Quartus defaults (trained Gen2 x2 once).
+# x202 reproduces images built before 2026-11-10.
 pcie_hip=${CATAPULT_PCIE_HIP:-x0}
+pcie_xcvr=${CATAPULT_PCIE_XCVR:-card}
+case "$pcie_xcvr" in card|quartus) ;; *) die 'CATAPULT_PCIE_XCVR must be card or quartus' ;; esac
 case "$pcie_hip" in
-    x0) python3 "$REPO/scripts/pcie-hip-x0.py" "$out/quartus/platform.qsf" ;;
+    x0) python3 "$REPO/scripts/pcie-hip-x0.py" --xcvr="$pcie_xcvr" "$out/quartus/platform.qsf" ;;
     x202) ;;
     *) die 'CATAPULT_PCIE_HIP must be x0 or x202' ;;
 esac

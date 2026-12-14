@@ -82,8 +82,8 @@ are not assumed identical: the Stratix V HIP may reverse the internal lane
 order, and our probe's RX masks have disagreed with the host/LTSSM link report.
 
 **2026-11-10 change (CONFIRMED on our card):** our full-slot link is
-the second block below (Hard IP X0, bank B0L). On it, with six withheld
-non-default transceiver settings, our probe image holds Gen2 x8; every earlier image used
+the second block below (Hard IP X0, bank B0L). On it, with the six
+transceiver settings in manual chapter 05, our probe image holds Gen2 x8; every earlier image used
 the first block (X202) and was marginal. Platform builds now retarget the
 `pcie1_*` ports to this group by default (`scripts/pcie-hip-x0.py`,
 `CATAPULT_PCIE_HIP=x0`; `x202` reproduces old images). Names in the table are

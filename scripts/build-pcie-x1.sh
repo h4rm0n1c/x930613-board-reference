@@ -46,7 +46,7 @@ elif [[ ${PCIE_INVENTORY:-0} == 1 ]]; then
 elif [[ ${PCIE_PROBE:-0} == 1 ]]; then
     # Minimal endpoint plus a JTAG sources/probes block for startup diagnosis.
     # PCIE_LANE_GROUP=2 targets the full-slot HIP (X0, AV38 group) with
-    # Quartus default transceiver settings; it needs no second-HIP shim.
+    # the transceiver settings from manual/05-pcie.md; it needs no second-HIP shim.
     lane_mask=x8
     if [[ ${PCIE_LANE_GROUP:-1} == 2 ]]; then
         lane_group=2

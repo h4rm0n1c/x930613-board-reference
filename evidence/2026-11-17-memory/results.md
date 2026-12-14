@@ -47,8 +47,8 @@ CONFIRMED labels apply only to captured card rows. Model columns and proposed bu
 | Round length | Usable capacity (refresh and tracking 8.3 %, two turns per round) | Worst gap a client sees |
 |---|---|---|
 | 256 AFI cycles, 1.28 us | 11.28 GB/s | 1.93 us |
-| 512, 2.56 us | (card figure omitted) | 3.21 us |
-| **1024, 5.12 us** | **(card figure omitted)** | **5.77 us** |
-| 2048, 10.24 us | (card figure omitted) | 10.89 us |
+| 512, 2.56 us | 11.50 GB/s | 3.21 us |
+| **1024, 5.12 us** | **11.62 GB/s** | **5.77 us** |
+| 2048, 10.24 us | 11.68 GB/s | 10.89 us |
 
 Source paths and source hashes: findings.json. Same-bank model discrepancy and separate directional timers limit interpretation.

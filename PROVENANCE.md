@@ -14,8 +14,12 @@ It is not clean-room work, and it does not claim to be.
 The wider research also analysed the card's factory configuration image and Intel Quartus Prime 25.1 Standard files.
 It also analysed a Microsoft host library from a public third-party repository.
 Those analyses informed some design choices and test plans.
-This release does not contain their outputs: decoded factory facts, decompiled code, decoded vendor tables, firmware bytes, vendor binaries, generated IP and bitstreams.
-This release also does not contain results that depend on a modified Quartus fitter, or Quartus and Intel IP benchmarking and characterisation results.
+From the factory image analysis this release contains only the PCIe transceiver settings and the Gen3 equalisation table described below.
+It does not contain other decoded factory facts, decompiled code, decoded vendor tables, firmware bytes, vendor binaries, generated IP or bitstreams.
+It does not contain results that depend on a modified Quartus fitter.
+Timing, placement and resource results from unmodified Quartus runs of our own designs are included as engineering records.
+Some of those results locate paths inside Intel IP.
+They describe our builds; they are not a characterisation or rating of Intel's tools or IP.
 
 Software, RTL and documentation were developed with substantial AI assistance, under the author's direction and review.
 
@@ -28,13 +32,22 @@ On 2026-12-12 a recorded reduction removed the restricted material named above, 
 This screening and reduction are evidence about the contents.
 They do not make the work clean-room, and they do not replace a clean-room process.
 
-## PCIe transceiver settings
+## PCIe transceiver settings and Gen3 equalisation table
 
-The hard IP X0 images that were measured on the card used six non-default transceiver settings.
-The Gen3 images also used a non-default equalisation request table.
-Those values came from the analysis of the factory configuration image. This release withholds them.
-The build scripts in this release use the Quartus default values. A link with those values is UNTESTED.
-The measured link results remain in the records, with this dependency stated.
+Chapter 05 and `hardware/platform/project/gen3_eq_params.txt` publish six transceiver settings and a Gen3 equalisation request table.
+They are values that worked on our card. They are not a vendor specification, and it is UNKNOWN which of them is necessary.
+
+They were found by comparing configuration bits, offline:
+
+1. The factory configuration image was read from our own card's flash. It is not published.
+2. With unmodified Quartus Prime 25.1 Standard we assembled test images from copies of one of our own fitted designs.
+   Each test image changed one documented transceiver or hard IP setting through the Quartus Tcl atom interface.
+3. Comparing the test images with each other located each setting's configuration bits.
+4. Reading those bits in the factory image gave its value for each setting.
+5. Builds with the decoded values, set through ordinary QSF assignments and documented hard IP parameters, reproduced the factory bits.
+
+The bit locations, the decoder and the factory image are not published.
+The published result is a list of ordinary Quartus assignment values.
 
 ## Withheld records
 

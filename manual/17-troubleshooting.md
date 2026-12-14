@@ -12,7 +12,7 @@
 | Endpoint absent | Exact SOF, HIP placement (X0 / AV38 for the full slot), transceiver settings, reset and reference clock | Using the X202 / AV2 group in the full slot |
 | Gen3 endpoint stops answering during a BAR read | Read width; Gen3 BAR0 completes only single-dword reads | Slice or `memcpy` copies of the BAR; `lspci -vvv` on the dead endpoint |
 | "Command register did not retain value" after a BAR read | Whether the endpoint already answers `ffff`; the failing step in a trace | Treating the restore write as the cause |
-| GoblinDMA both directions at once near (card figure omitted) each | DDR stall counters per direction; buffer placement by bank | Expecting the single-direction rates in duplex |
+| GoblinDMA both directions at once near 1 GB/s each | DDR stall counters per direction; buffer placement by bank | Expecting the single-direction rates in duplex |
 | GoblinDMA channel DDR watchdog fault after a reset under load | Image includes the card-to-host drain fix | Killing the process holding the mappings |
 | Gen3 DMA tool refuses; gate status stays active after load | Whether the gate can leave its power-up quarantine on this image | Forcing descriptors past the gate |
 | Platform health 0x102 right after a load | Wait for DDR startup qualification to reach 0xf03 | Starting DMA before `ready` |

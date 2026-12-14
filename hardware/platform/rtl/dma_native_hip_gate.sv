@@ -195,7 +195,7 @@ module dma_native_hip_gate #(
     // Pipelined line port (2026-11-12, docs/DDR_LINE_FABRIC.md): full-rate
     // 256-bit bursts from both data movers, many 64-byte lines in flight.
     // The previous one-line-at-a-time ddr_dma_line_target measured
-    // (card figure omitted) on the card.
+    // 278/178 MB/s on the card.
     ddr_aperture_port local_ddr_port (
         .clk(clk), .reset_n(reset_n),
         .wr_address(data_write_address), .wr_write(data_write_write),

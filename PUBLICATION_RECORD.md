@@ -37,4 +37,10 @@ This record replaces the dated update notes kept in the private reference reposi
   - Throughput, latency and stall figures measured with the withheld PCIe settings were replaced by "(card figure omitted)"; one claim made only of such figures was removed.
   - The first card result with the default settings was added ([record](evidence/2026-12-12-default-settings/findings.json)). That run accessed hardware; the release checks above did not.
   - Two build options that need unpublished files now stop with an error: `PLATFORM_DDR_DMA_TARGET` and `PLATFORM_PCIE_LINK_PROBE`.
+- **Release 0.2.0 (2026-12-14), owner decision to publish more:**
+  - The six PCIe transceiver settings and the Gen3 equalisation table decoded from the factory image were restored, with the method in [PROVENANCE.md](PROVENANCE.md). Other factory-image decodes stay out.
+  - `scripts/pcie-hip-x0.py` appends the settings again by default; `CATAPULT_PCIE_XCVR=quartus` keeps the Quartus defaults.
+  - Card throughput, latency and stall figures and the removed claim were restored.
+  - Timing, placement and resource results of our own Quartus builds, including results inside Intel IP, were restored.
+  - Material derived from Microsoft software, results that depend on a modified Quartus fitter, and the partial reconfiguration and fabric research stay out.
 - Recorded results keep their original evidence labels.

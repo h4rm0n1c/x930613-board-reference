@@ -3,15 +3,18 @@
 
 In the full x16 slot of our host, our images link on Hard IP HSSIGEN3PCIEHIP_X0_Y12
 (bank B0L, AV38 group); images on X202 (bank B0R) never detected receivers there.
+On X0 with the settings below our probe image holds Gen2 x8 (manual/05-pcie.md).
 Port names keep the pcie1_* prefix.
 
-Usage: pcie-hip-x0.py PROJECT.qsf   (rewrites the file in place)
+Usage: pcie-hip-x0.py [--xcvr=card|quartus] PROJECT.qsf   (rewrites the file in place)
 
-Rewrites every pcie1_* location on the X202 group and refuses unknown or
-already-converted input. Transceiver settings stay at the Quartus defaults.
-The tested card images also carried six non-default transceiver settings,
-which this release withholds; a link with the defaults is UNTESTED.
-The X0 HIP needs no sv_second_pcie_hip LD_PRELOAD shim."""
+Rewrites every pcie1_* location on the X202 group, refuses unknown or
+already-converted input. With --xcvr=card (the default) it appends six
+transceiver settings whose values were decoded from the card's factory image
+(manual/05-pcie.md; board VCCR/VCCT rail UNVERIFIED). --xcvr=quartus leaves
+the Quartus defaults, as in the 2026-12-12 default-settings image.
+The X0 HIP needs no sv_second_pcie_hip LD_PRELOAD shim.
+"""
 import re
 import sys
 from pathlib import Path
@@ -35,10 +38,20 @@ LANE = re.compile(r'pcie1_(rx|tx)\[([0-7])\]')
 MARKER = '# pcie-hip-x0.py: retargeted to HIP X0 / AV38 group'
 
 
-def x0_marker(lanes):
-    return [MARKER]
+def card_settings(lanes):
+    out = ['# Transceiver settings decoded from the card\'s factory image (manual/05-pcie.md).',
+           'set_instance_assignment -name XCVR_REFCLK_PIN_TERMINATION '
+           'DC_COUPLING_EXTERNAL_RESISTOR -to pcie1_refclk']
+    for i in sorted(lanes):
+        out += [f'set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[{i}]"',
+                f'set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[{i}]"',
+                f'set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[{i}]"',
+                f'set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[{i}]"',
+                f'set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[{i}]"']
+    return out
 
-def retarget(text):
+
+def retarget(text, xcvr='card'):
     if MARKER in text:
         raise SystemExit('QSF already retargeted to HIP X0')
     if re.search(r'XCVR_\w+ .*pcie1_', text):
@@ -59,17 +72,23 @@ def retarget(text):
     required = {'AF6', 'AF5', 'AB28', 'AV2', 'AV1', 'AU4', 'AU3'}
     if not required <= moved:
         raise SystemExit(f'Missing required pcie1_* pins: {sorted(required - moved)}')
-    return '\n'.join(out + x0_marker(lanes)) + '\n', len(moved), sorted(lanes)
+    extra = [MARKER] + (card_settings(lanes) if xcvr == 'card' else [])
+    return '\n'.join(out + extra) + '\n', len(moved), sorted(lanes)
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    xcvr = 'card'
+    if args and args[0].startswith('--xcvr='):
+        xcvr = args.pop(0).split('=', 1)[1]
+    if len(args) != 1 or xcvr not in ('card', 'quartus'):
         raise SystemExit(__doc__)
-    path = Path(sys.argv[1])
-    text, moved, lanes = retarget(path.read_text())
+    path = Path(args[0])
+    text, moved, lanes = retarget(path.read_text(), xcvr)
     path.write_text(text)
     print(f'pcie-hip-x0: {path}: {moved} pins moved to X0/AV38; lanes {lanes}; '
-          'transceiver settings left at Quartus defaults')
+          + ('card transceiver settings appended' if xcvr == 'card'
+             else 'transceiver settings left at Quartus defaults'))
 
 
 if __name__ == '__main__':

@@ -8,7 +8,7 @@ Later card findings below supersede their older blocker descriptions.
 | Area | Established result | Next required result |
 | --- | --- | --- |
 | Combined image | Bounded timing and alternating packet/DDR/temperature trial pass | Qualify sustained and simultaneous workloads with coordinated ownership. |
-| PCIe and control driver | Gen3 x8 GoblinDMA at (card figure omitted) one direction at a time; 60-round reset trial passes; one health-event MSI pass | Finish GoblinDMA v1.5 (counters, prefetch, host lifecycle, soak), then 2.5 direction batching for duplex; then qualify removal and recovery in a kernel driver. |
+| PCIe and control driver | Gen3 x8 GoblinDMA at 2,850 / 3,496 MB/s one direction at a time; 60-round reset trial passes; one health-event MSI pass | Finish GoblinDMA v1.5 (counters, prefetch, host lifecycle, soak), then 2.5 direction batching for duplex; then qualify removal and recovery in a kernel driver. |
 | Host data service | Bounded native128 integrity and cleanup pass | Implement a software queue over one command, DMA-API buffers, completion identity, cancellation and quarantine. |
 | DDR | Startup qualification, exclusion, owned access and simulation-only application recovery operate | Qualify live retirement, corrected-error policy, scrub, free and session invalidation. |
 | QSFP | Eight raw paths and bounded packets operate; NIC/Switch management buses identified | Correlate serial groups directly with cages; establish module sidebands and long-duration packet behavior. |
@@ -41,6 +41,8 @@ Use digital evidence and reviewed observations; physical meter probing is not a 
 The [reset/power map](26-reset-and-power.md) keeps external supervision, power enables and source reset domains alongside RSU policy.
 PU17 remains unidentified despite regulator and watchdog-family marking matches.
 
+The [AV1 host-model gate](https://github.com/h4rm0n1c/fpga-av1-encoder-research/blob/main/manual/27-av1-design.md) passed on limited content.
+Independent long clips, encoder block fits and a card implementation remain open.
 The [shared memory proposal](28-memory-sharing.md) needs service-gap and recovery validation.
 
 The [integration lessons](32-integration-lessons.md) retain the unresolved host, memory and board acceptance boundaries.

@@ -1,8 +1,8 @@
 # Probe variant on the full-slot PCIe pin group (2026-11-10): Hard IP X0_Y12,
 # bank B0L, the AV38 group (docs/PIN_MAP.md 'PCIe2').
 # Port names keep the pcie1_* prefix of the shared probe top. Transceiver
-# settings are the Quartus defaults; the tested probe used six withheld
-# non-default settings. Volatile JTAG use only.
+# settings below are the values decoded from the card's factory image
+# (manual/05-pcie.md). Volatile JTAG use only.
 set_global_assignment -name FAMILY "Stratix V"
 set_global_assignment -name DEVICE 5SGSMD5K1F40C1
 set_global_assignment -name TOP_LEVEL_ENTITY pcie1_probe_top
@@ -71,3 +71,46 @@ set_instance_assignment -name IO_STANDARD "2.5 V" -to led0
 set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to led0
 set_instance_assignment -name SLEW_RATE 0 -to led0
 
+# Factory-matched transceiver settings (CONFIRMED decoded factory values;
+# board VCCR/VCCT rail voltage UNVERIFIED).
+set_instance_assignment -name XCVR_REFCLK_PIN_TERMINATION DC_COUPLING_EXTERNAL_RESISTOR -to pcie1_refclk
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[0]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[0]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[0]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[0]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[0]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[1]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[1]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[1]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[1]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[1]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[2]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[2]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[2]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[2]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[2]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[3]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[3]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[3]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[3]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[3]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[4]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[4]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[4]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[4]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[4]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[5]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[5]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[5]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[5]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[5]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[6]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[6]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[6]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[6]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[6]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_rx[7]"
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to "pcie1_tx[7]"
+set_instance_assignment -name XCVR_RX_LINEAR_EQUALIZER_CONTROL 7 -to "pcie1_rx[7]"
+set_instance_assignment -name XCVR_RX_EQ_BW_SEL BW_FULL_12P5 -to "pcie1_rx[7]"
+set_instance_assignment -name XCVR_TX_PRE_EMP_INV_PRE_TAP ON -to "pcie1_tx[7]"

@@ -16,7 +16,7 @@ It cannot replace this card's performance or fault-recovery measurements.
 | Monitored power coverage | Use recovered board evidence and controlled workload/telemetry correlations. Correlation alone does not establish total-card coverage. | Distinguish sensed-rail power from total-card input. |
 | Remote-diode location and accuracy | Use recovered routing evidence and controlled thermal responses. Preserve unknown location and absolute accuracy where independent evidence is absent. | Record validity, location and calibration limits separately. |
 | PCIe Gen3 platform and bifurcation | Gen3 DMA runs on the card (2026-11-12); test whether Intel default presets train. Test x8/x8 only after host BIOS support is known. | Platform ready and DMA integrity at Gen3 x8; enumerate a second root function before any dual-link claim. |
-| Sustained DMA service | GoblinDMA rings pass sizes, integrity and reset trials one direction at a time; both directions at once fall to (card figure omitted) each. | Restore duplex throughput; retain ownership after uncertain completion; demonstrate recovery before release. |
+| Sustained DMA service | GoblinDMA rings pass sizes, integrity and reset trials one direction at a time; both directions at once fall to about 1 GB/s each. | Restore duplex throughput; retain ownership after uncertain completion; demonstrate recovery before release. |
 | Runtime DDR retirement | Use reviewed ECC controls after simulation and drain/ownership review. | Verify event/map changes, disarm and unaffected-page integrity. |
 | Continuous telemetry | Integrate BRD1 with a versioned window and exclusive bus lease. | Demonstrate coherent age, stale/error behavior and host coexistence. |
 | Autonomous boot | Replay saved straps. Review cold-start observations before any JTAG load. | Establish image context, watchdog ownership and recovery policy. |
@@ -44,4 +44,7 @@ The [boot reference](11-flash.md) now establishes captured Active Serial/fast PO
 Complete factory transition history and watchdog ownership remain open.
 
 Thermal, routing and fit questions remain open.
+
+The [AV1 model](https://github.com/h4rm0n1c/fpga-av1-encoder-research/blob/main/manual/27-av1-design.md) passed its recorded gate on limited content.
+Its encoder fit, longer independent content and physical qualification remain open.
 

@@ -184,6 +184,12 @@
  ],
  "build_findings": [
   {
+   "id": "gen3-250mhz-seed-sensitivity",
+   "label": "CONFIRMED",
+   "context": "compilation",
+   "finding": "After the fixes, setup slack was -0.442 ns with seed 4, -0.633 ns with seed 1 and +0.003 ns with seed 5. The failing paths were spread across Intel's hard IP FIFOs. Expect to sweep seeds for the 250-MHz Gen3 domain."
+  },
+  {
    "id": "quartus-synchronizer-ram-inference",
    "label": "CONFIRMED",
    "context": "compilation",
