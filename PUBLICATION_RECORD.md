@@ -43,4 +43,5 @@ This record replaces the dated update notes kept in the private reference reposi
   - Card throughput, latency and stall figures and the removed claim were restored.
   - Timing, placement and resource results of our own Quartus builds, including results inside Intel IP, were restored.
   - Material derived from Microsoft software, results that depend on a modified Quartus fitter, and the partial reconfiguration and fabric research stay out.
+- **Card result (2026-12-14), owner-requested:** one volatile load of the 0.2.0 default build (card settings, SOF `33d82e32…`) trained Gen2 x8 and held 60 s ([record](evidence/2026-12-14-card-settings/findings.json)). That run accessed hardware.
 - Recorded results keep their original evidence labels.

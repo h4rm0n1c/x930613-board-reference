@@ -12,7 +12,7 @@ Read [the safety chapter](manual/02-safety.md) before a separate hardware load.
 | Simulations and host tests | `make check` | No Quartus | PASS, 2026-12-12 |
 | LED bring-up image | `make led-build` | Unmodified Quartus 25.1std | PASS, 2026-12-12: Worst setup +6.725 ns (slow 900 mV 85 C); 95 s |
 | PCIe platform control image, hard IP X0, Gen2 x8, default transceiver settings | `CATAPULT_PCIE_XCVR=quartus make platform-build` | Unmodified Quartus 25.1std | PASS, 2026-12-12: HIP X0 Gen2 x8, Quartus default transceiver settings (no XCVR assignments); worst setup +0.326 ns, hold +0.037 ns; 7,534 ALMs, 32 RAM blocks; 549 s. Card link UNTESTED |
-| PCIe platform control image, hard IP X0, Gen2 x8, card transceiver settings | `make platform-build` | Unmodified Quartus 25.1std | PASS, 2026-12-14: HIP X0 Gen2 x8 with the six chapter-05 settings, applied per the fit report; worst setup +0.365 ns, hold +0.042 ns; 7,530 ALMs, 32 RAM blocks; 557 s. Card link UNTESTED |
+| PCIe platform control image, hard IP X0, Gen2 x8, card transceiver settings | `make platform-build` | Unmodified Quartus 25.1std | PASS, 2026-12-14: HIP X0 Gen2 x8 with the six chapter-05 settings, applied per the fit report; worst setup +0.365 ns, hold +0.042 ns; 7,530 ALMs, 32 RAM blocks; 557 s. One card load: Gen2 x8 |
 | PCIe probe image, hard IP X202, default transceiver settings | `scripts/build-pcie-x1.sh` with the optional community shim | Unmodified Quartus with an `LD_PRELOAD` shim | Not rebuilt for this release |
 | Lab control driver | `make driver-build` | Kernel headers | PASS, 2026-12-12: Module built, not loaded; 2 s |
 
@@ -20,7 +20,7 @@ A successful build is not a card result.
 The 2026-12-12 release check built the platform image with the Quartus default transceiver settings.
 One load on the card trained Gen2 x2 instead of x8 ([record](evidence/2026-12-12-default-settings/findings.json)); the link width is unresolved.
 Since 2026-12-14 the default build (`CATAPULT_PCIE_XCVR=card`) appends the six card settings from [chapter 05](manual/05-pcie.md).
-The hard IP X0 card results used those settings; an image from this build has not been loaded on the card.
+One image from this build trained Gen2 x8 on the card in one load ([record](evidence/2026-12-14-card-settings/findings.json)).
 See [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Documentation-only material

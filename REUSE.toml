@@ -144,6 +144,7 @@ path = [
   "evidence/2026-11-17-memory/findings.json",
   "evidence/2026-11-17-memory/results.md",
   "evidence/2026-12-12-default-settings/findings.json",
+  "evidence/2026-12-14-card-settings/findings.json",
   "evidence/2026-11-17-review/findings.json",
   "evidence/build-observation.json",
   "evidence/claims.json",

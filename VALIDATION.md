@@ -4,7 +4,7 @@ This page is the validation matrix for this repository.
 It separates card measurements, simulations, builds, analysis and proposals.
 Evidence labels follow the rules in the reference manual, chapter 00.
 
-> Hard IP X0 card results used six transceiver settings and a Gen3 equalisation table decoded from the factory image; chapter 05 publishes them. A platform image built with the Quartus defaults trained Gen2 x2, not x8, in one card load (claim `pcie-x0-default-settings`). See LIMITATIONS.md.
+> Hard IP X0 card results used six transceiver settings and a Gen3 equalisation table decoded from the factory image; chapter 05 publishes them. A platform image built with the Quartus defaults trained Gen2 x2, not x8, in one card load (claim `pcie-x0-default-settings`); the default build with the card settings trained Gen2 x8 in the same seating (claim `pcie-x0-card-settings`). See LIMITATIONS.md.
 
 ## Release checks
 
@@ -23,14 +23,14 @@ They used no card. Build checks used the unmodified Quartus installation.
 | docs-check | `make docs-check` | PASS | Python 3.13 | Run on the final tree, after VALIDATION.md regeneration |
 | led-build | `make led-build` | PASS | Quartus Prime Standard 25.1std.0 Build 1129, unmodified (fitter library SHA-256 eec1cd26…) | Worst setup +6.725 ns (slow 900 mV 85 C); 95 s |
 | platform-build (defaults) | `CATAPULT_PCIE_XCVR=quartus make platform-build` | PASS | Quartus Prime Standard 25.1std.0 Build 1129, unmodified (fitter library SHA-256 eec1cd26…) | HIP X0 Gen2 x8, Quartus default transceiver settings (no XCVR assignments); worst setup +0.326 ns, hold +0.037 ns; 7,534 ALMs, 32 RAM blocks; 549 s. Card link UNTESTED |
-| platform-build (card settings) | `make platform-build` | PASS | Quartus Prime Standard 25.1std.0 Build 1129, unmodified (fitter library SHA-256 eec1cd26…) | 2026-12-14. HIP X0 Gen2 x8 with the six chapter-05 transceiver settings, applied per the fit report; worst setup +0.365 ns, hold +0.042 ns; 7,530 ALMs, 32 RAM blocks; build only, card link UNTESTED |
+| platform-build (card settings) | `make platform-build` | PASS | Quartus Prime Standard 25.1std.0 Build 1129, unmodified (fitter library SHA-256 eec1cd26…) | 2026-12-14. HIP X0 Gen2 x8 with the six chapter-05 transceiver settings, applied per the fit report; worst setup +0.365 ns, hold +0.042 ns; 7,530 ALMs, 32 RAM blocks. Card: one load trained Gen2 x8 (claim `pcie-x0-card-settings`) |
 | driver-build | `make driver-build` | PASS | GCC 14.2, Linux 6.12.90 headers | Module built, not loaded; 2 s |
 
 ## Claim summary
 
 | Class | Meaning | Claims |
 | --- | --- | --- |
-| Hardware-demonstrated | Measured on our X930613-001 card. One card, one host. | 51 |
+| Hardware-demonstrated | Measured on our X930613-001 card. One card, one host. | 52 |
 | Simulation-demonstrated | Host simulation only. Not a card measurement. | 4 |
 | Build-verified | Compile, fit or timing result. Not a card measurement. | 8 |
 | Offline analysis | Analysis of saved data, models or source. Not a new card measurement. | 5 |
@@ -48,6 +48,7 @@ Measured on our X930613-001 card. One card, one host.
 | Claim | Label | Context | Statement | Sources |
 | --- | --- | --- | --- | --- |
 | `pcie-x0-default-settings` | CONFIRMED | card, default settings | The X0 platform image built by this repository with Quartus default transceiver settings (now `CATAPULT_PCIE_XCVR=quartus`) trained and enumerated at Gen2 x2 (built for x8) and held 60 s; one load, 2026-12-12. | [evidence/2026-12-12-default-settings/findings.json](evidence/2026-12-12-default-settings/findings.json) |
+| `pcie-x0-card-settings` | CONFIRMED | card, card settings | The X0 platform image built by this repository with the six chapter-05 transceiver settings (`CATAPULT_PCIE_XCVR=card`) trained and enumerated at Gen2 x8 and held 60 s, in the slot and seating where the default-settings image trained Gen2 x2; one load, 2026-12-14. | [evidence/2026-12-14-card-settings/findings.json](evidence/2026-12-14-card-settings/findings.json) |
 | `board-jtag` | CONFIRMED | card | Onboard FT232H JTAG and volatile LED configuration operate. | [VALIDATION.md](VALIDATION.md); [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) |
 | `lane-zero-gen2` | CONFIRMED | card | An x8-capable PCIe1 HIP negotiates Gen2 x1 through the user-confirmed lane-0 riser. | [docs/ENGINEERING_2026-10-17_PCIE_CONFIGURATION_AUDIT.md](docs/ENGINEERING_2026-10-17_PCIE_CONFIGURATION_AUDIT.md) |
 | `gen2-ddr` | CONFIRMED | card | Native128 helper passes bounded Gen2 host-DDR transfers, eight-page isolation, and 128 full-page iterations. | [docs/ENGINEERING_2026-10-18_GEN2_DDR_NATIVE128.md](docs/ENGINEERING_2026-10-18_GEN2_DDR_NATIVE128.md); [docs/checkpoints/2026-10-18-gen2-native128.json](docs/checkpoints/2026-10-18-gen2-native128.json) |

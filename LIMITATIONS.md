@@ -23,7 +23,7 @@ They are values that worked on one card, not a vendor specification.
 It is UNKNOWN which of them is necessary; the board's VCCR/VCCT rail voltage is UNVERIFIED.
 
 The default build (`CATAPULT_PCIE_XCVR=card`) appends the six settings.
-An image from that build has compiled but has not been loaded on the card.
+On 2026-12-14 one image from that build was loaded on our card. It trained and enumerated at Gen2 x8 and held 60 s ([record](evidence/2026-12-14-card-settings/findings.json)).
 `CATAPULT_PCIE_XCVR=quartus` builds with the Quartus default values.
 On 2026-12-12 such a default-settings platform image was loaded once on our card, freshly reseated in the x16 slot.
 It trained and enumerated at Gen2 x2 and held for 60 s, while the factory image had trained x8 in the same seating minutes before.
@@ -41,7 +41,7 @@ They describe the images that were measured, not images that this release builds
 | Item | Status |
 | --- | --- |
 | LED image | Rebuildable with unmodified Quartus 25.1std; see [BUILD.md](BUILD.md) |
-| PCIe platform control image, hard IP X0 | Rebuildable with unmodified Quartus 25.1std. Default build: the six card transceiver settings; not yet loaded on the card. `CATAPULT_PCIE_XCVR=quartus`: Quartus defaults; on the card it trained Gen2 x2 (one load); width loss unresolved |
+| PCIe platform control image, hard IP X0 | Rebuildable with unmodified Quartus 25.1std. Default build: the six card transceiver settings; on the card it trained Gen2 x8 (one load). `CATAPULT_PCIE_XCVR=quartus`: Quartus defaults; on the card it trained Gen2 x2 (one load); width loss unresolved |
 | PCIe probe image, hard IP X202 | Rebuildable with the community `preload_me.c` shim, which is not included; probe settings are Quartus defaults |
 | Gen3 x8 probe image | Not in this release |
 | Combined DDR, QSFP, temperature and DMA images | Documentation only; the card-image builder is not published |

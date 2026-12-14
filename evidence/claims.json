@@ -13,6 +13,16 @@
       "evidence_class": "hardware"
     },
     {
+      "id": "pcie-x0-card-settings",
+      "label": "CONFIRMED",
+      "context": "card, card settings",
+      "statement": "The X0 platform image built by this repository with the six chapter-05 transceiver settings (`CATAPULT_PCIE_XCVR=card`) trained and enumerated at Gen2 x8 and held 60 s, in the slot and seating where the default-settings image trained Gen2 x2; one load, 2026-12-14.",
+      "sources": [
+        "evidence/2026-12-14-card-settings/findings.json"
+      ],
+      "evidence_class": "hardware"
+    },
+    {
       "id": "board-jtag",
       "label": "CONFIRMED",
       "context": "card",

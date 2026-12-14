@@ -57,7 +57,8 @@ It is UNKNOWN which setting is necessary.
 CONFIRMED on this card, one load: the default-settings X0 image trained Gen2 x2, not x8.
 The factory image trained x8 in the same seating minutes earlier.
 The cause of the width loss is UNKNOWN; see the [record](../evidence/2026-12-12-default-settings/findings.json).
-No image with the card settings has been loaded since that result.
+CONFIRMED on this card, one load on 2026-12-14: the image built with the card settings trained Gen2 x8 in the same seating ([record](../evidence/2026-12-14-card-settings/findings.json)).
+This is consistent with the settings restoring the width; it does not show which setting is necessary.
 
 ## Card results on 2026-11-10
 

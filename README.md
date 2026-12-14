@@ -22,6 +22,7 @@ It also does not contain results that depend on a modified Quartus fitter, or Qu
 | --- | --- | --- |
 | JTAG and volatile configuration through the on-card FT232H | Hardware-demonstrated | [Validation](VALIDATION.md), claim `board-jtag` |
 | PCIe Gen2 x8 and Gen3 x8 on hard IP X0 in a full x16 slot | Hardware-demonstrated, one card, with six transceiver settings and a Gen3 equalisation table decoded from the factory image (published in chapter 05) | [Chapter 05](manual/05-pcie.md) |
+| PCIe platform image from this repository, hard IP X0, card transceiver settings (`make platform-build`) | Build-verified. On the card (one load, 2026-12-14): trains and enumerates at **Gen2 x8** and holds 60 s. BAR, MMIO, DMA, Gen3 and repeatability UNTESTED | [Record](evidence/2026-12-14-card-settings/findings.json) |
 | PCIe on hard IP X0 with Quartus default transceiver settings (`CATAPULT_PCIE_XCVR=quartus`) | Build-verified. On the card (one load, 2026-12-12): trains and enumerates at **Gen2 x2**, not the built x8; held 60 s. Link width UNRESOLVED; BAR, MMIO and DMA with these settings UNTESTED | [Record](evidence/2026-12-12-default-settings/findings.json), [Limitations](LIMITATIONS.md) |
 | DDR3 calibration, ECC reporting and page retirement | Hardware-demonstrated, one card | [Chapters 07 and 08](manual/07-memory.md) |
 | QSFP raw lanes, PRBS soak and DAC packet loopback | Hardware-demonstrated, one card | [Chapter 09](manual/09-network.md) |
