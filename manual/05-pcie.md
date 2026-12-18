@@ -8,10 +8,13 @@ Only one of them reaches the full x16 slot in our host.
 | HIP | Transceiver group | Where our images link |
 | --- | --- | --- |
 | `HSSIGEN3PCIEHIP_X0_Y12` | AV38 group | Full slot. CONFIRMED on this card. |
-| `HSSIGEN3PCIEHIP_X202_Y12` | AV2 group | Only on a lane-0 riser. |
+| `HSSIGEN3PCIEHIP_X202_Y12` | AV2 group | Full slot at Gen1 x8 in October 2026, then no link. Lane-0 riser. |
 
 Our images before 2026-11-10 used the X202/AV2 block.
-The full slot never detected receivers with those images.
+In the full slot they trained Gen1 x8 from 22 to 25 October, then stopped linking.
+By November the BIOS had the slot set to x8x8 bifurcation.
+When that changed, and whether it caused the loss, is unknown.
+See [DIRECT_SLOT_FPGA_MANAGEMENT.md](../docs/DIRECT_SLOT_FPGA_MANAGEMENT.md).
 Moving to X0/AV38 gave a stable Gen2 x8 link on the first load.
 That image also changed six transceiver settings from the Quartus defaults.
 See [Transceiver settings](#transceiver-settings).

@@ -652,9 +652,10 @@
       "id": "pcie-x202-riser-only",
       "label": "INFERRED",
       "context": "card-measurement",
-      "statement": "Our images on the X202_Y12 hard IP (AV2 group) linked only on the lane-0 riser; in the full slot they never detected receivers.",
+      "statement": "Our images on the X202_Y12 hard IP (AV2 group) trained Gen1 x8 in the full slot in October 2026, then stopped linking there by November, when the slot was found set to x8x8 bifurcation; they still linked on the lane-0 riser.",
       "sources": [
-        "evidence/2026-11-10-pcie/findings.json"
+        "evidence/2026-11-10-pcie/findings.json",
+        "docs/DIRECT_SLOT_FPGA_MANAGEMENT.md"
       ],
       "evidence_class": "open"
     },

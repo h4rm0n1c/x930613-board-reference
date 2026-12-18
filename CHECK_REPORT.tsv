@@ -1,0 +1,38 @@
+severity	check	path	first_line	detail
+WARN	abs-path	docs/TEMPERATURE_ABI.md	115	1 hit(s); first: /root/
+WARN	abs-path	evidence/external-acquisitions.tsv	34	3 hit(s); first: /home/z
+WARN	abs-path	scripts/__pycache__/capture-platform-qsfp.cpython-313.pyc	7	1 hit(s); first: /root/
+WARN	abs-path	scripts/__pycache__/dma_transport_profile.cpython-313.pyc	6	1 hit(s); first: /root/
+WARN	abs-path	scripts/__pycache__/read-platform-bad-page-map.cpython-313.pyc	13	1 hit(s); first: /root/
+WARN	abs-path	scripts/__pycache__/read-platform-control.cpython-313.pyc	10	1 hit(s); first: /root/
+WARN	abs-path	scripts/__pycache__/read-platform-pcie.cpython-313.pyc	6	1 hit(s); first: /root/
+WARN	abs-path	scripts/__pycache__/temperature-status.cpython-313.pyc	11	1 hit(s); first: /root/
+WARN	factory-derived	docs/CARD_DOSSIER.md	77	1 hit(s); first: factory image
+WARN	factory-derived	docs/CONFIGURATION_CRC_MONITOR.md	23	1 hit(s); first: factory image
+WARN	factory-derived	docs/FIRMWARE_IMAGES.md	138	1 hit(s); first: Factory flash
+WARN	factory-derived	docs/SOLVED_MYSTERIES.md	211	1 hit(s); first: factory flash
+WARN	factory-derived	docs/U74_MANAGEMENT_INVESTIGATION.md	56	1 hit(s); first: factory configuration
+WARN	factory-derived	evidence/2026-11-11-gen3/findings.json	13	3 hit(s); first: Factory image
+WARN	factory-derived	evidence/2026-11-11-knowledge/findings.json	8	1 hit(s); first: Factory image
+WARN	factory-derived	evidence/2026-11-12-gen3-platform/findings.json	77	1 hit(s); first: factory flash
+WARN	factory-derived	evidence/2026-12-12-default-settings/findings.json	18	3 hit(s); first: factory image
+WARN	factory-derived	evidence/claims.json	717	2 hit(s); first: factory image
+WARN	factory-derived	hardware/pcie_x1_bringup/project/pcie2_probe.qsf	4	2 hit(s); first: factory image
+WARN	factory-derived	hardware/platform/project/gen3_eq_params.txt	2	1 hit(s); first: factory configuration
+WARN	factory-derived	manual/03-tools.md	12	1 hit(s); first: factory flash
+WARN	factory-derived	manual/05-pcie.md	38	5 hit(s); first: factory configuration
+WARN	factory-derived	manual/16-sources.md	46	1 hit(s); first: factory configuration
+WARN	factory-derived	scripts/pcie-hip-x0.py	14	2 hit(s); first: factory image
+WARN	hostname	.git/logs/refs/remotes/origin/main	1	2 hit(s); first: agentic
+WARN	p3-residual	.git/objects/13/ca539f377dc705af32b8d2ce89262298ea2f06	7	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/22/d48a22635da1ea3633356fd861460a794495ab	8	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/37/7e0f736b9a7e8a33dab1c496c4717ec65a213c	6	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/80/62b022c9e47790d6b390ab7898667df3f69d75	13	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/87/d239fdb19107ee5c07105c9412b5c6d45b2986	26	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/a6/5eb2102b36c4414e51c9c62b22ff8558ced665	7	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/ae/8c908bd4bfa79155fba5e40a75fa89ed9eecd7	4	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/b9/d6aa518b37b52e3aab95dda7d7dc805355627b	2	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/c8/7f6182a33a7e53f04ccea311fa77d386e5b8f6	1	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/e0/b80ebf6d62f7c3d7572692cbba8c2da744c5a0	10	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/e4/86737de94d8c360133d970f8ccd6d353d0956a	10	1 hit(s); first: P3
+WARN	p3-residual	.git/objects/fd/ce60ea26d9667713a893002395e2511e7960bf	11	1 hit(s); first: P3

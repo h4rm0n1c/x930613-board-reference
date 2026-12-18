@@ -2,7 +2,8 @@
 """Retarget a QSF's pcie1_* PCIe ports from HIP X202 (AV2 group) to HIP X0.
 
 In the full x16 slot of our host, our images link on Hard IP HSSIGEN3PCIEHIP_X0_Y12
-(bank B0L, AV38 group); images on X202 (bank B0R) never detected receivers there.
+(bank B0L, AV38 group). Images on X202 (bank B0R) trained Gen1 x8 there in October
+2026 but stopped linking by November, when the slot was found set to x8x8 bifurcation.
 On X0 with the settings below our probe image holds Gen2 x8 (manual/05-pcie.md).
 Port names keep the pcie1_* prefix.
 
