@@ -67,6 +67,7 @@ They describe card images that you cannot rebuild from this repository.
 | Repository | Content |
 | --- | --- |
 | [goblindma](https://github.com/h4rm0n1c/goblindma) | PCIe DMA engine and host library that run on this platform |
+| [x930613-pr-shell](https://github.com/h4rm0n1c/x930613-pr-shell) | Partial reconfiguration shell for this card (experimental, simulation release) |
 | [fpga-av1-encoder-research](https://github.com/h4rm0n1c/fpga-av1-encoder-research) | AV1 encoder research that targets this card (experimental) |
 
 ## Documents

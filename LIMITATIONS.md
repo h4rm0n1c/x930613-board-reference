@@ -71,12 +71,12 @@ Replacements must come from experiment, from Intel documentation, or from files 
 These items are not in this release:
 
 - configuration flash images, factory data and bitstreams;
-- facts decoded from the factory configuration image other than the PCIe transceiver settings and the Gen3 equalisation table, including the hard IP identity map, configuration and PLL decodes, and the identity of the stored images;
+- facts decoded from the factory configuration image other than the PCIe transceiver settings, the Gen3 equalisation table and the hard IP site of each PCIe identity (2026-11-05 record), including configuration and PLL decodes;
 - material derived from Microsoft software;
 - results that depend on a modified Quartus fitter;
 - vendor documents, Intel IP and generated Quartus databases;
 - the private card-image builder;
-- the partial reconfiguration shell and the fabric research that use this platform.
+- the fabric research that uses this platform. The partial reconfiguration shell is published separately as [x930613-pr-shell](https://github.com/h4rm0n1c/x930613-pr-shell), for simulation.
 
 Where held material removed a result, this release states the gap.
 It does not replace the result with an unsupported statement.

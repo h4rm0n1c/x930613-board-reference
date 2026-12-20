@@ -50,3 +50,5 @@ This record replaces the dated update notes kept in the private reference reposi
   - Each was filtered by a recorded rule set: local paths became `<dev>`, `<corpus>`, `<archive>` and `<quartus-install>`; links to unpublished pages are marked "(not published)".
   - Removed from them: the Microsoft-metadata section of the dual-HIP record, one reset row derived from Microsoft software, and two references to other factory-image decodes. The 2026-11-05 record keeps its factory-image comparison, whose six settings chapter 05 already publishes.
   - `CHECK_REPORT.tsv`, a staging scan output committed by mistake in `eaeac3a`, was removed; it made `make docs-check` fail.
+  - `hardware/platform/rtl/async_fifo.sv` declares `rptr_gray` before its first use, so strict SystemVerilog tools such as Questa compile it. Behaviour is unchanged.
+  - The partial reconfiguration shell is now published separately as [x930613-pr-shell](https://github.com/h4rm0n1c/x930613-pr-shell), for simulation. LIMITATIONS.md lists the one further factory-image fact that the 2026-11-05 record carries.
