@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-21",
+  "scope": "Whole-board passive activity discovery",
+  "confidence": "CONFIRMED measured activity; physical net identities UNKNOWN",
+  "image_sha256": "a2f7f1d1a4f76a8d37b2bd164fde2ca6d323b645d8a0c410685a25634dbd06fa",
+  "usercode": "03B46E44",
+  "build": "build/passive-activity-reviewed-20261021b",
+  "archive": "<corpus>/docs/passive-activity-20261021",
+  "manifest_sha256": "27cb36a63b45d9a882fb90dc3264548f313c1d73e7430ef8c98b6226f77f4ab7",
+  "samples": [
+    125000,
+    125000000
+  ],
+  "pads": 565,
+  "always_high": 546,
+  "always_low": 16,
+  "changing": [
+    "J22",
+    "K22",
+    "N20"
+  ],
+  "static_low_targets": [
+    "AK6",
+    "AM34",
+    "AN30",
+    "AN34",
+    "AP34",
+    "AR34",
+    "J6"
+  ],
+  "new_physical_net_identity": false,
+  "full_validation": {
+    "job_id": "fpga-mcp-job-6rkpshtr",
+    "exit_code": 0
+  },
+  "restoration": {
+    "hardware_access": true,
+    "dma_attempted": false,
+    "restored": true,
+    "initial_link": {
+      "raw": "0xf011",
+      "speed_code": 1,
+      "width": 1,
+      "dll_active": true,
+      "training": false
+    },
+    "initial_endpoint_config_hex": "7211010000001000010000ff00000000008000fa00000000000000fa000000000000000000000000000000007211010000000000500000000000000000010000",
+    "initial_root_link_control": 64,
+    "initial_root_power_policy": "auto",
+    "stage": "restore_baseline",
+    "candidate_loaded": true,
+    "observations_complete": true,
+    "restored_link": {
+      "raw": "0xf011",
+      "speed_code": 1,
+      "width": 1,
+      "dll_active": true,
+      "training": false
+    },
+    "restored_startup": {
+      "bad_pages": 3,
+      "usable_pages": 1048573
+    },
+    "host_coexistence_checked": true,
+    "root_power_policy": "auto"
+  },
+  "next": "Factory configuration mapping for uncovered bank3/4/7 pins, validated on known exact-part images; independent routing evidence. No arbitrary pin drive."
+}

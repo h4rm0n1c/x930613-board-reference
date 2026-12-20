@@ -1,0 +1,57 @@
+{
+  "evidence": "CONFIRMED on our card: passive baseline JTAG and separately reviewed volatile565-pad input observer,128 captures, exact ABI07 READY restoration; unknown net routes remain unproved",
+  "date_local": "2026-10-20",
+  "archive": "<corpus>/docs/passive-observation-20261020",
+  "archive_manifest_sha256": "38d42f4e593489b42d60a13c7221cc6ee7fa079ea628eaa56828adaa60a827a5",
+  "files": 81,
+  "candidate_build": "build/passive-pad-observer-reviewed-txh6v61g",
+  "candidate_sha256": "320794144034260ac8f849ce51bf5f32b7633cdea30d6d02e1188c921a85adb8",
+  "candidate_usercode": "02573157",
+  "baseline_sof_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+  "observer_source": "hardware/board_inventory/rtl/passive_pad_observer.sv",
+  "observer_source_sha256": "d524eceadb0127ac8aa36a57105879a20c544f3590b5750efd4b46958cec355b",
+  "pins_observed": 565,
+  "captures": 128,
+  "stable_high": 546,
+  "stable_low": 17,
+  "changing": 2,
+  "trial": {
+    "hardware_access": true,
+    "dma_attempted": false,
+    "restored": true,
+    "initial_link": {
+      "raw": "0xd001",
+      "speed_code": 1,
+      "width": 0,
+      "dll_active": false,
+      "training": false
+    },
+    "initial_endpoint_config_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "initial_root_link_control": 64,
+    "initial_root_power_policy": "auto",
+    "stage": "restore_baseline",
+    "candidate_loaded": true,
+    "observations_complete": true,
+    "restored_link": {
+      "raw": "0xf011",
+      "speed_code": 1,
+      "width": 1,
+      "dll_active": true,
+      "training": false
+    },
+    "restored_startup": {
+      "bad_pages": 3,
+      "usable_pages": 1048573
+    },
+    "host_coexistence_checked": true,
+    "root_power_policy": "auto"
+  },
+  "host_validation": {
+    "job_id": "fpga-mcp-job-kpiwkfi2",
+    "exit_code": 0,
+    "duration_seconds": 534
+  },
+  "persistent_writes": false,
+  "full_gpio_routes_known": false,
+  "notes": "M23 activity/LED output transitions support scan order; inherited pullups prevent inferring external pullups from high samples. Initial PCIe idle loss predates trial. Candidate is temporary observer, not application platform integration."
+}

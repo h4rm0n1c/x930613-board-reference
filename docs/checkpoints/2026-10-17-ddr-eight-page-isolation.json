@@ -1,0 +1,92 @@
+{
+  "date_local": "2026-10-17",
+  "timezone": "Australia/Perth",
+  "recorded_utc": "2026-10-17T06:02:25.363764+00:00",
+  "result": "CONFIRMED: eight allocated DDR pages retained distinct full-page contents across writes to all pages and deferred rereads; supervised DMA and host cleanup passed",
+  "archive": "<archive>",
+  "git_head": "2aa2182020a05c541d0a5fdea35e57f7fb21e607",
+  "working_tree_committed": false,
+  "loaded_image": {
+    "abi": [
+      0,
+      7
+    ],
+    "image_id": 33554435,
+    "sof_sha256_from_prior_reviewed_load": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+    "live_bitstream_hash_readback": false,
+    "new_programming_this_trial": false,
+    "bad_pages": 2,
+    "usable_pages": 1048574
+  },
+  "trial": {
+    "previous_result_id": 15,
+    "allocator_result_ids": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "physical_pages": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "page_count": 8,
+    "page_bytes": 4096,
+    "pattern": "xorshift32",
+    "base_seed": "0x13579bdf",
+    "per_page_seed_increment": 1,
+    "all_pages_written_before_deferred_reread": true,
+    "dma_chunks": 120,
+    "all_dma_status": "0x11",
+    "bytes_written": 32768,
+    "bytes_read": 65536,
+    "payloads_boundaries_guards_passed": true,
+    "ddr_dma_error": false,
+    "final_result_id": 23,
+    "final_window_page": 1
+  },
+  "host_final": {
+    "endpoint": "0000:02:00.0",
+    "driver": null,
+    "driver_override": "(null)",
+    "pci_command": "0x0000",
+    "bar0": "0xfa008000",
+    "bar2": "0xfa000000",
+    "root_port": "0000:00:03.0",
+    "root_power_control": "auto"
+  },
+  "source_hashes": {
+    "helper": "9dcbcd9ca38e1e3c534124d1f1a82159b10dbc10939733939da41ad9b6f81235",
+    "helper_source": "d45903aeefb933514adaf46d86fbf419e564119ee44e514469144c2fdb8285c7",
+    "workflow_source": "7737cb9f06ba8b6a7ebbb192c291ecd0f3913fe0962810197a7d4850e6003cf4"
+  },
+  "validation": {
+    "physical_workflow": "passed; helper exit 0; MULTIPAGE_ISOLATION_PASS and ROUNDTRIP_CLEANUP_COMPLETE present",
+    "make_check": "passed after source and workflow changes; no Quartus compile or hardware programming"
+  },
+  "limits": [
+    "Eight consecutive pages only; no broad address/alias scan, throughput or long-duration qualification.",
+    "Live invalid/unowned/retired rejection, runtime DBE, ECC scrub, production DMA and PCIe recovery remain unverified.",
+    "No FPGA programming or reset; SOF hash is prior provenance only.",
+    "Pages 2\u201323 remain allocated until reset because ABI 0.7 has no free command."
+  ],
+  "artifacts": {
+    "run-001/pcie-ddr-isolation-16-23.log": "7ce1b9370b14a0627867ae48aca2cf9482929d65225bb3644e450a1fcaf7142f",
+    "run-001/workflow-before.json": "148b22d9ef7b9799710e93fe2e17fbb5e78b8c97982df6e1ad2cf1fbaf395689",
+    "run-001/workflow-after.json": "25a82025c88552a2df59e270fc2affb4c2b9e08f970a358c99f4d9bb370dd2e3",
+    "run-001/post-run-host-state.json": "04f5287198db577cf4589a940789b59f0bd5b06961b1395f3872f859b2c00a8b",
+    "source/pcie-ddr-roundtrip.c": "d45903aeefb933514adaf46d86fbf419e564119ee44e514469144c2fdb8285c7",
+    "source/run-pcie-ddr-workflow.py": "7737cb9f06ba8b6a7ebbb192c291ecd0f3913fe0962810197a7d4850e6003cf4",
+    "source/pcie-ddr-roundtrip": "9dcbcd9ca38e1e3c534124d1f1a82159b10dbc10939733939da41ad9b6f81235"
+  }
+}

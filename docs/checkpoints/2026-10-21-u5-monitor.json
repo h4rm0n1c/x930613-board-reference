@@ -1,0 +1,334 @@
+{
+  "date": "2026-10-21",
+  "classification": "CONFIRMED measured preflight abort; community route and part claims remain qualified",
+  "outcome": "blocked_at_monitor_bus_preflight",
+  "sensor_identity_read": false,
+  "sensor_temperature_read": false,
+  "i2c_address_transmitted": false,
+  "archive": "<corpus>/docs/u5-monitor-20261021",
+  "build_directory": "<dev>/build/u5-monitor-reviewed-20261021",
+  "candidate_sof_sha256": "ec2c9a3f2303873578fd0727d05e4fe9c044480262cd08876065f10427bc94c1",
+  "candidate_usercode": "0279C667",
+  "rollback_sof_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+  "experiment": {
+    "pins": [
+      "AW26 SCL",
+      "AV26 SDA"
+    ],
+    "weak_pulls": "On; fit confirmed",
+    "open_drain": "low/release; functional netlist confirmed",
+    "nominal_scl_hz": 10000,
+    "power_up_quiet_ms": 134.217728,
+    "preflight_timeout_us": 80,
+    "slave_address_7bit": "0x4c",
+    "planned_pointers": [
+      "fe",
+      "ff",
+      "03",
+      "04",
+      "00",
+      "15",
+      "01",
+      "10"
+    ],
+    "actual_result": {
+      "raw_report": "553501280000000000000000000000000000000000000000000000000000000000000010",
+      "initial_pads": {
+        "scl_high": false,
+        "sda_high": false
+      },
+      "aborted": true,
+      "recognized_identity": false,
+      "rows": [
+        {
+          "index": 0,
+          "pointer_hex": "fe",
+          "raw_status_hex": "00000010",
+          "success": false,
+          "done": false,
+          "timeout": true,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 1,
+          "pointer_hex": "ff",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 2,
+          "pointer_hex": "03",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 3,
+          "pointer_hex": "04",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 4,
+          "pointer_hex": "00",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 5,
+          "pointer_hex": "15",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 6,
+          "pointer_hex": "01",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        },
+        {
+          "index": 7,
+          "pointer_hex": "10",
+          "raw_status_hex": "00000000",
+          "success": false,
+          "done": false,
+          "timeout": false,
+          "nack": false,
+          "nack_phase": 0,
+          "data_byte": null
+        }
+      ],
+      "temperature_snapshot": null,
+      "post_attempt_levels": {
+        "AW26": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "AV26": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "N7": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "P7": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "same_bank_levels": {
+      "AW26": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "AV26": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "AB24": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "AC24": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "AA25": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "AB25": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "N7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "P7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "restoration": {
+    "hardware_access": true,
+    "dma_attempted": false,
+    "restored": true,
+    "initial_link": {
+      "raw": "0xd001",
+      "speed_code": 1,
+      "width": 0,
+      "dll_active": false,
+      "training": false
+    },
+    "initial_endpoint_config_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "initial_root_link_control": 64,
+    "initial_root_power_policy": "auto",
+    "stage": "restore_baseline",
+    "candidate_loaded": true,
+    "observations_complete": true,
+    "restored_link": {
+      "raw": "0xf011",
+      "speed_code": 1,
+      "width": 1,
+      "dll_active": true,
+      "training": false
+    },
+    "restored_startup": {
+      "bad_pages": 3,
+      "usable_pages": 1048573
+    },
+    "host_coexistence_checked": true,
+    "root_power_policy": "auto"
+  },
+  "ready_capture": "restored-startup-12-control.json",
+  "validation": {
+    "quartus": {
+      "exit_code": 0,
+      "seconds": 147.65,
+      "workers": 8,
+      "hardware_access": false
+    },
+    "pin_checks": 565,
+    "open_drain_buffers": 2,
+    "positive_timing_summaries": 32,
+    "minimum_slack_ns": 0.025,
+    "reviewed_warning_ids": [
+      10036,
+      12241
+    ],
+    "icarus_scenarios": 5,
+    "verilator_scenarios": 5,
+    "saved_capture_replay": "byte-identical",
+    "reviewed_input_and_sof_hashes": "pass",
+    "portable_job_id": "fpga-mcp-job-81vtu01f",
+    "portable_state": "complete",
+    "portable_exit_code": 0,
+    "portable_seconds": 634.2351293563843
+  },
+  "remaining_unknowns": [
+    "U5 fitted identity and supply",
+    "Actual monitor net endpoints and U74 route/enable",
+    "Cause of low pads, including voltage and external bias or driver",
+    "Alternative route supported by independent board evidence"
+  ],
+  "excluded_actions": [
+    "Unknown-pad drive",
+    "I2C bus clear",
+    "Address scan",
+    "Settings/reset/status writes",
+    "Alarm-clearing reads",
+    "Flash/EEPROM writes",
+    "USB/UART changes",
+    "Reboot"
+  ],
+  "manifest_sha256": "00dc250ab968cbdcd7b14a3ccc93e4c6b3b99af99d45fa0a5cdf6c07adcfb880",
+  "archive_files_excluding_manifest": 116,
+  "archive_bytes_excluding_manifest": 11451984
+}

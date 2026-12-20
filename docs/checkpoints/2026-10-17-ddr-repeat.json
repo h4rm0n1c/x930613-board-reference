@@ -1,0 +1,141 @@
+{
+  "date_local": "2026-10-17",
+  "timezone": "Australia/Perth",
+  "recorded_utc": "2026-10-16T17:39:28.893180+00:00",
+  "result": "CONFIRMED: ten additional physical PCIe-DDR-PCIe roundtrips; supervised VFIO/runtime-PM cleanup and exact restoration passed",
+  "archive": "<archive>",
+  "git_head": "2aa2182020a05c541d0a5fdea35e57f7fb21e607",
+  "committed": false,
+  "loaded_image": {
+    "abi": [
+      0,
+      7
+    ],
+    "sof_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+    "original_build_checkpoint": "<archive>",
+    "same_boot_and_control_identity_as_previous_load": true,
+    "live_bitstream_hash_readback": false,
+    "new_programming_this_episode": false
+  },
+  "transfers": {
+    "passes": 10,
+    "bytes_range": [
+      8,
+      4096
+    ],
+    "patterns": [
+      "checker",
+      "ramp",
+      "xorshift32"
+    ],
+    "payload_bytes_roundtripped": 12416,
+    "dma_commands": 40,
+    "all_chunk_status": 17,
+    "ids_and_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "successful_source_hashes": {
+      "helper": "673073c42f372d495544c456d7a3b7a91bb16b484c240c3265cb38e6c1789b2c",
+      "helper_source": "3e16f613c4d5036b063d3a6ff302540893f31b2d64e01ea832d06270e9a82254",
+      "workflow_source": "0102c3187be32be49526be829bdd07dbd9c97394f45018058db567cb246c6368"
+    }
+  },
+  "host_final": {
+    "utc": "2026-10-16T17:00:29.967210+00:00",
+    "root_policy_before": "auto",
+    "boot_id": "7eba96f0-ce11-4d77-a650-d9d4cd5367ff",
+    "command_before_read": 0,
+    "bars": [
+      "0xfa008000",
+      "0xfa000000"
+    ],
+    "root_link_control": "0x40",
+    "root_link_status": "0x7011",
+    "dma_final": {
+      "status": 0,
+      "read_address": 0,
+      "write_address": 0,
+      "length": 0,
+      "control": 132
+    },
+    "command_after_read": 0,
+    "driver": null,
+    "override": "(null)",
+    "raid_mounted": true,
+    "allocation_result_id": 11,
+    "window_page": 1,
+    "bad_pages": 2,
+    "root_policy_restored": "auto"
+  },
+  "validation": {
+    "make_check_exit": 0,
+    "check_log_sha256": "32ec4131bf0545ed1926b275167230034645af80c75bb630eaaf75112950b987",
+    "source_files": 253,
+    "hardware_evidence_files": 44,
+    "source_archive_contents_verified": true,
+    "hardware_archive_contents_verified": true,
+    "all_non_document_source_matches_final_checked_tree": true
+  },
+  "provenance_limits": [
+    "Reviewed source includes optional ABI 0.8 QSFP work; it is not the source of the previously loaded ABI 0.7 SOF.",
+    "ABI 0.8 combined build and stricter post-fit review are separate, still pending at checkpoint creation.",
+    "Repeated connectivity and lifecycle only; not sustained integrity, throughput, multi-page isolation or live fault recovery.",
+    "ABI 0.7 has no page-free, window-disable or session-generation command. Ten additional pages remain owned until reset."
+  ],
+  "artifacts": {
+    "baseline-abi07.sof": {
+      "sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+      "bytes": 25281073
+    },
+    "changes.patch": {
+      "sha256": "bdeefcf3caa610281d76801b80959d3102f1f9badc90f3ced9573116629cbc1e",
+      "bytes": 121045
+    },
+    "checked-source-manifest.json": {
+      "sha256": "b965a927804c8072f523c2e264e1c8634b9147d2893df78907d58dbf05c2ffed",
+      "bytes": 28511
+    },
+    "compiler-version.txt": {
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "bytes": 231
+    },
+    "git-status.txt": {
+      "sha256": "597b97eaf4bc980e0d4135a81cb038b6e210f917dc5f8c7d084fb6e21c344431",
+      "bytes": 1946
+    },
+    "hardware-evidence-manifest.json": {
+      "sha256": "66f3d0a87cc27c0c8e4f54664b31e91fef3a6297bc450792be784843d1535203",
+      "bytes": 4323
+    },
+    "hardware-evidence.tar.gz": {
+      "sha256": "f995a892484e8f61de8e92b68e9e7b178afac24d208670291f1d587357d4dd8a",
+      "bytes": 25017
+    },
+    "make-check.log": {
+      "sha256": "32ec4131bf0545ed1926b275167230034645af80c75bb630eaaf75112950b987",
+      "bytes": 34341
+    },
+    "pcie-ddr-roundtrip": {
+      "sha256": "673073c42f372d495544c456d7a3b7a91bb16b484c240c3265cb38e6c1789b2c",
+      "bytes": 35240
+    },
+    "reviewed-source.tar.gz": {
+      "sha256": "aa5a4c8fc39a98effa762c58a21f03be4b6958066768f392137c5705db885328",
+      "bytes": 608904
+    },
+    "source-manifest.json": {
+      "sha256": "369ab1e2394922f1d58a34cd1503452486c7bfe5bb3b0cffcecaaa7fd1e4b9cd",
+      "bytes": 27935
+    }
+  },
+  "archive_completion_sha256": "7e5261b2b4e6b75191e3cbbaac3eba32af6bf5b450b54d78191a7dde4f7b8e07"
+}

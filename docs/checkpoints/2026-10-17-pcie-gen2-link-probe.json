@@ -1,0 +1,60 @@
+{
+  "date_local": "2026-10-17",
+  "timezone": "Australia/Perth",
+  "recorded_utc": "2026-10-17T12:59:00Z",
+  "result": "CONFIRMED: the intended Gen2 x1 probe was loaded twice by volatile JTAG; the upstream root port reported 2.5 GT/s x0. Endpoint identity was retained in Linux but responsive endpoint config was not established. ABI 0.7 rollback restored x1.",
+  "archive": "<archive>",
+  "candidate": {
+    "sof_sha256": "8496f2749e40eb0f19c6f51bcca54c236527a1f4697ef8bf4f6652e21e4cdb7a",
+    "qsys_sha256": "02f7560ded31e36e17ad29084497841f00ac90528555b8c664bcc71b9d8b918c",
+    "maintained_stp_sha256": "9cd8e79fd459eddfd62c910a57d23efe41197d0c1b7f75cfabaa8a9691a3ca99",
+    "volatile_loads": 2,
+    "flash_or_eeprom_writes": false,
+    "bus_master_or_dma_enabled": false
+  },
+  "rollback": {
+    "abi": [
+      0,
+      7
+    ],
+    "sof_sha256": "8a16ea308a950952e899c5c42c49ab4b25f25f6776db97ffd732c8ad5ad52477",
+    "programmed_after_each_candidate_load": true
+  },
+  "candidate_readback": {
+    "retained_endpoint": "0000:02:00.0 1172:0001",
+    "responsive_endpoint_config_confirmed": false,
+    "root_port": "0000:00:03.0",
+    "root_link_speed": "2.5 GT/s",
+    "root_link_width": "x0",
+    "root_port_target_speed": "5.0 GT/s",
+    "driver": null
+  },
+  "rollback_readback": {
+    "endpoint_link_speed": "2.5 GT/s",
+    "endpoint_link_width": "x1",
+    "root_port_link_width": "x1",
+    "endpoint_bus_master": false,
+    "adaptec": "0000:01:00.0 9005:0285 still present",
+    "root_port_power_policy": "auto"
+  },
+  "signaltap": {
+    "power_up_trigger_done": true,
+    "samples": 1024,
+    "validated_fields": [
+      "perst_sync[1]=1 throughout",
+      "dlup=0 throughout"
+    ],
+    "ltssm_speed_lane_decode": "UNVERIFIED: raw capture recovered, but maintained presentation/index metadata needs correction before interpreting these probes",
+    "calibration_capture_exported": false
+  },
+  "validation": {
+    "make_check_exit": 0,
+    "candidate_timing": {
+      "worst_setup_ns": 2.324,
+      "worst_hold_ns": 0.045,
+      "coverage_complete": false
+    }
+  },
+  "next_dependency": "Test corrected actual Gen2 configuration while retaining the working x8-capable HIP and x1 physical link; independently verify root link and responsive endpoint config.",
+  "audit_correction": "Actual generated DUT remained Gen1; only helper was Gen2. See ENGINEERING_2026-10-17_PCIE_CONFIGURATION_AUDIT.md. The trial is not a conclusive Gen2 test."
+}
